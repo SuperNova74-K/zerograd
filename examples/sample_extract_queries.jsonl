@@ -1,0 +1,2 @@
+{"input": "Hey ops, solaris-pack just logged PO-88401 for Berlin hub: 10 units of barcode handhelds (180 EUR/ea), rush delivery requested.", "output": {"amt": 1800, "ccy": "EUR", "esc": false, "hub": "EU-N1", "pri": "P1", "qty": 10, "ref": "PO-88401", "sku": "SKU-BH44", "vnd": "solaris-pack"}}
+{"input": "Please process order PO-20915 via kestrel-ops to Tokyo: 5 x thermal label rolls, quoted 12 USD apiece (ASAP / line stopped).", "output": {"amt": 60, "ccy": "USD", "esc": true, "hub": "AP-E9", "pri": "P0", "qty": 5, "ref": "PO-20915", "sku": "SKU-TL90", "vnd": "kestrel-ops"}}

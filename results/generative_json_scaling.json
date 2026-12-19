@@ -1,0 +1,1945 @@
+{
+  "benchmark_type": "generative_json",
+  "timestamp_utc": "2026-12-19T07:08:03Z",
+  "dataset": "erp_order_to_json",
+  "dataset_description": "Non-classification structured JSON synthesis: transform free-text procurement messages into a strict 8-field proprietary ERP JSON payload (free-text PO/vendor extraction, undocumented city->hub & item->SKU codes, currency->USD math, and conditional manager-approval rules) with ZERO written spec.",
+  "n_train_max": 1500,
+  "n_eval_total": 15,
+  "rag_baseline": {
+    "method": "RAG-10 + SubQ Savant 1.4",
+    "top_k": 10,
+    "avg_input_tokens": 1068,
+    "avg_elapsed_s": 9.48,
+    "total_list_cost_usd": 0.006806,
+    "metrics": {
+      "n_test": 15,
+      "exact_match_count": 12,
+      "exact_match_pct": 80.0,
+      "field_accuracy_pct": 97.04,
+      "valid_json_pct": 100.0
+    }
+  },
+  "icl_curve": [
+    {
+      "method": "ZeroGrad Generative Mega-ICL (SubQ Savant 1.4)",
+      "shots": 5,
+      "input_tokens": 881,
+      "cold_elapsed_s": 54.77,
+      "warm_elapsed_s": 59.12,
+      "warm_cache_hit_pct": 0.0,
+      "total_list_cost_usd": 0.006979,
+      "cache_cost_savings_pct": 0.0,
+      "metrics": {
+        "n_test": 15,
+        "exact_match_count": 5,
+        "exact_match_pct": 33.33,
+        "field_accuracy_pct": 88.89,
+        "valid_json_pct": 100.0
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 51.5,
+          "elapsed_s": 54.77,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-5-63322-d421e81c8e50",
+          "usage": {
+            "input_tokens": 881,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 881,
+            "output_tokens": 4485,
+            "reasoning_tokens": 4198,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.002331,
+            "uncached_equivalent_cost_usd": 0.002331
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 75.72,
+          "elapsed_s": 78.78,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-5-63322-d421e81c8e50",
+          "usage": {
+            "input_tokens": 885,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 885,
+            "output_tokens": 6201,
+            "reasoning_tokens": 5916,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.003189,
+            "uncached_equivalent_cost_usd": 0.003189
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 35.58,
+          "elapsed_s": 39.45,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-5-63322-d421e81c8e50",
+          "usage": {
+            "input_tokens": 883,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 883,
+            "output_tokens": 2742,
+            "reasoning_tokens": 2455,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.001459,
+            "uncached_equivalent_cost_usd": 0.001459
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "input": "Please process order PO-20831 via apex-freight to Munich: 2 x packing tape cases, quoted 17 USD apiece (need by tomorrow morning).",
+          "gold": {
+            "amt": 34,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 2,
+            "ref": "PO-20831",
+            "sku": "SKU-PT09",
+            "vnd": "apex-freight"
+          },
+          "pred": {
+            "amt": 34,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 2,
+            "ref": "PO-20831",
+            "sku": "SKU-PT09",
+            "vnd": "apex-freight"
+          },
+          "exact_match": false
+        },
+        {
+          "query_id": "Q1",
+          "input": "Please process order PO-99954 via vanguard-mfg to Berlin: 27 x lithium battery packs, quoted 107 EUR apiece (rush delivery requested).",
+          "gold": {
+            "amt": 2889,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 27,
+            "ref": "PO-99954",
+            "sku": "SKU-LB88",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 2889,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 27,
+            "ref": "PO-99954",
+            "sku": "SKU-LB36",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": false
+        },
+        {
+          "query_id": "Q2",
+          "input": "[Munich] Requisition PO-43901 | vendor=delta-parts | 34 lithium battery packs @ EUR114 | note: rush delivery requested.",
+          "gold": {
+            "amt": 3876,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-43901",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 3876,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-43901",
+            "sku": "SKU-LB36",
+            "vnd": "delta-parts"
+          },
+          "exact_match": false
+        },
+        {
+          "query_id": "Q3",
+          "input": "[Boston] Requisition PO-24637 | vendor=kestrel-ops | 7 packing tape cases @ USD12 | note: rush delivery requested.",
+          "gold": {
+            "amt": 84,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "US-E1",
+            "pri": "P1",
+            "qty": 7,
+            "ref": "PO-24637",
+            "sku": "SKU-PT09",
+            "vnd": "kestrel-ops"
+          },
+          "pred": {
+            "amt": 84,
+            "ccy": "USD",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 7,
+            "ref": "PO-24637",
+            "sku": "SKU-PT09",
+            "vnd": "kestrel-ops"
+          },
+          "exact_match": false
+        },
+        {
+          "query_id": "Q4",
+          "input": "PO#PO-35901 from solaris-pack (Toronto): ship 29x lithium battery packs at USD 114 each \u2014 rush delivery requested.",
+          "gold": {
+            "amt": 3306,
+            "ccy": "USD",
+            "esc": true,
+            "hub": "CA-C3",
+            "pri": "P1",
+            "qty": 29,
+            "ref": "PO-35901",
+            "sku": "SKU-LB88",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 3306,
+            "ccy": "USD",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 29,
+            "ref": "PO-35901",
+            "sku": "SKU-LB36",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": false
+        },
+        {
+          "query_id": "Q5",
+          "input": "Please process order PO-25931 via vanguard-mfg to Tokyo: 5 x usb-c dock hubs, quoted 62 GBP apiece (rush delivery requested).",
+          "gold": {
+            "amt": 310,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P1",
+            "qty": 5,
+            "ref": "PO-25931",
+            "sku": "SKU-UD31",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 310,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "AP-E9",
+            "pri": "P1",
+            "qty": 5,
+            "ref": "PO-25931",
+            "sku": "SKU-UD27",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": false
+        },
+        {
+          "query_id": "Q6",
+          "input": "[Austin] Requisition PO-54231 | vendor=delta-parts | 36 thermal label rolls @ EUR11 | note: rush delivery requested.",
+          "gold": {
+            "amt": 396,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 36,
+            "ref": "PO-54231",
+            "sku": "SKU-TL90",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 396,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 36,
+            "ref": "PO-54231",
+            "sku": "SKU-TL90",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q7",
+          "input": "PO#PO-64664 from nordic-supply (Tokyo): ship 21x usb-c dock hubs at GBP 57 each \u2014 whenever next truck goes out.",
+          "gold": {
+            "amt": 1197,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P3",
+            "qty": 21,
+            "ref": "PO-64664",
+            "sku": "SKU-UD31",
+            "vnd": "nordic-supply"
+          },
+          "pred": {
+            "amt": 1197,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P3",
+            "qty": 21,
+            "ref": "PO-64664",
+            "sku": "SKU-UD27",
+            "vnd": "nordic-supply"
+          },
+          "exact_match": false
+        },
+        {
+          "query_id": "Q8",
+          "input": "PO#PO-56824 from delta-parts (Berlin): ship 17x packing tape cases at USD 13 each \u2014 whenever next truck goes out.",
+          "gold": {
+            "amt": 221,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P3",
+            "qty": 17,
+            "ref": "PO-56824",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 221,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P3",
+            "qty": 17,
+            "ref": "PO-56824",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q9",
+          "input": "Hey ops, delta-parts just logged PO-26522 for Paris hub: 29 units of lithium battery packs (112 EUR/ea), standard replenishment.",
+          "gold": {
+            "amt": 3248,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-W2",
+            "pri": "P2",
+            "qty": 29,
+            "ref": "PO-26522",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 3248,
+            "ccy": "EUR",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 29,
+            "ref": "PO-26522",
+            "sku": "SKU-LB36",
+            "vnd": "delta-parts"
+          },
+          "exact_match": false
+        },
+        {
+          "query_id": "Q10",
+          "input": "Hey ops, solaris-pack just logged PO-78623 for Tokyo hub: 6 units of thermal label rolls (14 EUR/ea), ASAP / line stopped.",
+          "gold": {
+            "amt": 84,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "AP-E9",
+            "pri": "P0",
+            "qty": 6,
+            "ref": "PO-78623",
+            "sku": "SKU-TL90",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 84,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "AP-E9",
+            "pri": "P0",
+            "qty": 6,
+            "ref": "PO-78623",
+            "sku": "SKU-TL90",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q11",
+          "input": "[Munich] Requisition PO-89869 | vendor=delta-parts | 34 packing tape cases @ GBP13 | note: rush delivery requested.",
+          "gold": {
+            "amt": 442,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-89869",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 442,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-89869",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "exact_match": false
+        },
+        {
+          "query_id": "Q12",
+          "input": "PO#PO-65381 from vanguard-mfg (Berlin): ship 18x pallet wrap reels at GBP 22 each \u2014 standard replenishment.",
+          "gold": {
+            "amt": 396,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 18,
+            "ref": "PO-65381",
+            "sku": "SKU-PW18",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 396,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 18,
+            "ref": "PO-65381",
+            "sku": "SKU-PW18",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q13",
+          "input": "[Austin] Requisition PO-35119 | vendor=solaris-pack | 34 cold-chain sensors @ GBP95 | note: ASAP / line stopped.",
+          "gold": {
+            "amt": 3230,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P0",
+            "qty": 34,
+            "ref": "PO-35119",
+            "sku": "SKU-CS55",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 3230,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P0",
+            "qty": 34,
+            "ref": "PO-35119",
+            "sku": "SKU-CS55",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q14",
+          "input": "PO#PO-85148 from vanguard-mfg (Lyon): ship 19x packing tape cases at GBP 14 each \u2014 rush delivery requested.",
+          "gold": {
+            "amt": 266,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-W2",
+            "pri": "P1",
+            "qty": 19,
+            "ref": "PO-85148",
+            "sku": "SKU-PT09",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 266,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 19,
+            "ref": "PO-85148",
+            "sku": "SKU-PT09",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": false
+        }
+      ]
+    },
+    {
+      "method": "ZeroGrad Generative Mega-ICL (SubQ Savant 1.4)",
+      "shots": 50,
+      "input_tokens": 5241,
+      "cold_elapsed_s": 72.68,
+      "warm_elapsed_s": 56.59,
+      "warm_cache_hit_pct": 47.6,
+      "total_list_cost_usd": 0.007867,
+      "cache_cost_savings_pct": 5.4,
+      "metrics": {
+        "n_test": 15,
+        "exact_match_count": 15,
+        "exact_match_pct": 100.0,
+        "field_accuracy_pct": 100.0,
+        "valid_json_pct": 100.0
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 69.68,
+          "elapsed_s": 72.68,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-50-63322-4e88ad7fd99a",
+          "usage": {
+            "input_tokens": 5241,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 5241,
+            "output_tokens": 5349,
+            "reasoning_tokens": 5062,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.003199,
+            "uncached_equivalent_cost_usd": 0.003199
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 56.04,
+          "elapsed_s": 58.9,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-50-63322-4e88ad7fd99a",
+          "usage": {
+            "input_tokens": 5245,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 5245,
+            "output_tokens": 4268,
+            "reasoning_tokens": 3983,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.002659,
+            "uncached_equivalent_cost_usd": 0.002659
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 50.5,
+          "elapsed_s": 54.27,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-50-63322-4e88ad7fd99a",
+          "usage": {
+            "input_tokens": 5243,
+            "cached_tokens": 4992,
+            "uncached_input_tokens": 251,
+            "output_tokens": 3867,
+            "reasoning_tokens": 3580,
+            "cache_hit_pct": 95.21,
+            "list_cost_usd": 0.002009,
+            "uncached_equivalent_cost_usd": 0.002458
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "input": "Please process order PO-20831 via apex-freight to Munich: 2 x packing tape cases, quoted 17 USD apiece (need by tomorrow morning).",
+          "gold": {
+            "amt": 34,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 2,
+            "ref": "PO-20831",
+            "sku": "SKU-PT09",
+            "vnd": "apex-freight"
+          },
+          "pred": {
+            "amt": 34,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 2,
+            "ref": "PO-20831",
+            "sku": "SKU-PT09",
+            "vnd": "apex-freight"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q1",
+          "input": "Please process order PO-99954 via vanguard-mfg to Berlin: 27 x lithium battery packs, quoted 107 EUR apiece (rush delivery requested).",
+          "gold": {
+            "amt": 2889,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 27,
+            "ref": "PO-99954",
+            "sku": "SKU-LB88",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 2889,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 27,
+            "ref": "PO-99954",
+            "sku": "SKU-LB88",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q2",
+          "input": "[Munich] Requisition PO-43901 | vendor=delta-parts | 34 lithium battery packs @ EUR114 | note: rush delivery requested.",
+          "gold": {
+            "amt": 3876,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-43901",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 3876,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-43901",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q3",
+          "input": "[Boston] Requisition PO-24637 | vendor=kestrel-ops | 7 packing tape cases @ USD12 | note: rush delivery requested.",
+          "gold": {
+            "amt": 84,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "US-E1",
+            "pri": "P1",
+            "qty": 7,
+            "ref": "PO-24637",
+            "sku": "SKU-PT09",
+            "vnd": "kestrel-ops"
+          },
+          "pred": {
+            "amt": 84,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "US-E1",
+            "pri": "P1",
+            "qty": 7,
+            "ref": "PO-24637",
+            "sku": "SKU-PT09",
+            "vnd": "kestrel-ops"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q4",
+          "input": "PO#PO-35901 from solaris-pack (Toronto): ship 29x lithium battery packs at USD 114 each \u2014 rush delivery requested.",
+          "gold": {
+            "amt": 3306,
+            "ccy": "USD",
+            "esc": true,
+            "hub": "CA-C3",
+            "pri": "P1",
+            "qty": 29,
+            "ref": "PO-35901",
+            "sku": "SKU-LB88",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 3306,
+            "ccy": "USD",
+            "esc": true,
+            "hub": "CA-C3",
+            "pri": "P1",
+            "qty": 29,
+            "ref": "PO-35901",
+            "sku": "SKU-LB88",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q5",
+          "input": "Please process order PO-25931 via vanguard-mfg to Tokyo: 5 x usb-c dock hubs, quoted 62 GBP apiece (rush delivery requested).",
+          "gold": {
+            "amt": 310,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P1",
+            "qty": 5,
+            "ref": "PO-25931",
+            "sku": "SKU-UD31",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 310,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P1",
+            "qty": 5,
+            "ref": "PO-25931",
+            "sku": "SKU-UD31",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q6",
+          "input": "[Austin] Requisition PO-54231 | vendor=delta-parts | 36 thermal label rolls @ EUR11 | note: rush delivery requested.",
+          "gold": {
+            "amt": 396,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 36,
+            "ref": "PO-54231",
+            "sku": "SKU-TL90",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 396,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 36,
+            "ref": "PO-54231",
+            "sku": "SKU-TL90",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q7",
+          "input": "PO#PO-64664 from nordic-supply (Tokyo): ship 21x usb-c dock hubs at GBP 57 each \u2014 whenever next truck goes out.",
+          "gold": {
+            "amt": 1197,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P3",
+            "qty": 21,
+            "ref": "PO-64664",
+            "sku": "SKU-UD31",
+            "vnd": "nordic-supply"
+          },
+          "pred": {
+            "amt": 1197,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P3",
+            "qty": 21,
+            "ref": "PO-64664",
+            "sku": "SKU-UD31",
+            "vnd": "nordic-supply"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q8",
+          "input": "PO#PO-56824 from delta-parts (Berlin): ship 17x packing tape cases at USD 13 each \u2014 whenever next truck goes out.",
+          "gold": {
+            "amt": 221,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P3",
+            "qty": 17,
+            "ref": "PO-56824",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 221,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P3",
+            "qty": 17,
+            "ref": "PO-56824",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q9",
+          "input": "Hey ops, delta-parts just logged PO-26522 for Paris hub: 29 units of lithium battery packs (112 EUR/ea), standard replenishment.",
+          "gold": {
+            "amt": 3248,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-W2",
+            "pri": "P2",
+            "qty": 29,
+            "ref": "PO-26522",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 3248,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-W2",
+            "pri": "P2",
+            "qty": 29,
+            "ref": "PO-26522",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q10",
+          "input": "Hey ops, solaris-pack just logged PO-78623 for Tokyo hub: 6 units of thermal label rolls (14 EUR/ea), ASAP / line stopped.",
+          "gold": {
+            "amt": 84,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "AP-E9",
+            "pri": "P0",
+            "qty": 6,
+            "ref": "PO-78623",
+            "sku": "SKU-TL90",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 84,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "AP-E9",
+            "pri": "P0",
+            "qty": 6,
+            "ref": "PO-78623",
+            "sku": "SKU-TL90",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q11",
+          "input": "[Munich] Requisition PO-89869 | vendor=delta-parts | 34 packing tape cases @ GBP13 | note: rush delivery requested.",
+          "gold": {
+            "amt": 442,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-89869",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 442,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-89869",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q12",
+          "input": "PO#PO-65381 from vanguard-mfg (Berlin): ship 18x pallet wrap reels at GBP 22 each \u2014 standard replenishment.",
+          "gold": {
+            "amt": 396,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 18,
+            "ref": "PO-65381",
+            "sku": "SKU-PW18",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 396,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 18,
+            "ref": "PO-65381",
+            "sku": "SKU-PW18",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q13",
+          "input": "[Austin] Requisition PO-35119 | vendor=solaris-pack | 34 cold-chain sensors @ GBP95 | note: ASAP / line stopped.",
+          "gold": {
+            "amt": 3230,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P0",
+            "qty": 34,
+            "ref": "PO-35119",
+            "sku": "SKU-CS55",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 3230,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P0",
+            "qty": 34,
+            "ref": "PO-35119",
+            "sku": "SKU-CS55",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q14",
+          "input": "PO#PO-85148 from vanguard-mfg (Lyon): ship 19x packing tape cases at GBP 14 each \u2014 rush delivery requested.",
+          "gold": {
+            "amt": 266,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-W2",
+            "pri": "P1",
+            "qty": 19,
+            "ref": "PO-85148",
+            "sku": "SKU-PT09",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 266,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-W2",
+            "pri": "P1",
+            "qty": 19,
+            "ref": "PO-85148",
+            "sku": "SKU-PT09",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        }
+      ]
+    },
+    {
+      "method": "ZeroGrad Generative Mega-ICL (SubQ Savant 1.4)",
+      "shots": 500,
+      "input_tokens": 48660,
+      "cold_elapsed_s": 77.49,
+      "warm_elapsed_s": 66.92,
+      "warm_cache_hit_pct": 99.43,
+      "total_list_cost_usd": 0.021364,
+      "cache_cost_savings_pct": 29.0,
+      "metrics": {
+        "n_test": 15,
+        "exact_match_count": 15,
+        "exact_match_pct": 100.0,
+        "field_accuracy_pct": 100.0,
+        "valid_json_pct": 100.0
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 76.3,
+          "elapsed_s": 77.49,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-500-63322-9ffd2b5ecbf8",
+          "usage": {
+            "input_tokens": 48660,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 48660,
+            "output_tokens": 10856,
+            "reasoning_tokens": 10569,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.010294,
+            "uncached_equivalent_cost_usd": 0.010294
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 39.09,
+          "elapsed_s": 40.21,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-500-63322-9ffd2b5ecbf8",
+          "usage": {
+            "input_tokens": 48664,
+            "cached_tokens": 48384,
+            "uncached_input_tokens": 280,
+            "output_tokens": 6135,
+            "reasoning_tokens": 5850,
+            "cache_hit_pct": 99.42,
+            "list_cost_usd": 0.003579,
+            "uncached_equivalent_cost_usd": 0.007934
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 92.57,
+          "elapsed_s": 93.63,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-500-63322-9ffd2b5ecbf8",
+          "usage": {
+            "input_tokens": 48662,
+            "cached_tokens": 48384,
+            "uncached_input_tokens": 278,
+            "output_tokens": 13959,
+            "reasoning_tokens": 13672,
+            "cache_hit_pct": 99.43,
+            "list_cost_usd": 0.007491,
+            "uncached_equivalent_cost_usd": 0.011846
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "input": "Please process order PO-20831 via apex-freight to Munich: 2 x packing tape cases, quoted 17 USD apiece (need by tomorrow morning).",
+          "gold": {
+            "amt": 34,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 2,
+            "ref": "PO-20831",
+            "sku": "SKU-PT09",
+            "vnd": "apex-freight"
+          },
+          "pred": {
+            "amt": 34,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 2,
+            "ref": "PO-20831",
+            "sku": "SKU-PT09",
+            "vnd": "apex-freight"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q1",
+          "input": "Please process order PO-99954 via vanguard-mfg to Berlin: 27 x lithium battery packs, quoted 107 EUR apiece (rush delivery requested).",
+          "gold": {
+            "amt": 2889,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 27,
+            "ref": "PO-99954",
+            "sku": "SKU-LB88",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 2889,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 27,
+            "ref": "PO-99954",
+            "sku": "SKU-LB88",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q2",
+          "input": "[Munich] Requisition PO-43901 | vendor=delta-parts | 34 lithium battery packs @ EUR114 | note: rush delivery requested.",
+          "gold": {
+            "amt": 3876,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-43901",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 3876,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-43901",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q3",
+          "input": "[Boston] Requisition PO-24637 | vendor=kestrel-ops | 7 packing tape cases @ USD12 | note: rush delivery requested.",
+          "gold": {
+            "amt": 84,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "US-E1",
+            "pri": "P1",
+            "qty": 7,
+            "ref": "PO-24637",
+            "sku": "SKU-PT09",
+            "vnd": "kestrel-ops"
+          },
+          "pred": {
+            "amt": 84,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "US-E1",
+            "pri": "P1",
+            "qty": 7,
+            "ref": "PO-24637",
+            "sku": "SKU-PT09",
+            "vnd": "kestrel-ops"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q4",
+          "input": "PO#PO-35901 from solaris-pack (Toronto): ship 29x lithium battery packs at USD 114 each \u2014 rush delivery requested.",
+          "gold": {
+            "amt": 3306,
+            "ccy": "USD",
+            "esc": true,
+            "hub": "CA-C3",
+            "pri": "P1",
+            "qty": 29,
+            "ref": "PO-35901",
+            "sku": "SKU-LB88",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 3306,
+            "ccy": "USD",
+            "esc": true,
+            "hub": "CA-C3",
+            "pri": "P1",
+            "qty": 29,
+            "ref": "PO-35901",
+            "sku": "SKU-LB88",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q5",
+          "input": "Please process order PO-25931 via vanguard-mfg to Tokyo: 5 x usb-c dock hubs, quoted 62 GBP apiece (rush delivery requested).",
+          "gold": {
+            "amt": 310,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P1",
+            "qty": 5,
+            "ref": "PO-25931",
+            "sku": "SKU-UD31",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 310,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P1",
+            "qty": 5,
+            "ref": "PO-25931",
+            "sku": "SKU-UD31",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q6",
+          "input": "[Austin] Requisition PO-54231 | vendor=delta-parts | 36 thermal label rolls @ EUR11 | note: rush delivery requested.",
+          "gold": {
+            "amt": 396,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 36,
+            "ref": "PO-54231",
+            "sku": "SKU-TL90",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 396,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 36,
+            "ref": "PO-54231",
+            "sku": "SKU-TL90",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q7",
+          "input": "PO#PO-64664 from nordic-supply (Tokyo): ship 21x usb-c dock hubs at GBP 57 each \u2014 whenever next truck goes out.",
+          "gold": {
+            "amt": 1197,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P3",
+            "qty": 21,
+            "ref": "PO-64664",
+            "sku": "SKU-UD31",
+            "vnd": "nordic-supply"
+          },
+          "pred": {
+            "amt": 1197,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P3",
+            "qty": 21,
+            "ref": "PO-64664",
+            "sku": "SKU-UD31",
+            "vnd": "nordic-supply"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q8",
+          "input": "PO#PO-56824 from delta-parts (Berlin): ship 17x packing tape cases at USD 13 each \u2014 whenever next truck goes out.",
+          "gold": {
+            "amt": 221,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P3",
+            "qty": 17,
+            "ref": "PO-56824",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 221,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P3",
+            "qty": 17,
+            "ref": "PO-56824",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q9",
+          "input": "Hey ops, delta-parts just logged PO-26522 for Paris hub: 29 units of lithium battery packs (112 EUR/ea), standard replenishment.",
+          "gold": {
+            "amt": 3248,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-W2",
+            "pri": "P2",
+            "qty": 29,
+            "ref": "PO-26522",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 3248,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-W2",
+            "pri": "P2",
+            "qty": 29,
+            "ref": "PO-26522",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q10",
+          "input": "Hey ops, solaris-pack just logged PO-78623 for Tokyo hub: 6 units of thermal label rolls (14 EUR/ea), ASAP / line stopped.",
+          "gold": {
+            "amt": 84,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "AP-E9",
+            "pri": "P0",
+            "qty": 6,
+            "ref": "PO-78623",
+            "sku": "SKU-TL90",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 84,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "AP-E9",
+            "pri": "P0",
+            "qty": 6,
+            "ref": "PO-78623",
+            "sku": "SKU-TL90",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q11",
+          "input": "[Munich] Requisition PO-89869 | vendor=delta-parts | 34 packing tape cases @ GBP13 | note: rush delivery requested.",
+          "gold": {
+            "amt": 442,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-89869",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 442,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-89869",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q12",
+          "input": "PO#PO-65381 from vanguard-mfg (Berlin): ship 18x pallet wrap reels at GBP 22 each \u2014 standard replenishment.",
+          "gold": {
+            "amt": 396,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 18,
+            "ref": "PO-65381",
+            "sku": "SKU-PW18",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 396,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 18,
+            "ref": "PO-65381",
+            "sku": "SKU-PW18",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q13",
+          "input": "[Austin] Requisition PO-35119 | vendor=solaris-pack | 34 cold-chain sensors @ GBP95 | note: ASAP / line stopped.",
+          "gold": {
+            "amt": 3230,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P0",
+            "qty": 34,
+            "ref": "PO-35119",
+            "sku": "SKU-CS55",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 3230,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P0",
+            "qty": 34,
+            "ref": "PO-35119",
+            "sku": "SKU-CS55",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q14",
+          "input": "PO#PO-85148 from vanguard-mfg (Lyon): ship 19x packing tape cases at GBP 14 each \u2014 rush delivery requested.",
+          "gold": {
+            "amt": 266,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-W2",
+            "pri": "P1",
+            "qty": 19,
+            "ref": "PO-85148",
+            "sku": "SKU-PT09",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 266,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-W2",
+            "pri": "P1",
+            "qty": 19,
+            "ref": "PO-85148",
+            "sku": "SKU-PT09",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        }
+      ]
+    },
+    {
+      "method": "ZeroGrad Generative Mega-ICL (SubQ Savant 1.4)",
+      "shots": 1500,
+      "input_tokens": 145548,
+      "cold_elapsed_s": 73.69,
+      "warm_elapsed_s": 193.86,
+      "warm_cache_hit_pct": 99.81,
+      "total_list_cost_usd": 0.052351,
+      "cache_cost_savings_pct": 33.3,
+      "metrics": {
+        "n_test": 15,
+        "exact_match_count": 15,
+        "exact_match_pct": 100.0,
+        "field_accuracy_pct": 100.0,
+        "valid_json_pct": 100.0
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 72.03,
+          "elapsed_s": 73.69,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-1500-63322-8aade2de12aa",
+          "usage": {
+            "input_tokens": 145548,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 145548,
+            "output_tokens": 9669,
+            "reasoning_tokens": 9381,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.019389,
+            "uncached_equivalent_cost_usd": 0.019389
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 179.04,
+          "elapsed_s": 179.91,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-1500-63322-8aade2de12aa",
+          "usage": {
+            "input_tokens": 145552,
+            "cached_tokens": 145280,
+            "uncached_input_tokens": 272,
+            "output_tokens": 29048,
+            "reasoning_tokens": 28763,
+            "cache_hit_pct": 99.81,
+            "list_cost_usd": 0.016004,
+            "uncached_equivalent_cost_usd": 0.029079
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 205.88,
+          "elapsed_s": 207.81,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-erpjson-1500-63322-8aade2de12aa",
+          "usage": {
+            "input_tokens": 145550,
+            "cached_tokens": 145280,
+            "uncached_input_tokens": 270,
+            "output_tokens": 30956,
+            "reasoning_tokens": 30669,
+            "cache_hit_pct": 99.81,
+            "list_cost_usd": 0.016958,
+            "uncached_equivalent_cost_usd": 0.030033
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "input": "Please process order PO-20831 via apex-freight to Munich: 2 x packing tape cases, quoted 17 USD apiece (need by tomorrow morning).",
+          "gold": {
+            "amt": 34,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 2,
+            "ref": "PO-20831",
+            "sku": "SKU-PT09",
+            "vnd": "apex-freight"
+          },
+          "pred": {
+            "amt": 34,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 2,
+            "ref": "PO-20831",
+            "sku": "SKU-PT09",
+            "vnd": "apex-freight"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q1",
+          "input": "Please process order PO-99954 via vanguard-mfg to Berlin: 27 x lithium battery packs, quoted 107 EUR apiece (rush delivery requested).",
+          "gold": {
+            "amt": 2889,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 27,
+            "ref": "PO-99954",
+            "sku": "SKU-LB88",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 2889,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 27,
+            "ref": "PO-99954",
+            "sku": "SKU-LB88",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q2",
+          "input": "[Munich] Requisition PO-43901 | vendor=delta-parts | 34 lithium battery packs @ EUR114 | note: rush delivery requested.",
+          "gold": {
+            "amt": 3876,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-43901",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 3876,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-43901",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q3",
+          "input": "[Boston] Requisition PO-24637 | vendor=kestrel-ops | 7 packing tape cases @ USD12 | note: rush delivery requested.",
+          "gold": {
+            "amt": 84,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "US-E1",
+            "pri": "P1",
+            "qty": 7,
+            "ref": "PO-24637",
+            "sku": "SKU-PT09",
+            "vnd": "kestrel-ops"
+          },
+          "pred": {
+            "amt": 84,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "US-E1",
+            "pri": "P1",
+            "qty": 7,
+            "ref": "PO-24637",
+            "sku": "SKU-PT09",
+            "vnd": "kestrel-ops"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q4",
+          "input": "PO#PO-35901 from solaris-pack (Toronto): ship 29x lithium battery packs at USD 114 each \u2014 rush delivery requested.",
+          "gold": {
+            "amt": 3306,
+            "ccy": "USD",
+            "esc": true,
+            "hub": "CA-C3",
+            "pri": "P1",
+            "qty": 29,
+            "ref": "PO-35901",
+            "sku": "SKU-LB88",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 3306,
+            "ccy": "USD",
+            "esc": true,
+            "hub": "CA-C3",
+            "pri": "P1",
+            "qty": 29,
+            "ref": "PO-35901",
+            "sku": "SKU-LB88",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q5",
+          "input": "Please process order PO-25931 via vanguard-mfg to Tokyo: 5 x usb-c dock hubs, quoted 62 GBP apiece (rush delivery requested).",
+          "gold": {
+            "amt": 310,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P1",
+            "qty": 5,
+            "ref": "PO-25931",
+            "sku": "SKU-UD31",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 310,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P1",
+            "qty": 5,
+            "ref": "PO-25931",
+            "sku": "SKU-UD31",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q6",
+          "input": "[Austin] Requisition PO-54231 | vendor=delta-parts | 36 thermal label rolls @ EUR11 | note: rush delivery requested.",
+          "gold": {
+            "amt": 396,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 36,
+            "ref": "PO-54231",
+            "sku": "SKU-TL90",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 396,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P1",
+            "qty": 36,
+            "ref": "PO-54231",
+            "sku": "SKU-TL90",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q7",
+          "input": "PO#PO-64664 from nordic-supply (Tokyo): ship 21x usb-c dock hubs at GBP 57 each \u2014 whenever next truck goes out.",
+          "gold": {
+            "amt": 1197,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P3",
+            "qty": 21,
+            "ref": "PO-64664",
+            "sku": "SKU-UD31",
+            "vnd": "nordic-supply"
+          },
+          "pred": {
+            "amt": 1197,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "AP-E9",
+            "pri": "P3",
+            "qty": 21,
+            "ref": "PO-64664",
+            "sku": "SKU-UD31",
+            "vnd": "nordic-supply"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q8",
+          "input": "PO#PO-56824 from delta-parts (Berlin): ship 17x packing tape cases at USD 13 each \u2014 whenever next truck goes out.",
+          "gold": {
+            "amt": 221,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P3",
+            "qty": 17,
+            "ref": "PO-56824",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 221,
+            "ccy": "USD",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P3",
+            "qty": 17,
+            "ref": "PO-56824",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q9",
+          "input": "Hey ops, delta-parts just logged PO-26522 for Paris hub: 29 units of lithium battery packs (112 EUR/ea), standard replenishment.",
+          "gold": {
+            "amt": 3248,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-W2",
+            "pri": "P2",
+            "qty": 29,
+            "ref": "PO-26522",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 3248,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "EU-W2",
+            "pri": "P2",
+            "qty": 29,
+            "ref": "PO-26522",
+            "sku": "SKU-LB88",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q10",
+          "input": "Hey ops, solaris-pack just logged PO-78623 for Tokyo hub: 6 units of thermal label rolls (14 EUR/ea), ASAP / line stopped.",
+          "gold": {
+            "amt": 84,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "AP-E9",
+            "pri": "P0",
+            "qty": 6,
+            "ref": "PO-78623",
+            "sku": "SKU-TL90",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 84,
+            "ccy": "EUR",
+            "esc": true,
+            "hub": "AP-E9",
+            "pri": "P0",
+            "qty": 6,
+            "ref": "PO-78623",
+            "sku": "SKU-TL90",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q11",
+          "input": "[Munich] Requisition PO-89869 | vendor=delta-parts | 34 packing tape cases @ GBP13 | note: rush delivery requested.",
+          "gold": {
+            "amt": 442,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-89869",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "pred": {
+            "amt": 442,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "EU-N1",
+            "pri": "P1",
+            "qty": 34,
+            "ref": "PO-89869",
+            "sku": "SKU-PT09",
+            "vnd": "delta-parts"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q12",
+          "input": "PO#PO-65381 from vanguard-mfg (Berlin): ship 18x pallet wrap reels at GBP 22 each \u2014 standard replenishment.",
+          "gold": {
+            "amt": 396,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 18,
+            "ref": "PO-65381",
+            "sku": "SKU-PW18",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 396,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-N1",
+            "pri": "P2",
+            "qty": 18,
+            "ref": "PO-65381",
+            "sku": "SKU-PW18",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q13",
+          "input": "[Austin] Requisition PO-35119 | vendor=solaris-pack | 34 cold-chain sensors @ GBP95 | note: ASAP / line stopped.",
+          "gold": {
+            "amt": 3230,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P0",
+            "qty": 34,
+            "ref": "PO-35119",
+            "sku": "SKU-CS55",
+            "vnd": "solaris-pack"
+          },
+          "pred": {
+            "amt": 3230,
+            "ccy": "GBP",
+            "esc": true,
+            "hub": "US-S4",
+            "pri": "P0",
+            "qty": 34,
+            "ref": "PO-35119",
+            "sku": "SKU-CS55",
+            "vnd": "solaris-pack"
+          },
+          "exact_match": true
+        },
+        {
+          "query_id": "Q14",
+          "input": "PO#PO-85148 from vanguard-mfg (Lyon): ship 19x packing tape cases at GBP 14 each \u2014 rush delivery requested.",
+          "gold": {
+            "amt": 266,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-W2",
+            "pri": "P1",
+            "qty": 19,
+            "ref": "PO-85148",
+            "sku": "SKU-PT09",
+            "vnd": "vanguard-mfg"
+          },
+          "pred": {
+            "amt": 266,
+            "ccy": "GBP",
+            "esc": false,
+            "hub": "EU-W2",
+            "pri": "P1",
+            "qty": 19,
+            "ref": "PO-85148",
+            "sku": "SKU-PT09",
+            "vnd": "vanguard-mfg"
+          },
+          "exact_match": true
+        }
+      ]
+    }
+  ],
+  "wall_time_s": 761.2
+}

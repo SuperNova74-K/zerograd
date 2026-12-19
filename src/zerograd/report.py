@@ -18,6 +18,7 @@ def _load_artifacts(results_dir: Path) -> dict[str, Any]:
         "scaling": None,
         "scale_2m": None,
         "audit_repair": None,
+        "generative_json": None,
         "extra": [],
     }
     if not results_dir.exists():
@@ -34,6 +35,8 @@ def _load_artifacts(results_dir: Path) -> dict[str, Any]:
             artifacts["scale_2m"] = data
         elif btype == "audit_and_repair":
             artifacts["audit_repair"] = data
+        elif btype == "generative_json":
+            artifacts["generative_json"] = data
         else:
             artifacts["extra"].append({"file": p.name, "data": data})
     return artifacts
@@ -328,10 +331,11 @@ def build_html_report(results_dir: str | Path, out_path: str | Path) -> Path:
     scaling = artifacts["scaling"]
     scale_2m = artifacts["scale_2m"]
     audit_rep = artifacts["audit_repair"]
+    gen_json = artifacts["generative_json"]
 
     # Export matched standalone SVG charts for README
     docs_dir = out.parent.parent / "docs"
-    if scaling or scale_2m:
+    if scaling or scale_2m or gen_json:
         docs_dir.mkdir(parents=True, exist_ok=True)
         if scaling:
             (docs_dir / "clinc150_scaling.svg").write_text(
@@ -355,6 +359,30 @@ def build_html_report(results_dir: str | Path, out_path: str | Path) -> Path:
                     x_label_key="tokens",
                     title="20 Newsgroups — 2.09M-token scaling",
                     subtitle="10,834 full documents in one cached prefix · 99.9% cache hit · 0.0% OOS hallucination",
+                    standalone=True,
+                ),
+                encoding="utf-8",
+            )
+        if gen_json:
+            norm_curve = [
+                {
+                    **pt,
+                    "metrics": {
+                        "accuracy_pct": pt["metrics"]["exact_match_pct"],
+                        "in_scope_accuracy_pct": pt["metrics"]["field_accuracy_pct"],
+                    },
+                }
+                for pt in gen_json.get("icl_curve", [])
+            ]
+            rag_exact = gen_json.get("rag_baseline", {}).get("metrics", {}).get("exact_match_pct")
+            (docs_dir / "generative_json_scaling.svg").write_text(
+                _svg_scaling_chart(
+                    norm_curve,
+                    rag_acc=rag_exact,
+                    logreg_acc=None,
+                    x_label_key="shots",
+                    title="Structured JSON Synthesis — Zero Written Spec",
+                    subtitle="Free-text ops orders to 9-field ERP JSON · impossible for classification/decision models",
                     standalone=True,
                 ),
                 encoding="utf-8",
@@ -416,6 +444,96 @@ def build_html_report(results_dir: str | Path, out_path: str | Path) -> Path:
                 {_render_comparison_side(scaling, prefer_max_tokens=False)}
               </div>
               {_render_ledger_table(scaling, highlight_last=False)}
+            </div>
+            """
+        )
+
+    if gen_json:
+        tabs.append(("panel-gen", "Structured JSON Synthesis"))
+        norm_curve = [
+            {
+                **pt,
+                "metrics": {
+                    "accuracy_pct": pt["metrics"]["exact_match_pct"],
+                    "in_scope_accuracy_pct": pt["metrics"]["field_accuracy_pct"],
+                },
+            }
+            for pt in gen_json.get("icl_curve", [])
+        ]
+        rag_g = gen_json.get("rag_baseline")
+        rag_exact = rag_g["metrics"]["exact_match_pct"] if rag_g else None
+        svg_gen = _svg_scaling_chart(
+            norm_curve,
+            rag_acc=rag_exact,
+            logreg_acc=None,
+            x_label_key="shots",
+            title="Structured JSON Synthesis — Zero Written Spec",
+            subtitle="Free-text procurement logs to 9-field ERP JSON · impossible for classification/decision models",
+        )
+        gen_rows = []
+        for idx, pt in enumerate(gen_json.get("icl_curve", [])):
+            m = pt["metrics"]
+            is_star = idx == len(gen_json["icl_curve"]) - 1
+            gen_rows.append(
+                f"<tr class='{'row-focus' if is_star else ''}'>"
+                f"<td><strong>{pt['shots']:,} pairs</strong></td>"
+                f"<td class='num'>{pt['input_tokens']:,}</td>"
+                f"<td class='num strong'>{m['exact_match_pct']:.1f}%</td>"
+                f"<td class='num'>{m['field_accuracy_pct']:.1f}%</td>"
+                f"<td class='num'>{m['valid_json_pct']:.1f}%</td>"
+                f"<td class='num pos'>{pt['warm_cache_hit_pct']:.1f}%</td>"
+                f"<td class='num'>{pt['cold_elapsed_s']:.1f}s / {pt['warm_elapsed_s']:.1f}s</td>"
+                f"<td class='num'>${pt['total_list_cost_usd']:.4f}</td>"
+                "</tr>"
+            )
+        if rag_g:
+            rm = rag_g["metrics"]
+            gen_rows.append(
+                "<tr class='row-base'>"
+                f"<td>{_esc(rag_g['method'])}</td>"
+                f"<td class='num'>~{rag_g['avg_input_tokens']:,} / query</td>"
+                f"<td class='num'>{rm['exact_match_pct']:.1f}%</td>"
+                f"<td class='num'>{rm['field_accuracy_pct']:.1f}%</td>"
+                f"<td class='num'>{rm['valid_json_pct']:.1f}%</td>"
+                f"<td class='num muted'>0.0%</td>"
+                f"<td class='num'>{rag_g['avg_elapsed_s']:.1f}s / query</td>"
+                f"<td class='num'>${rag_g['total_list_cost_usd']:.4f}</td>"
+                "</tr>"
+            )
+
+        sample_pred_html = ""
+        last_pt = gen_json["icl_curve"][-1] if gen_json.get("icl_curve") else None
+        if last_pt and last_pt.get("predictions"):
+            sp = last_pt["predictions"][0]
+            sample_pred_html = (
+                "<aside class='side-summary' aria-label='Live generated JSON example'>"
+                "<p class='finding-delta'>Not just classification</p>"
+                "<p class='finding-copy'>A decision model can only pick from fixed labels. ZeroGrad extracts free-text IDs, infers undocumented warehouse/SKU mappings, multiplies prices, and emits strict nested JSON with zero written spec.</p>"
+                f"<p class='note'><strong>Raw input:</strong><br/>{_esc(sp['input'])}</p>"
+                f"<p class='note'><strong>Generated JSON (exact match):</strong><br/><code>{_esc(json.dumps(sp['pred']))}</code></p>"
+                "</aside>"
+            )
+
+        panels.append(
+            f"""
+            <div id="panel-gen" class="view-panel" role="tabpanel" {'hidden' if len(panels) > 0 else ''}>
+              <p class="view-intro">ZeroGrad works for any input-to-output task that fits in context, not just classification. Here, SubQ Savant 1.4 learns an undocumented 9-field ERP JSON schema (free-text PO/vendor extraction, internal hub/SKU codes, subtotal arithmetic, and escalation rules) purely from historical pairs.</p>
+              <div class="split">
+                <div class="chart-frame">{svg_gen}<div class="chart-tip" aria-live="polite">Select or hover a point to inspect exact JSON match, cache hit, and latency.</div></div>
+                {sample_pred_html}
+              </div>
+              <div class="table-scroll">
+                <table class="ledger">
+                  <thead>
+                    <tr>
+                      <th>Training pairs / baseline</th><th class="num">Input tokens</th><th class="num">Exact JSON</th>
+                      <th class="num">Field accuracy</th><th class="num">Valid JSON</th><th class="num">Cache hit</th>
+                      <th class="num">Cold / warm</th><th class="num">List cost</th>
+                    </tr>
+                  </thead>
+                  <tbody>{''.join(gen_rows)}</tbody>
+                </table>
+              </div>
             </div>
             """
         )

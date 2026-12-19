@@ -8,6 +8,7 @@ from pathlib import Path
 from zerograd.audit import audit_dataset_tfidf_baseline, build_audit_benchmark
 from zerograd.baselines import evaluate_classical_baselines
 from zerograd.client import CallUsage
+from zerograd.generate import build_erp_json_benchmark, load_pair_file, score_structured_predictions
 from zerograd.datasets import (
     ABSTAIN_LABEL,
     Example,
@@ -186,3 +187,18 @@ def test_custom_csv_loader_and_html_report(tmp_path: Path) -> None:
     assert "ZeroGrad — Live SubQ Savant 1.4 Verification Report" in text
     assert "99.8%" in text
     assert "<svg" in text
+
+
+def test_generative_json_benchmark_and_scoring(tmp_path: Path) -> None:
+    train, test = build_erp_json_benchmark(n_train=30, n_test=5, seed=42)
+    assert len(train) == 30 and len(test) == 5
+    gold = [ex.output_text for ex in test]
+    perfect = score_structured_predictions(gold, gold)
+    assert perfect["exact_match_pct"] == 100.0
+    assert perfect["field_accuracy_pct"] == 100.0
+
+    # Test JSONL pair loading
+    p = tmp_path / "pairs.jsonl"
+    p.write_text('{"input": "a", "output": {"k": 1}}\n{"input": "b", "output": {"k": 2}}\n', encoding="utf-8")
+    loaded = load_pair_file(p)
+    assert len(loaded) == 2 and '"k":1' in loaded[0].output_text

@@ -18,6 +18,7 @@ from .benchmark import (
 )
 from .client import SavantClient
 from .datasets import ABSTAIN_LABEL, load_custom_file
+from .generate import evaluate_generative_icl, load_pair_file, run_generative_json_benchmark
 from .icl import evaluate_many_shot_icl
 from .report import build_html_report
 
@@ -148,6 +149,64 @@ def audit_cmd(
     else:
         res = run_audit_and_repair_benchmark(client, dataset_name=dataset, n_train=n_train, out_path=out)
         console.print(f"[bold green]Saved audit + repair benchmark to {out}[/bold green] ({res['wall_time_s']}s)")
+
+
+@app.command("learn")
+def learn_cmd(
+    train: Path = typer.Option(..., "--train", help="Path to (input, output) CSV or JSONL training pairs."),
+    queries: Path = typer.Option(..., "--queries", help="Path to new input CSV or JSONL queries."),
+    input_col: str = typer.Option("input", "--input-col", help="Input column/key name."),
+    output_col: str = typer.Option("output", "--output-col", help="Target output column/key name."),
+    json_outputs: bool = typer.Option(True, "--json-outputs/--text-outputs", help="Whether outputs are structured JSON objects or free text."),
+    effort: str = typer.Option("low", "--effort", help="Savant reasoning effort: low | high | max."),
+    batch_size: int = typer.Option(10, "--batch-size", help="Queries per prefix-cached call."),
+    out: Optional[Path] = typer.Option(None, "--out", help="Optional JSON output path."),
+) -> None:
+    """General-purpose Zero-Gradient Mega-ICL for ANY input->output task (JSON extraction, SQL/DSL, rewriting, regression)."""
+    train_pairs = load_pair_file(train, input_col=input_col, output_col=output_col)
+    query_pairs = load_pair_file(queries, input_col=input_col, output_col=output_col)
+    client = SavantClient()
+    res = evaluate_generative_icl(
+        client,
+        train_pairs,
+        query_pairs,
+        batch_size=batch_size,
+        effort=effort,
+        cache_tag="cli-learn",
+        json_outputs=json_outputs,
+    )
+
+    table = Table(title=f"ZeroGrad General-Purpose Predictions ({len(train_pairs)} pairs, {res['input_tokens']:,} tokens)")
+    table.add_column("Query ID")
+    table.add_column("Input Preview")
+    table.add_column("Predicted Output", style="bold cyan")
+    for p in res["predictions"][:20]:
+        pred_str = json.dumps(p["pred"], separators=(",", ":")) if isinstance(p["pred"], (dict, list)) else str(p["pred"])
+        table.add_row(p["query_id"], p["input"][:60], pred_str[:90])
+    console.print(table)
+    if res["metrics"]:
+        console.print(
+            f"[green]Exact Match:[/green] {res['metrics']['exact_match_pct']}% | "
+            f"[green]Field Accuracy:[/green] {res['metrics']['field_accuracy_pct']}% | "
+            f"[green]Cache Hit:[/green] {res['warm_cache_hit_pct']}%"
+        )
+    if out:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(res, indent=2), encoding="utf-8")
+        console.print(f"Saved outputs to {out}")
+
+
+@app.command("bench-generate")
+def bench_generate_cmd(
+    shots: str = typer.Option("5,50,500,1200", "--shots", help="Comma-separated shot counts."),
+    n_test: int = typer.Option(20, "--n-test", help="Number of held-out test records."),
+    out: Path = typer.Option(Path("results/generative_json_scaling.json"), "--out", help="Output JSON artifact path."),
+) -> None:
+    """Run live non-classification Structured JSON Synthesis benchmark vs matched RAG-10."""
+    client = SavantClient()
+    shots_list = [int(x.strip()) for x in shots.split(",") if x.strip()]
+    res = run_generative_json_benchmark(client, shots_list=shots_list, n_test=n_test, out_path=out)
+    console.print(f"[bold green]Saved generative JSON benchmark to {out}[/bold green] ({res['wall_time_s']}s)")
 
 
 @app.command("report")

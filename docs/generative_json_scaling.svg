@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" class="chart-svg" role="img" aria-label="Structured JSON Synthesis — Zero Written Spec">
+<style>.ct-title { font-family: 'Figtree', 'Helvetica Neue', system-ui, sans-serif; fill: #171614; font-size: 16px; font-weight: 600; }.ct-sub { font-family: 'Figtree', 'Helvetica Neue', system-ui, sans-serif; fill: #69645B; font-size: 12px; }.ct-grid { stroke: #E5E0D6; stroke-width: 1; }.ct-axis { font-family: 'Figtree', system-ui, sans-serif; fill: #69645B; font-size: 11.5px; font-variant-numeric: tabular-nums; }.ct-x { font-family: 'Figtree', system-ui, sans-serif; fill: #171614; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }.ct-xsub { font-family: 'Figtree', system-ui, sans-serif; fill: #69645B; font-size: 11.5px; font-variant-numeric: tabular-nums; }.ct-area { fill: #D63F1E; fill-opacity: 0.06; }.ct-line { stroke: #D63F1E; stroke-width: 2.6; }.ct-inscope { stroke: #171614; stroke-width: 1.5; stroke-dasharray: 4 4; opacity: 0.65; }.ct-dot { fill: #F7F5F0; stroke: #D63F1E; stroke-width: 2.6; }.ct-val { font-family: 'Figtree', system-ui, sans-serif; fill: #171614; font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }.ct-rag { stroke: #69645B; stroke-width: 1.5; stroke-dasharray: 6 4; }.ct-rag-lbl { font-family: 'Figtree', system-ui, sans-serif; fill: #524E47; font-size: 11.5px; font-weight: 500; }.ct-lr { stroke: #9E988C; stroke-width: 1.2; stroke-dasharray: 2 4; }.ct-lr-lbl { font-family: 'Figtree', system-ui, sans-serif; fill: #69645B; font-size: 11px; }.ct-legend { font-family: 'Figtree', system-ui, sans-serif; fill: #524E47; font-size: 11.5px; }</style><rect width="760" height="340" rx="10" fill="#F7F5F0" stroke="#DDD8CE" stroke-width="1.2"/>
+<text x="58" y="26" class="ct-title">Structured JSON Synthesis — Zero Written Spec</text>
+<text x="58" y="46" class="ct-sub">Free-text ops orders to 9-field ERP JSON · impossible for classification/decision models</text>
+<line x1="514" y1="22" x2="532" y2="22" class="ct-line"/><text x="538" y="26" class="ct-legend">ZeroGrad overall</text><line x1="642" y1="22" x2="660" y2="22" class="ct-inscope"/><text x="666" y="26" class="ct-legend">In-scope</text>
+<line x1="58" y1="284.0" x2="704" y2="284.0" class="ct-grid"/>
+<text x="48" y="288.0" text-anchor="end" class="ct-axis">0%</text>
+<line x1="58" y1="230.0" x2="704" y2="230.0" class="ct-grid"/>
+<text x="48" y="234.0" text-anchor="end" class="ct-axis">25%</text>
+<line x1="58" y1="176.0" x2="704" y2="176.0" class="ct-grid"/>
+<text x="48" y="180.0" text-anchor="end" class="ct-axis">50%</text>
+<line x1="58" y1="122.0" x2="704" y2="122.0" class="ct-grid"/>
+<text x="48" y="126.0" text-anchor="end" class="ct-axis">75%</text>
+<line x1="58" y1="68.0" x2="704" y2="68.0" class="ct-grid"/>
+<text x="48" y="72.0" text-anchor="end" class="ct-axis">100%</text>
+<line x1="58" y1="111.2" x2="704" y2="111.2" class="ct-rag"/>
+<text x="702" y="104.2" text-anchor="end" class="ct-rag-lbl">RAG-20 + Savant 1.4: 80.0%</text>
+<polygon points="58.0,284.0 58.0,212.0 273.3,68.0 488.7,68.0 704.0,68.0 704.0,284.0" class="ct-area"/>
+<polyline points="58.0,92.0 273.3,68.0 488.7,68.0 704.0,68.0" fill="none" class="ct-inscope"/>
+<polyline points="58.0,212.0 273.3,68.0 488.7,68.0 704.0,68.0" fill="none" class="ct-line"/>
+<g class="pt-node" tabindex="0" data-tip="5 shots (881 tokens): 33.3% overall, 88.9% in-scope, 0.0% abstain F1, 0.0% cached, 59.1s warm."><circle cx="58.0" cy="212.0" r="5" class="ct-dot"/><circle cx="58.0" cy="212.0" r="14" fill="transparent"/><text x="58.0" y="200.0" text-anchor="middle" class="ct-val">33.3%</text></g>
+<text x="58.0" y="312" text-anchor="middle" class="ct-x">5 shots</text>
+<text x="58.0" y="329" text-anchor="middle" class="ct-xsub">1K tok</text>
+<g class="pt-node" tabindex="0" data-tip="50 shots (5,241 tokens): 100.0% overall, 100.0% in-scope, 0.0% abstain F1, 47.6% cached, 56.6s warm."><circle cx="273.3" cy="68.0" r="5" class="ct-dot"/><circle cx="273.3" cy="68.0" r="14" fill="transparent"/><text x="273.3" y="56.0" text-anchor="middle" class="ct-val">100.0%</text></g>
+<text x="273.3" y="312" text-anchor="middle" class="ct-x">50 shots</text>
+<text x="273.3" y="329" text-anchor="middle" class="ct-xsub">5K tok</text>
+<g class="pt-node" tabindex="0" data-tip="500 shots (48,660 tokens): 100.0% overall, 100.0% in-scope, 0.0% abstain F1, 99.4% cached, 66.9s warm."><circle cx="488.7" cy="68.0" r="5" class="ct-dot"/><circle cx="488.7" cy="68.0" r="14" fill="transparent"/><text x="488.7" y="56.0" text-anchor="middle" class="ct-val">100.0%</text></g>
+<text x="488.7" y="312" text-anchor="middle" class="ct-x">500 shots</text>
+<text x="488.7" y="329" text-anchor="middle" class="ct-xsub">49K tok</text>
+<g class="pt-node" tabindex="0" data-tip="1,500 shots (145,548 tokens): 100.0% overall, 100.0% in-scope, 0.0% abstain F1, 99.8% cached, 193.9s warm."><circle cx="704.0" cy="68.0" r="5" class="ct-dot"/><circle cx="704.0" cy="68.0" r="14" fill="transparent"/><text x="704.0" y="56.0" text-anchor="middle" class="ct-val">100.0%</text></g>
+<text x="704.0" y="312" text-anchor="middle" class="ct-x">1,500 shots</text>
+<text x="704.0" y="329" text-anchor="middle" class="ct-xsub">146K tok</text>
+</svg>

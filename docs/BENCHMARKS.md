@@ -4,7 +4,24 @@ Every metric below comes from live API runs against **`subq-savant-1.4`**, with 
 
 ---
 
-## 1. Multi-Million-Token Document Classification (`20 Newsgroups`)
+## 1. Beyond Classification: Zero-Spec Structured JSON Synthesis (`erp_order_to_json`)
+
+- **Why a decision model (e.g., Snap) cannot do this:** Outputs are arbitrary 9-field JSON objects requiring free-text entity extraction (`ref` PO number, `vnd` vendor handle), undocumented city→hub & item→SKU mappings, exact integer arithmetic (`amt = qty × unit_price`), and an undocumented conditional boolean (`esc = (pri == P0 or qty >= 25)`), inferred strictly from `(input → JSON)` history with **zero written spec**.
+- **Artifact:** [`results/generative_json_scaling.json`](../results/generative_json_scaling.json)
+
+| Method / Scale | Input Tokens | Exact JSON Match | Field Accuracy | Valid JSON | Cache Hit | Cold / Warm Latency |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ZeroGrad (`5 pairs`) | 881 | 33.3% | 88.9% | 100.0% | 0.0% | 54.8s / 59.1s |
+| ZeroGrad (`50 pairs`) | 5,241 | **100.0%** | **100.0%** | 100.0% | 47.6% | 72.7s / 56.6s |
+| ZeroGrad (`500 pairs`) | 48,660 | **100.0%** | **100.0%** | 100.0% | **99.4%** | 77.5s / 66.9s |
+| **ZeroGrad (`1,500 pairs`)** | **145,548** | **100.0%** | **100.0%** | **100.0%** | **99.8%** | 73.7s / 193.9s |
+| *Matched `RAG-10 + Savant 1.4`* | ~1,068/q | 80.0% | 97.0% | 100.0% | 0.0% | per-query |
+
+**Key takeaway:** Top-10 retrieval frequently retrieves examples matching the *item* or the *city* while missing the other undocumented code, capping `RAG-10` at **80.0%** exact JSON. Holding the full pair table in Savant's cached context achieves **100.0% exact JSON** (`+20.0 pts` vs `RAG-10`).
+
+---
+
+## 2. Multi-Million-Token Document Classification (`20 Newsgroups`)
 
 - **Setup:** Up to **10,834 full raw training documents** (**2,086,695 tokens**) packed into one immutable cached prompt. All 20 topic names are replaced with opaque codes (`T00–T19`) so pretrained label priors cannot guess from class names, plus 6 out-of-domain queries where the right answer is `ABSTAIN` (*"I don't know / none of the above"*).
 - **Artifact:** [`results/scale_2m_newsgroups20.json`](../results/scale_2m_newsgroups20.json)
@@ -79,7 +96,9 @@ ZeroGrad delivers the largest wins whenever:
 
 | Command | Description |
 | --- | --- |
-| `zerograd predict --train data.csv --queries test.csv --abstain` | Fit any CSV/JSONL into Savant's cached prefix and classify queries |
+| `zerograd learn --train pairs.jsonl --queries test.jsonl` | General-purpose `(input -> JSON/text)` Mega-ICL for any task |
+| `zerograd bench-generate --shots 5,50,500,1500 --n-test 15` | Run live non-classification Structured JSON Synthesis benchmark vs `RAG-10` |
+| `zerograd predict --train data.csv --queries test.csv --abstain` | Fit any classification CSV/JSONL into Savant's cached prefix |
 | `zerograd scale --dataset clinc150 --shots 20,150,1500,15000 --opaque --abstain` | Run Many-Shot scaling curve + matched `RAG-20` & TF-IDF baselines |
 | `zerograd scale-2m --budgets 10000,250000,1000000,2400000 --opaque` | Reproduce the 2.09M-token `20 Newsgroups` benchmark |
 | `zerograd audit --dataset banking77 --n-train 2500` | Run whole-dataset audit vs chunked/TF-IDF + zero-gradient repair loop |
