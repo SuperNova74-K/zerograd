@@ -1,37 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" class="chart-svg" role="img" aria-label="CLINC150 (150 Opaque Classes) + Calibrated ABSTAIN — ZeroGrad vs RAG-20">
-<style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }.chart-title { fill: #ffffff; font-size: 14.5px; font-weight: 700; }.grid-line { stroke: #1f2b3e; stroke-width: 1; }.axis-label, .axis-sub { fill: #8fa3bf; font-size: 11px; }.axis-x { fill: #e6edf7; font-size: 11.5px; font-weight: 600; }.line-main { stroke: #58a6ff; stroke-width: 3; }.line-inscope { stroke: #3fb950; stroke-width: 2; stroke-dasharray: 5 4; }.dot-main { fill: #58a6ff; stroke: #0e1420; stroke-width: 2; }.point-val { fill: #ffffff; font-size: 12px; font-weight: 700; }.baseline-rag { stroke: #d29922; stroke-width: 2; stroke-dasharray: 6 4; }.baseline-rag-lbl { fill: #d29922; font-size: 11px; font-weight: 600; }.baseline-lr { stroke: #bc8cff; stroke-width: 1.5; stroke-dasharray: 3 4; }.baseline-lr-lbl { fill: #bc8cff; font-size: 11px; font-weight: 600; }.legend-lbl { fill: #b8c7dc; font-size: 10.5px; }</style><rect width="720" height="320" rx="12" fill="#0e1420" stroke="#243045" stroke-width="1"/>
-<text x="60" y="25" class="chart-title">CLINC150 (150 Opaque Classes) + Calibrated ABSTAIN — ZeroGrad vs RAG-20</text>
-<line x1="500" y1="21" x2="518" y2="21" class="line-main"/><text x="523" y="25" class="legend-lbl">Overall Acc</text><line x1="598" y1="21" x2="616" y2="21" class="line-inscope"/><text x="621" y="25" class="legend-lbl">In-Scope Acc</text>
-<line x1="60" y1="268.0" x2="664" y2="268.0" class="grid-line"/>
-<text x="52" y="272.0" text-anchor="end" class="axis-label">0%</text>
-<line x1="60" y1="212.0" x2="664" y2="212.0" class="grid-line"/>
-<text x="52" y="216.0" text-anchor="end" class="axis-label">25%</text>
-<line x1="60" y1="156.0" x2="664" y2="156.0" class="grid-line"/>
-<text x="52" y="160.0" text-anchor="end" class="axis-label">50%</text>
-<line x1="60" y1="100.0" x2="664" y2="100.0" class="grid-line"/>
-<text x="52" y="104.0" text-anchor="end" class="axis-label">75%</text>
-<line x1="60" y1="44.0" x2="664" y2="44.0" class="grid-line"/>
-<text x="52" y="48.0" text-anchor="end" class="axis-label">100%</text>
-<line x1="60" y1="77.6" x2="664" y2="77.6" class="baseline-rag"/>
-<text x="660" y="71.6" text-anchor="end" class="baseline-rag-lbl">RAG-20 + Savant 1.4: 85.0%</text>
-<line x1="60" y1="96.3" x2="664" y2="96.3" class="baseline-lr"/>
-<text x="660" y="110.3" text-anchor="end" class="baseline-lr-lbl">TF-IDF LogReg (full train): 76.7%</text>
-<polyline points="60.0,178.4 261.3,73.9 462.7,53.9 664.0,53.9" fill="none" class="line-inscope"/>
-<polyline points="60.0,148.5 261.3,70.1 462.7,55.2 664.0,58.9" fill="none" class="line-main"/>
-<circle cx="60.0" cy="148.5" r="5.5" class="dot-main"/>
-<text x="60.0" y="137.5" text-anchor="middle" class="point-val">53.3%</text>
-<text x="60.0" y="294" text-anchor="middle" class="axis-x">20 shots</text>
-<text x="60.0" y="310" text-anchor="middle" class="axis-sub">1K tok</text>
-<circle cx="261.3" cy="70.1" r="5.5" class="dot-main"/>
-<text x="261.3" y="59.1" text-anchor="middle" class="point-val">88.3%</text>
-<text x="261.3" y="294" text-anchor="middle" class="axis-x">150 shots</text>
-<text x="261.3" y="310" text-anchor="middle" class="axis-sub">3K tok</text>
-<circle cx="462.7" cy="55.2" r="5.5" class="dot-main"/>
-<text x="462.7" y="44.2" text-anchor="middle" class="point-val">95.0%</text>
-<text x="462.7" y="294" text-anchor="middle" class="axis-x">1,500 shots</text>
-<text x="462.7" y="310" text-anchor="middle" class="axis-sub">25K tok</text>
-<circle cx="664.0" cy="58.9" r="5.5" class="dot-main"/>
-<text x="664.0" y="47.9" text-anchor="middle" class="point-val">93.3%</text>
-<text x="664.0" y="294" text-anchor="middle" class="axis-x">15,000 shots</text>
-<text x="664.0" y="310" text-anchor="middle" class="axis-sub">242K tok</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" class="chart-svg" role="img" aria-label="CLINC150 — 150 Opaque Classes">
+<style>.ct-title { font-family: 'Space Grotesk', 'Helvetica Neue', -apple-system, sans-serif; fill: #111110; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }.ct-sub { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: #6E6A63; font-size: 10.5px; }.ct-grid { stroke: #E5E1D8; stroke-width: 1; }.ct-axis { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: #6E6A63; font-size: 10.5px; }.ct-x { font-family: 'Space Grotesk', -apple-system, sans-serif; fill: #111110; font-size: 12px; font-weight: 700; }.ct-xsub { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: #6E6A63; font-size: 10.5px; }.ct-area { fill: #E0441F; fill-opacity: 0.06; }.ct-line { stroke: #E0441F; stroke-width: 2.8; }.ct-inscope { stroke: #111110; stroke-width: 1.6; stroke-dasharray: 4 4; opacity: 0.7; }.ct-dot { fill: #F7F5F0; stroke: #E0441F; stroke-width: 2.8; }.ct-val { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: #111110; font-size: 12px; font-weight: 700; }.ct-rag { stroke: #6E6A63; stroke-width: 1.6; stroke-dasharray: 6 4; }.ct-rag-lbl { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: #57534C; font-size: 10.5px; font-weight: 600; }.ct-lr { stroke: #9E998E; stroke-width: 1.2; stroke-dasharray: 2 4; }.ct-lr-lbl { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: #78736A; font-size: 10px; }.ct-legend { font-family: 'JetBrains Mono', ui-monospace, monospace; fill: #57534C; font-size: 10px; }</style><rect width="760" height="340" rx="12" fill="#F7F5F0" stroke="#D5D0C5" stroke-width="1.2"/>
+<rect x="58" y="18" width="22" height="3" fill="#E0441F"/>
+<text x="88" y="24" class="ct-title">CLINC150 — 150 Opaque Classes</text>
+<text x="58" y="42" class="ct-sub">C000–C149 + calibrated ABSTAIN · 20 → 15,000 shots · SubQ Savant 1.4</text>
+<line x1="524" y1="20" x2="542" y2="20" class="ct-line"/><text x="547" y="24" class="ct-legend">ZeroGrad Acc</text><line x1="638" y1="20" x2="656" y2="20" class="ct-inscope"/><text x="661" y="24" class="ct-legend">In-Scope</text>
+<line x1="58" y1="282.0" x2="704" y2="282.0" class="ct-grid"/>
+<text x="48" y="285.5" text-anchor="end" class="ct-axis">0%</text>
+<line x1="58" y1="227.0" x2="704" y2="227.0" class="ct-grid"/>
+<text x="48" y="230.5" text-anchor="end" class="ct-axis">25%</text>
+<line x1="58" y1="172.0" x2="704" y2="172.0" class="ct-grid"/>
+<text x="48" y="175.5" text-anchor="end" class="ct-axis">50%</text>
+<line x1="58" y1="117.0" x2="704" y2="117.0" class="ct-grid"/>
+<text x="48" y="120.5" text-anchor="end" class="ct-axis">75%</text>
+<line x1="58" y1="62.0" x2="704" y2="62.0" class="ct-grid"/>
+<text x="48" y="65.5" text-anchor="end" class="ct-axis">100%</text>
+<line x1="58" y1="95.0" x2="704" y2="95.0" class="ct-rag"/>
+<text x="702" y="89.0" text-anchor="end" class="ct-rag-lbl">RAG-20 + Savant 1.4: 85.0%</text>
+<line x1="58" y1="113.3" x2="704" y2="113.3" class="ct-lr"/>
+<text x="702" y="126.3" text-anchor="end" class="ct-lr-lbl">TF-IDF LogReg (full train): 76.7%</text>
+<polygon points="58.0,282.0 58.0,164.7 273.3,87.7 488.7,73.0 704.0,76.7 704.0,282.0" class="ct-area"/>
+<polyline points="58.0,194.0 273.3,91.3 488.7,71.8 704.0,71.8" fill="none" class="ct-inscope"/>
+<polyline points="58.0,164.7 273.3,87.7 488.7,73.0 704.0,76.7" fill="none" class="ct-line"/>
+<g class="pt-node" data-tip="20 shots (1,262 tokens) · Overall 53.3% · In-Scope 40.0% · OOS F1 53.9% · Cache 79.4% · Warm 78.7s"><circle cx="58.0" cy="164.7" r="5" class="ct-dot"/><circle cx="58.0" cy="164.7" r="14" fill="transparent"/><text x="58.0" y="152.7" text-anchor="middle" class="ct-val">53.3%</text></g>
+<text x="58.0" y="312" text-anchor="middle" class="ct-x">20 shots</text>
+<text x="58.0" y="328" text-anchor="middle" class="ct-xsub">1K tok</text>
+<g class="pt-node" data-tip="150 shots (3,284 tokens) · Overall 88.3% · In-Scope 86.7% · OOS F1 96.5% · Cache 61.7% · Warm 89.9s"><circle cx="273.3" cy="87.7" r="5" class="ct-dot"/><circle cx="273.3" cy="87.7" r="14" fill="transparent"/><text x="273.3" y="75.7" text-anchor="middle" class="ct-val">88.3%</text></g>
+<text x="273.3" y="312" text-anchor="middle" class="ct-x">150 shots</text>
+<text x="273.3" y="328" text-anchor="middle" class="ct-xsub">3K tok</text>
+<g class="pt-node" data-tip="1,500 shots (24,963 tokens) · Overall 95.0% · In-Scope 95.6% · OOS F1 96.5% · Cache 99.9% · Warm 35.1s"><circle cx="488.7" cy="73.0" r="5" class="ct-dot"/><circle cx="488.7" cy="73.0" r="14" fill="transparent"/><text x="488.7" y="61.0" text-anchor="middle" class="ct-val">95.0%</text></g>
+<text x="488.7" y="312" text-anchor="middle" class="ct-x">1,500 shots</text>
+<text x="488.7" y="328" text-anchor="middle" class="ct-xsub">25K tok</text>
+<g class="pt-node" data-tip="15,000 shots (241,626 tokens) · Overall 93.3% · In-Scope 95.6% · OOS F1 92.9% · Cache 99.9% · Warm 18.6s"><circle cx="704.0" cy="76.7" r="5" class="ct-dot"/><circle cx="704.0" cy="76.7" r="14" fill="transparent"/><text x="704.0" y="64.7" text-anchor="middle" class="ct-val">93.3%</text></g>
+<text x="704.0" y="312" text-anchor="middle" class="ct-x">15,000 shots</text>
+<text x="704.0" y="328" text-anchor="middle" class="ct-xsub">242K tok</text>
 </svg>

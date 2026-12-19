@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="ZeroGrad — Zero-Gradient Mega-ICL &amp; Whole-Dataset Auditing on SubQ Savant 1.4">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E5E1D8" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .wordmark { font-family: 'Space Grotesk', 'Helvetica Neue', -apple-system, sans-serif; font-weight: 700; letter-spacing: -0.04em; fill: #111110; }
+    .sub { font-family: 'Inter', 'Helvetica Neue', -apple-system, sans-serif; font-weight: 400; fill: #57534C; }
+    .mono { font-family: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace; }
+    .kpi-num { font-family: 'Space Grotesk', 'Helvetica Neue', -apple-system, sans-serif; font-weight: 700; letter-spacing: -0.03em; fill: #111110; }
+    .kpi-accent { fill: #E0441F; }
+    .kpi-lbl { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; fill: #6E6A63; text-transform: uppercase; }
+  </style>
+
+  <!-- Warm Archival Paper Surface + Architectural Grid -->
+  <rect width="1200" height="310" rx="14" fill="#F7F5F0"/>
+  <rect width="1200" height="310" rx="14" fill="url(#grid)" opacity="0.6"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="308.5" rx="13.5" fill="none" stroke="#D5D0C5" stroke-width="1.5"/>
+
+  <!-- Top Signal Bar -->
+  <rect x="44" y="34" width="38" height="4" fill="#E0441F"/>
+  <text x="94" y="40" class="mono" font-size="11.5" letter-spacing="0.1em" fill="#6E6A63">SUBQ SAVANT 1.4  ·  4,000,000-TOKEN CONTEXT  ·  ∇ = 0</text>
+  <text x="1156" y="40" text-anchor="end" class="mono" font-size="11.5" letter-spacing="0.06em" fill="#1D6A4A">● LIVE VERIFIED</text>
+
+  <!-- Brand Mark + Wordmark -->
+  <g transform="translate(44, 68)">
+    <rect width="72" height="72" rx="10" fill="#111110"/>
+    <polygon points="16,18 47,18 31.5,54" fill="none" stroke="#F7F5F0" stroke-width="3.6" stroke-linejoin="miter"/>
+    <circle cx="51" cy="47" r="9.5" fill="#111110" stroke="#E0441F" stroke-width="3.4"/>
+    <line x1="44.8" y1="53.2" x2="57.2" y2="40.8" stroke="#E0441F" stroke-width="2.6"/>
+  </g>
+
+  <text x="136" y="118" class="wordmark" font-size="56">ZeroGrad</text>
+  <text x="138" y="148" class="sub" font-size="17.5">Fit entire datasets into SubQ Savant's 4M cached context — zero fine-tuning, calibrated ABSTAIN, single-pass global auditing.</text>
+
+  <!-- Architectural Divider -->
+  <line x1="44" y1="184" x2="1156" y2="184" stroke="#D5D0C5" stroke-width="1.2"/>
+
+  <!-- 4-Column Telemetry Ledger -->
+  <g transform="translate(44, 206)">
+    <text x="0" y="12" class="kpi-lbl">PEAK SINGLE-REQUEST CONTEXT</text>
+    <text x="0" y="54" class="kpi-num" font-size="38">2.09M <tspan font-size="18" fill="#6E6A63" font-weight="500">tokens</tspan></text>
+    <text x="0" y="76" class="mono" font-size="11.5" fill="#57534C">10,834 full raw docs · 20Newsgroups</text>
+
+    <line x1="278" y1="-8" x2="278" y2="82" stroke="#D5D0C5" stroke-width="1"/>
+    <text x="302" y="12" class="kpi-lbl">PREFIX CACHE HIT RATE</text>
+    <text x="302" y="54" class="kpi-num kpi-accent" font-size="38">99.9%</text>
+    <text x="302" y="76" class="mono" font-size="11.5" fill="#57534C">$0.01/M cached · 59–65% cost saved</text>
+
+    <line x1="556" y1="-8" x2="556" y2="82" stroke="#D5D0C5" stroke-width="1"/>
+    <text x="580" y="12" class="kpi-lbl">2M-TOKEN MEGA-ICL VS RAG-20</text>
+    <text x="580" y="54" class="kpi-num" font-size="38">+26.6 <tspan font-size="18" fill="#1D6A4A" font-weight="600">pts</tspan></text>
+    <text x="580" y="76" class="mono" font-size="11.5" fill="#57534C">93.3% vs 66.7% · 0.0% OOS hallucination</text>
+
+    <line x1="850" y1="-8" x2="850" y2="82" stroke="#D5D0C5" stroke-width="1"/>
+    <text x="874" y="12" class="kpi-lbl">ZERO-GRADIENT REPAIR LOOP</text>
+    <text x="874" y="54" class="kpi-num" font-size="38">+15.6 <tspan font-size="18" fill="#1D6A4A" font-weight="600">pts</tspan></text>
+    <text x="874" y="76" class="mono" font-size="11.5" fill="#57534C">78.1% → 93.8% · 0 gradient steps</text>
+  </g>
+</svg>

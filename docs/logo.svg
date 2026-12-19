@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ZeroGrad Logo">
+  <rect width="64" height="64" rx="10" fill="#111110"/>
+  <!-- Architectural Nabla (Gradient Operator) -->
+  <polygon points="14,16 42,16 28,48" fill="none" stroke="#F7F5F0" stroke-width="3.2" stroke-linejoin="miter"/>
+  <!-- Precision Signal Zero (∇ = 0) -->
+  <circle cx="45" cy="42" r="8.5" fill="#111110" stroke="#E0441F" stroke-width="3.2"/>
+  <line x1="39.5" y1="47.5" x2="50.5" y2="36.5" stroke="#E0441F" stroke-width="2.4"/>
+</svg>
