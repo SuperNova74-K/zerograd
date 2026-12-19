@@ -30,5 +30,8 @@ zerograd = "zerograd.cli:app"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+zerograd = ["assets/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
