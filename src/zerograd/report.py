@@ -387,7 +387,7 @@ def build_html_report(results_dir: str | Path, out_path: str | Path) -> Path:
         panels.append(
             f"""
             <div id="panel-2m" class="view-panel" role="tabpanel">
-              <p class="view-intro">All 10,834 training documents of 20 Newsgroups fit into one cached SubQ Savant 1.4 prefix (2,086,695 tokens). Latency stays nearly flat from 232K to 2.09M tokens while out-of-scope hallucinations drop from 83.3% under RAG-20 to 0.0%.</p>
+              <p class="view-intro">All 10,834 training documents of 20 Newsgroups fit into one cached SubQ Savant 1.4 prompt (2,086,695 tokens). Latency stays nearly flat from 232K to 2.09M tokens, and wrong guesses on unrelated inputs (where the model should say "I don't know" / ABSTAIN) drop from 83.3% under RAG-20 to 0.0%.</p>
               <div class="split">
                 <div class="chart-frame">{svg_2m}<div class="chart-tip" aria-live="polite">Select or hover a point to inspect exact token count, cache hit, and latency.</div></div>
                 {_render_comparison_side(scale_2m, prefer_max_tokens=True)}
@@ -405,12 +405,12 @@ def build_html_report(results_dir: str | Path, out_path: str | Path) -> Path:
             logreg_acc=scaling.get("classical_baselines", {}).get("tfidf_logreg", {}).get("accuracy_pct"),
             x_label_key="shots",
             title=f"{scaling['dataset'].upper()} — {scaling['n_classes']} opaque classes",
-            subtitle="All intent names replaced with C000–C149 · 45 in-scope and 15 out-of-scope queries",
+            subtitle="All intent names replaced with C000–C149 · 45 in-scope and 15 unrelated queries",
         )
         panels.append(
             f"""
             <div id="panel-clinc" class="view-panel" role="tabpanel" {'hidden' if len(panels) > 0 else ''}>
-              <p class="view-intro">Label names are stripped to opaque codes so pretrained priors cannot guess classes from wording. Scaling from 20 to 15,000 shots lifts accuracy by 40 percentage points and cuts warm latency 4.2x (78.7s down to 18.6s) as ambiguity disappears.</p>
+              <p class="view-intro">Every class name is replaced with a cryptic internal code (C000–C149) so the model cannot guess from label wording, plus 15 unrelated queries where it should say "I don't know" (ABSTAIN). Scaling from 20 to 15,000 shots lifts accuracy by 40 percentage points and makes warm queries 4.2x faster (78.7s down to 18.6s).</p>
               <div class="split">
                 <div class="chart-frame">{svg_clinc}<div class="chart-tip" aria-live="polite">Select or hover a point to inspect exact token count, cache hit, and latency.</div></div>
                 {_render_comparison_side(scaling, prefer_max_tokens=False)}

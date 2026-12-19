@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 286" width="1200" height="286" role="img" aria-label="ZeroGrad — Many-shot in-context learning and dataset auditing on SubQ Savant 1.4">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 286" width="1200" height="286" role="img" aria-label="ZeroGrad — Drop your entire dataset into SubQ Savant 1.4's 4M cached context with zero training">
   <style>
     .title { font-family: 'Figtree', 'Helvetica Neue', system-ui, sans-serif; font-weight: 600; fill: #171614; letter-spacing: -0.025em; }
     .body { font-family: 'Figtree', 'Helvetica Neue', system-ui, sans-serif; font-weight: 400; fill: #524E47; }
@@ -21,26 +21,26 @@
   </g>
 
   <text x="128" y="84" class="title" font-size="44">ZeroGrad</text>
-  <text x="128" y="114" class="body" font-size="16.5">Whole-dataset in-context learning, calibrated abstain, and single-pass data auditing on SubQ Savant 1.4 (4M context).</text>
+  <text x="128" y="114" class="body" font-size="16.5">Stop training throwaway ML models. Drop your entire dataset into SubQ Savant 1.4's 4M cached context.</text>
   <text x="1152" y="76" text-anchor="end" class="detail">SubQ Savant 1.4 · 0 gradient steps</text>
 
   <line x1="48" y1="148" x2="1152" y2="148" stroke="#DDD8CE" stroke-width="1"/>
 
   <g transform="translate(48, 178)">
-    <text x="0" y="0" class="label">Largest single request</text>
+    <text x="0" y="0" class="label">Whole dataset in one prompt</text>
     <text x="0" y="38" class="val">2.09M tokens</text>
-    <text x="0" y="64" class="detail">10,834 full documents from 20 Newsgroups</text>
+    <text x="0" y="64" class="detail">10,834 full documents · zero chunking</text>
 
     <text x="292" y="0" class="label">Prefix cache hit rate</text>
     <text x="292" y="38" class="val accent">99.9%</text>
-    <text x="292" y="64" class="detail">$0.01 per 1M cached tokens · 59–66% cost saved</text>
+    <text x="292" y="64" class="detail">$0.01/M cached · pennies per warm batch</text>
 
-    <text x="588" y="0" class="label">2.09M context vs RAG-20</text>
+    <text x="588" y="0" class="label">Beats RAG-20 by</text>
     <text x="588" y="38" class="val pos">+26.6 pts</text>
-    <text x="588" y="64" class="detail">93.3% vs 66.7% · 0.0% OOS hallucination</text>
+    <text x="588" y="64" class="detail">0% wrong guesses on unrelated inputs vs 83%</text>
 
-    <text x="886" y="0" class="label">Zero-gradient repair</text>
+    <text x="886" y="0" class="label">Self-healing data repair</text>
     <text x="886" y="38" class="val pos">+15.6 pts</text>
-    <text x="886" y="64" class="detail">78.1% to 93.8% · 33 of 44 poisoned rows fixed</text>
+    <text x="886" y="64" class="detail">78.1% to 93.8% · zero retraining</text>
   </g>
 </svg>
