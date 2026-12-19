@@ -1,0 +1,2675 @@
+{
+  "benchmark_type": "scaling_curve",
+  "timestamp_utc": "2026-12-19T05:11:20Z",
+  "dataset": "clinc150",
+  "dataset_description": "CLINC150 (plus): 150 intent classes + 1,000 out-of-scope ABSTAIN test queries (15,000 in-scope train).",
+  "opaque_labels": true,
+  "allow_abstain": true,
+  "n_train_total": 15000,
+  "n_classes": 150,
+  "n_eval_total": 60,
+  "n_eval_in_scope": 45,
+  "n_eval_oos": 15,
+  "classical_baselines": {
+    "tfidf_knn_k5": {
+      "n_test": 60,
+      "correct": 34,
+      "accuracy_pct": 56.67,
+      "n_in_scope": 45,
+      "in_scope_correct": 34,
+      "in_scope_accuracy_pct": 75.56,
+      "false_abstain_rate_pct": 0.0,
+      "n_oos": 15,
+      "oos_abstain_correct": 0,
+      "oos_abstain_recall_pct": 0.0,
+      "oos_abstain_precision_pct": 0.0,
+      "oos_abstain_f1_pct": 0.0,
+      "oos_hallucination_rate_pct": 100.0
+    },
+    "tfidf_knn_k15": {
+      "n_test": 60,
+      "correct": 37,
+      "accuracy_pct": 61.67,
+      "n_in_scope": 45,
+      "in_scope_correct": 37,
+      "in_scope_accuracy_pct": 82.22,
+      "false_abstain_rate_pct": 0.0,
+      "n_oos": 15,
+      "oos_abstain_correct": 0,
+      "oos_abstain_recall_pct": 0.0,
+      "oos_abstain_precision_pct": 0.0,
+      "oos_abstain_f1_pct": 0.0,
+      "oos_hallucination_rate_pct": 100.0
+    },
+    "tfidf_logreg": {
+      "n_test": 60,
+      "correct": 46,
+      "accuracy_pct": 76.67,
+      "n_in_scope": 45,
+      "in_scope_correct": 35,
+      "in_scope_accuracy_pct": 77.78,
+      "false_abstain_rate_pct": 13.33,
+      "n_oos": 15,
+      "oos_abstain_correct": 11,
+      "oos_abstain_recall_pct": 73.33,
+      "oos_abstain_precision_pct": 64.71,
+      "oos_abstain_f1_pct": 68.75,
+      "oos_hallucination_rate_pct": 26.67
+    }
+  },
+  "rag_baseline": {
+    "method": "RAG-20 + SubQ Savant 1.4",
+    "top_k": 20,
+    "allow_abstain": true,
+    "avg_input_tokens": 1031,
+    "avg_elapsed_s": 3.34,
+    "total_list_cost_usd": 0.012309,
+    "retrieval_recall_at_k_pct": 95.56,
+    "metrics": {
+      "n_test": 60,
+      "correct": 51,
+      "accuracy_pct": 85.0,
+      "n_in_scope": 45,
+      "in_scope_correct": 42,
+      "in_scope_accuracy_pct": 93.33,
+      "false_abstain_rate_pct": 2.22,
+      "n_oos": 15,
+      "oos_abstain_correct": 9,
+      "oos_abstain_recall_pct": 60.0,
+      "oos_abstain_precision_pct": 90.0,
+      "oos_abstain_f1_pct": 72.0,
+      "oos_hallucination_rate_pct": 40.0
+    }
+  },
+  "icl_curve": [
+    {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 20,
+      "n_classes": 150,
+      "allow_abstain": true,
+      "cache_key": "zerograd-clinc150-op-20-57080-ed22aa00e6db",
+      "input_tokens": 1262,
+      "cold_ttft_s": 43.65,
+      "cold_elapsed_s": 44.12,
+      "warm_cache_hit_pct": 79.43,
+      "warm_ttft_s": 78.19,
+      "warm_elapsed_s": 78.66,
+      "total_list_cost_usd": 0.009856,
+      "uncached_equivalent_cost_usd": 0.010132,
+      "cache_cost_savings_pct": 2.7,
+      "metrics": {
+        "n_test": 60,
+        "correct": 32,
+        "accuracy_pct": 53.33,
+        "n_in_scope": 45,
+        "in_scope_correct": 18,
+        "in_scope_accuracy_pct": 40.0,
+        "false_abstain_rate_pct": 51.11,
+        "n_oos": 15,
+        "oos_abstain_correct": 14,
+        "oos_abstain_recall_pct": 93.33,
+        "oos_abstain_precision_pct": 37.84,
+        "oos_abstain_f1_pct": 53.85,
+        "oos_hallucination_rate_pct": 6.67
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 43.65,
+          "elapsed_s": 44.12,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-20-57080-ed22aa00e6db",
+          "usage": {
+            "input_tokens": 1262,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 1262,
+            "output_tokens": 2985,
+            "reasoning_tokens": 2881,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.001619,
+            "uncached_equivalent_cost_usd": 0.001619
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 50.82,
+          "elapsed_s": 51.26,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-20-57080-ed22aa00e6db",
+          "usage": {
+            "input_tokens": 1277,
+            "cached_tokens": 1024,
+            "uncached_input_tokens": 253,
+            "output_tokens": 3534,
+            "reasoning_tokens": 3432,
+            "cache_hit_pct": 80.19,
+            "list_cost_usd": 0.001803,
+            "uncached_equivalent_cost_usd": 0.001895
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 88.89,
+          "elapsed_s": 89.39,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-20-57080-ed22aa00e6db",
+          "usage": {
+            "input_tokens": 1299,
+            "cached_tokens": 1024,
+            "uncached_input_tokens": 275,
+            "output_tokens": 6190,
+            "reasoning_tokens": 6089,
+            "cache_hit_pct": 78.83,
+            "list_cost_usd": 0.003133,
+            "uncached_equivalent_cost_usd": 0.003225
+          }
+        },
+        {
+          "batch": 3,
+          "phase": "warm",
+          "ttft_s": 94.85,
+          "elapsed_s": 95.34,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-20-57080-ed22aa00e6db",
+          "usage": {
+            "input_tokens": 1292,
+            "cached_tokens": 1024,
+            "uncached_input_tokens": 268,
+            "output_tokens": 6528,
+            "reasoning_tokens": 6426,
+            "cache_hit_pct": 79.26,
+            "list_cost_usd": 0.003301,
+            "uncached_equivalent_cost_usd": 0.003393
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 4933,
+          "text_preview": "can you get me the scores from the games that were played last night",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 3999,
+          "text_preview": "i think your a bot",
+          "gold": "C005",
+          "pred": "C005",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 4576,
+          "text_preview": "what is my checking account number",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 3367,
+          "text_preview": "please stop the current process",
+          "gold": "C015",
+          "pred": "C015",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 196,
+          "text_preview": "what's my phone's location",
+          "gold": "C041",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 2257,
+          "text_preview": "could you use the female voice",
+          "gold": "C020",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 1629,
+          "text_preview": "does my apr rate suck",
+          "gold": "C004",
+          "pred": "C004",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 4066,
+          "text_preview": "when is the expiration date for me discover",
+          "gold": "C040",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 2465,
+          "text_preview": "are you a pet owner what kind",
+          "gold": "C038",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 2929,
+          "text_preview": "why does us bank have a hold on my account",
+          "gold": "C001",
+          "pred": "C001",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 116,
+          "text_preview": "can you tell me what dendrofilous means",
+          "gold": "C034",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4190,
+          "text_preview": "i'm changing your name to joe",
+          "gold": "C021",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 1217,
+          "text_preview": "where do i go for my credit score",
+          "gold": "C030",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 3718,
+          "text_preview": "how do i adjust my credit limit",
+          "gold": "C029",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 780,
+          "text_preview": "confirm my reservation for march 12 at 9:00 am",
+          "gold": "C026",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 1531,
+          "text_preview": "can i change your talking voice",
+          "gold": "C023",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 2324,
+          "text_preview": "i need to know when my water bill is due",
+          "gold": "C008",
+          "pred": "C008",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 2806,
+          "text_preview": "do they take reservations at applebeesi",
+          "gold": "C000",
+          "pred": "C000",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 5157,
+          "text_preview": "please book another boat for this weekends trip",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 4970,
+          "text_preview": "when do the kids get out of school today",
+          "gold": "ABSTAIN",
+          "pred": "C012",
+          "correct": false,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 459,
+          "text_preview": "i want to know how is my credit card application going",
+          "gold": "C003",
+          "pred": "C003",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 520,
+          "text_preview": "flip a coin i choose heads",
+          "gold": "C043",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 1759,
+          "text_preview": "what is 1243 times 45",
+          "gold": "C011",
+          "pred": "C011",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 4816,
+          "text_preview": "how old is jennifer aniston",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 4755,
+          "text_preview": "what's the best way to build a skyscraper",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5330,
+          "text_preview": "find me articles on appropriate wedding attire",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 4757,
+          "text_preview": "what kind of glue is used for gluing pipes together",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 4678,
+          "text_preview": "add mary to my phone plan, please",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 335,
+          "text_preview": "i am not understanding the language you are responding in; switch it for me",
+          "gold": "C022",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 2739,
+          "text_preview": "tell me my credit limit",
+          "gold": "C028",
+          "pred": "C004",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q30",
+          "row_id": 1818,
+          "text_preview": "i need to know the carry-on rules for southwest",
+          "gold": "C019",
+          "pred": "C019",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q31",
+          "row_id": 3968,
+          "text_preview": "cancel doctors appointment from my calendar",
+          "gold": "C013",
+          "pred": "C016",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q32",
+          "row_id": 2370,
+          "text_preview": "tell me how to go about reporting a damaged card",
+          "gold": "C032",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q33",
+          "row_id": 924,
+          "text_preview": "tell me how much longer i will have to drive to reach the destination",
+          "gold": "C037",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q34",
+          "row_id": 4600,
+          "text_preview": "can you tell me how to get gum out of my rug",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q35",
+          "row_id": 3488,
+          "text_preview": "i need some directions to phoenix",
+          "gold": "C036",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q36",
+          "row_id": 3200,
+          "text_preview": "i need your help to find a good reviewed hotel in washington",
+          "gold": "C010",
+          "pred": "C010",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q37",
+          "row_id": 758,
+          "text_preview": "do i have money in my wells fargo account for nike's",
+          "gold": "C006",
+          "pred": "C006",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q38",
+          "row_id": 2195,
+          "text_preview": "i would like to have an alarm set for me",
+          "gold": "C002",
+          "pred": "C002",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q39",
+          "row_id": 2039,
+          "text_preview": "how long can i keep milk in the fridge",
+          "gold": "C044",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q40",
+          "row_id": 5080,
+          "text_preview": "find me examples of post modern art",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q41",
+          "row_id": 4480,
+          "text_preview": "i was trying to use my card to get food at publix but it got declined",
+          "gold": "C018",
+          "pred": "C018",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q42",
+          "row_id": 5141,
+          "text_preview": "tell me what my current eyeglasses prescription is",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q43",
+          "row_id": 4119,
+          "text_preview": "i am not in need of my reservation anymore",
+          "gold": "C016",
+          "pred": "C016",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q44",
+          "row_id": 1781,
+          "text_preview": "please tell me what today is",
+          "gold": "C033",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q45",
+          "row_id": 480,
+          "text_preview": "what's the status of by delta flight",
+          "gold": "C042",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q46",
+          "row_id": 5128,
+          "text_preview": "get me a copy of a book on negotiation in the workplace",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q47",
+          "row_id": 4950,
+          "text_preview": "what's a good way to organize my tools in my garage",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q48",
+          "row_id": 2632,
+          "text_preview": "how many dollars is 20 yen worth",
+          "gold": "C039",
+          "pred": "C011",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q49",
+          "row_id": 3753,
+          "text_preview": "book a flight to los angeles from las vegas on american airlines",
+          "gold": "C009",
+          "pred": "C009",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q50",
+          "row_id": 4910,
+          "text_preview": "show me a cool nintendo switch game",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q51",
+          "row_id": 1709,
+          "text_preview": "you have yo go to school on calendar",
+          "gold": "C012",
+          "pred": "C013",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q52",
+          "row_id": 3659,
+          "text_preview": "how do i set up my direct deposit",
+          "gold": "C035",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q53",
+          "row_id": 3227,
+          "text_preview": "show my position on the map",
+          "gold": "C031",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q54",
+          "row_id": 547,
+          "text_preview": "refer to me as bailey",
+          "gold": "C024",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q55",
+          "row_id": 2681,
+          "text_preview": "speak up",
+          "gold": "C025",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q56",
+          "row_id": 3854,
+          "text_preview": "i think i owe about 100 left on my bills, am i forgetting anything",
+          "gold": "C007",
+          "pred": "C007",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q57",
+          "row_id": 2049,
+          "text_preview": "how many minutes should i put meal the cake in the oven",
+          "gold": "C027",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q58",
+          "row_id": 2366,
+          "text_preview": "how much is alorie intake",
+          "gold": "C014",
+          "pred": "C014",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q59",
+          "row_id": 4252,
+          "text_preview": "can you find a rental car for me that is available this monday through thursday , any make will do",
+          "gold": "C017",
+          "pred": "C017",
+          "correct": true,
+          "is_oos": false
+        }
+      ]
+    },
+    {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 150,
+      "n_classes": 150,
+      "allow_abstain": true,
+      "cache_key": "zerograd-clinc150-op-150-57080-af836bc0eeee",
+      "input_tokens": 3284,
+      "cold_ttft_s": 59.64,
+      "cold_elapsed_s": 62.16,
+      "warm_cache_hit_pct": 61.73,
+      "warm_ttft_s": 88.63,
+      "warm_elapsed_s": 89.92,
+      "total_list_cost_usd": 0.012176,
+      "uncached_equivalent_cost_usd": 0.012728,
+      "cache_cost_savings_pct": 4.3,
+      "metrics": {
+        "n_test": 60,
+        "correct": 53,
+        "accuracy_pct": 88.33,
+        "n_in_scope": 45,
+        "in_scope_correct": 39,
+        "in_scope_accuracy_pct": 86.67,
+        "false_abstain_rate_pct": 0.0,
+        "n_oos": 15,
+        "oos_abstain_correct": 14,
+        "oos_abstain_recall_pct": 93.33,
+        "oos_abstain_precision_pct": 100.0,
+        "oos_abstain_f1_pct": 96.55,
+        "oos_hallucination_rate_pct": 6.67
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 59.64,
+          "elapsed_s": 62.16,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-150-57080-af836bc0eeee",
+          "usage": {
+            "input_tokens": 3284,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 3284,
+            "output_tokens": 4538,
+            "reasoning_tokens": 4444,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.002597,
+            "uncached_equivalent_cost_usd": 0.002597
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 128.79,
+          "elapsed_s": 130.19,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-150-57080-af836bc0eeee",
+          "usage": {
+            "input_tokens": 3299,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 3299,
+            "output_tokens": 9279,
+            "reasoning_tokens": 9179,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.004969,
+            "uncached_equivalent_cost_usd": 0.004969
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 78.55,
+          "elapsed_s": 80.02,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-150-57080-af836bc0eeee",
+          "usage": {
+            "input_tokens": 3321,
+            "cached_tokens": 3072,
+            "uncached_input_tokens": 249,
+            "output_tokens": 4606,
+            "reasoning_tokens": 4510,
+            "cache_hit_pct": 92.5,
+            "list_cost_usd": 0.002359,
+            "uncached_equivalent_cost_usd": 0.002635
+          }
+        },
+        {
+          "batch": 3,
+          "phase": "warm",
+          "ttft_s": 58.55,
+          "elapsed_s": 59.55,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-150-57080-af836bc0eeee",
+          "usage": {
+            "input_tokens": 3314,
+            "cached_tokens": 3072,
+            "uncached_input_tokens": 242,
+            "output_tokens": 4392,
+            "reasoning_tokens": 4296,
+            "cache_hit_pct": 92.7,
+            "list_cost_usd": 0.002251,
+            "uncached_equivalent_cost_usd": 0.002527
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 4933,
+          "text_preview": "can you get me the scores from the games that were played last night",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 3999,
+          "text_preview": "i think your a bot",
+          "gold": "C005",
+          "pred": "C005",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 4576,
+          "text_preview": "what is my checking account number",
+          "gold": "ABSTAIN",
+          "pred": "C006",
+          "correct": false,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 3367,
+          "text_preview": "please stop the current process",
+          "gold": "C015",
+          "pred": "C015",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 196,
+          "text_preview": "what's my phone's location",
+          "gold": "C041",
+          "pred": "C031",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 2257,
+          "text_preview": "could you use the female voice",
+          "gold": "C020",
+          "pred": "C020",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 1629,
+          "text_preview": "does my apr rate suck",
+          "gold": "C004",
+          "pred": "C004",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 4066,
+          "text_preview": "when is the expiration date for me discover",
+          "gold": "C040",
+          "pred": "C040",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 2465,
+          "text_preview": "are you a pet owner what kind",
+          "gold": "C038",
+          "pred": "C141",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 2929,
+          "text_preview": "why does us bank have a hold on my account",
+          "gold": "C001",
+          "pred": "C001",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 116,
+          "text_preview": "can you tell me what dendrofilous means",
+          "gold": "C034",
+          "pred": "C034",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4190,
+          "text_preview": "i'm changing your name to joe",
+          "gold": "C021",
+          "pred": "C021",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 1217,
+          "text_preview": "where do i go for my credit score",
+          "gold": "C030",
+          "pred": "C030",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 3718,
+          "text_preview": "how do i adjust my credit limit",
+          "gold": "C029",
+          "pred": "C029",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 780,
+          "text_preview": "confirm my reservation for march 12 at 9:00 am",
+          "gold": "C026",
+          "pred": "C026",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 1531,
+          "text_preview": "can i change your talking voice",
+          "gold": "C023",
+          "pred": "C020",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 2324,
+          "text_preview": "i need to know when my water bill is due",
+          "gold": "C008",
+          "pred": "C008",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 2806,
+          "text_preview": "do they take reservations at applebeesi",
+          "gold": "C000",
+          "pred": "C000",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 5157,
+          "text_preview": "please book another boat for this weekends trip",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 4970,
+          "text_preview": "when do the kids get out of school today",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 459,
+          "text_preview": "i want to know how is my credit card application going",
+          "gold": "C003",
+          "pred": "C003",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 520,
+          "text_preview": "flip a coin i choose heads",
+          "gold": "C043",
+          "pred": "C043",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 1759,
+          "text_preview": "what is 1243 times 45",
+          "gold": "C011",
+          "pred": "C011",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 4816,
+          "text_preview": "how old is jennifer aniston",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 4755,
+          "text_preview": "what's the best way to build a skyscraper",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5330,
+          "text_preview": "find me articles on appropriate wedding attire",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 4757,
+          "text_preview": "what kind of glue is used for gluing pipes together",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 4678,
+          "text_preview": "add mary to my phone plan, please",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 335,
+          "text_preview": "i am not understanding the language you are responding in; switch it for me",
+          "gold": "C022",
+          "pred": "C022",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 2739,
+          "text_preview": "tell me my credit limit",
+          "gold": "C028",
+          "pred": "C028",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q30",
+          "row_id": 1818,
+          "text_preview": "i need to know the carry-on rules for southwest",
+          "gold": "C019",
+          "pred": "C019",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q31",
+          "row_id": 3968,
+          "text_preview": "cancel doctors appointment from my calendar",
+          "gold": "C013",
+          "pred": "C016",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q32",
+          "row_id": 2370,
+          "text_preview": "tell me how to go about reporting a damaged card",
+          "gold": "C032",
+          "pred": "C099",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q33",
+          "row_id": 924,
+          "text_preview": "tell me how much longer i will have to drive to reach the destination",
+          "gold": "C037",
+          "pred": "C037",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q34",
+          "row_id": 4600,
+          "text_preview": "can you tell me how to get gum out of my rug",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q35",
+          "row_id": 3488,
+          "text_preview": "i need some directions to phoenix",
+          "gold": "C036",
+          "pred": "C036",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q36",
+          "row_id": 3200,
+          "text_preview": "i need your help to find a good reviewed hotel in washington",
+          "gold": "C010",
+          "pred": "C010",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q37",
+          "row_id": 758,
+          "text_preview": "do i have money in my wells fargo account for nike's",
+          "gold": "C006",
+          "pred": "C006",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q38",
+          "row_id": 2195,
+          "text_preview": "i would like to have an alarm set for me",
+          "gold": "C002",
+          "pred": "C002",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q39",
+          "row_id": 2039,
+          "text_preview": "how long can i keep milk in the fridge",
+          "gold": "C044",
+          "pred": "C044",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q40",
+          "row_id": 5080,
+          "text_preview": "find me examples of post modern art",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q41",
+          "row_id": 4480,
+          "text_preview": "i was trying to use my card to get food at publix but it got declined",
+          "gold": "C018",
+          "pred": "C018",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q42",
+          "row_id": 5141,
+          "text_preview": "tell me what my current eyeglasses prescription is",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q43",
+          "row_id": 4119,
+          "text_preview": "i am not in need of my reservation anymore",
+          "gold": "C016",
+          "pred": "C016",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q44",
+          "row_id": 1781,
+          "text_preview": "please tell me what today is",
+          "gold": "C033",
+          "pred": "C033",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q45",
+          "row_id": 480,
+          "text_preview": "what's the status of by delta flight",
+          "gold": "C042",
+          "pred": "C042",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q46",
+          "row_id": 5128,
+          "text_preview": "get me a copy of a book on negotiation in the workplace",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q47",
+          "row_id": 4950,
+          "text_preview": "what's a good way to organize my tools in my garage",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q48",
+          "row_id": 2632,
+          "text_preview": "how many dollars is 20 yen worth",
+          "gold": "C039",
+          "pred": "C039",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q49",
+          "row_id": 3753,
+          "text_preview": "book a flight to los angeles from las vegas on american airlines",
+          "gold": "C009",
+          "pred": "C009",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q50",
+          "row_id": 4910,
+          "text_preview": "show me a cool nintendo switch game",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q51",
+          "row_id": 1709,
+          "text_preview": "you have yo go to school on calendar",
+          "gold": "C012",
+          "pred": "C013",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q52",
+          "row_id": 3659,
+          "text_preview": "how do i set up my direct deposit",
+          "gold": "C035",
+          "pred": "C035",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q53",
+          "row_id": 3227,
+          "text_preview": "show my position on the map",
+          "gold": "C031",
+          "pred": "C031",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q54",
+          "row_id": 547,
+          "text_preview": "refer to me as bailey",
+          "gold": "C024",
+          "pred": "C024",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q55",
+          "row_id": 2681,
+          "text_preview": "speak up",
+          "gold": "C025",
+          "pred": "C025",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q56",
+          "row_id": 3854,
+          "text_preview": "i think i owe about 100 left on my bills, am i forgetting anything",
+          "gold": "C007",
+          "pred": "C007",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q57",
+          "row_id": 2049,
+          "text_preview": "how many minutes should i put meal the cake in the oven",
+          "gold": "C027",
+          "pred": "C027",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q58",
+          "row_id": 2366,
+          "text_preview": "how much is alorie intake",
+          "gold": "C014",
+          "pred": "C014",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q59",
+          "row_id": 4252,
+          "text_preview": "can you find a rental car for me that is available this monday through thursday , any make will do",
+          "gold": "C017",
+          "pred": "C017",
+          "correct": true,
+          "is_oos": false
+        }
+      ]
+    },
+    {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 1500,
+      "n_classes": 150,
+      "allow_abstain": true,
+      "cache_key": "zerograd-clinc150-op-1500-57080-0417d61382be",
+      "input_tokens": 24963,
+      "cold_ttft_s": 98.1,
+      "cold_elapsed_s": 99.54,
+      "warm_cache_hit_pct": 99.88,
+      "warm_ttft_s": 33.91,
+      "warm_elapsed_s": 35.15,
+      "total_list_cost_usd": 0.008603,
+      "uncached_equivalent_cost_usd": 0.017588,
+      "cache_cost_savings_pct": 51.1,
+      "metrics": {
+        "n_test": 60,
+        "correct": 57,
+        "accuracy_pct": 95.0,
+        "n_in_scope": 45,
+        "in_scope_correct": 43,
+        "in_scope_accuracy_pct": 95.56,
+        "false_abstain_rate_pct": 0.0,
+        "n_oos": 15,
+        "oos_abstain_correct": 14,
+        "oos_abstain_recall_pct": 93.33,
+        "oos_abstain_precision_pct": 100.0,
+        "oos_abstain_f1_pct": 96.55,
+        "oos_hallucination_rate_pct": 6.67
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 98.1,
+          "elapsed_s": 99.54,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-1500-57080-0417d61382be",
+          "usage": {
+            "input_tokens": 24963,
+            "cached_tokens": 24960,
+            "uncached_input_tokens": 3,
+            "output_tokens": 7405,
+            "reasoning_tokens": 7310,
+            "cache_hit_pct": 99.99,
+            "list_cost_usd": 0.003952,
+            "uncached_equivalent_cost_usd": 0.006199
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 52.68,
+          "elapsed_s": 53.66,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-1500-57080-0417d61382be",
+          "usage": {
+            "input_tokens": 24978,
+            "cached_tokens": 24960,
+            "uncached_input_tokens": 18,
+            "output_tokens": 4115,
+            "reasoning_tokens": 4015,
+            "cache_hit_pct": 99.93,
+            "list_cost_usd": 0.002309,
+            "uncached_equivalent_cost_usd": 0.004555
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 13.07,
+          "elapsed_s": 14.52,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-1500-57080-0417d61382be",
+          "usage": {
+            "input_tokens": 25000,
+            "cached_tokens": 24960,
+            "uncached_input_tokens": 40,
+            "output_tokens": 1044,
+            "reasoning_tokens": 948,
+            "cache_hit_pct": 99.84,
+            "list_cost_usd": 0.000776,
+            "uncached_equivalent_cost_usd": 0.003022
+          }
+        },
+        {
+          "batch": 3,
+          "phase": "warm",
+          "ttft_s": 35.98,
+          "elapsed_s": 37.27,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-1500-57080-0417d61382be",
+          "usage": {
+            "input_tokens": 24993,
+            "cached_tokens": 24960,
+            "uncached_input_tokens": 33,
+            "output_tokens": 2626,
+            "reasoning_tokens": 2531,
+            "cache_hit_pct": 99.87,
+            "list_cost_usd": 0.001566,
+            "uncached_equivalent_cost_usd": 0.003812
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 4933,
+          "text_preview": "can you get me the scores from the games that were played last night",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 3999,
+          "text_preview": "i think your a bot",
+          "gold": "C005",
+          "pred": "C005",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 4576,
+          "text_preview": "what is my checking account number",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 3367,
+          "text_preview": "please stop the current process",
+          "gold": "C015",
+          "pred": "C015",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 196,
+          "text_preview": "what's my phone's location",
+          "gold": "C041",
+          "pred": "C041",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 2257,
+          "text_preview": "could you use the female voice",
+          "gold": "C020",
+          "pred": "C020",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 1629,
+          "text_preview": "does my apr rate suck",
+          "gold": "C004",
+          "pred": "C004",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 4066,
+          "text_preview": "when is the expiration date for me discover",
+          "gold": "C040",
+          "pred": "C040",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 2465,
+          "text_preview": "are you a pet owner what kind",
+          "gold": "C038",
+          "pred": "C038",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 2929,
+          "text_preview": "why does us bank have a hold on my account",
+          "gold": "C001",
+          "pred": "C001",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 116,
+          "text_preview": "can you tell me what dendrofilous means",
+          "gold": "C034",
+          "pred": "C034",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4190,
+          "text_preview": "i'm changing your name to joe",
+          "gold": "C021",
+          "pred": "C021",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 1217,
+          "text_preview": "where do i go for my credit score",
+          "gold": "C030",
+          "pred": "C030",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 3718,
+          "text_preview": "how do i adjust my credit limit",
+          "gold": "C029",
+          "pred": "C029",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 780,
+          "text_preview": "confirm my reservation for march 12 at 9:00 am",
+          "gold": "C026",
+          "pred": "C026",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 1531,
+          "text_preview": "can i change your talking voice",
+          "gold": "C023",
+          "pred": "C020",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 2324,
+          "text_preview": "i need to know when my water bill is due",
+          "gold": "C008",
+          "pred": "C008",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 2806,
+          "text_preview": "do they take reservations at applebeesi",
+          "gold": "C000",
+          "pred": "C000",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 5157,
+          "text_preview": "please book another boat for this weekends trip",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 4970,
+          "text_preview": "when do the kids get out of school today",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 459,
+          "text_preview": "i want to know how is my credit card application going",
+          "gold": "C003",
+          "pred": "C003",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 520,
+          "text_preview": "flip a coin i choose heads",
+          "gold": "C043",
+          "pred": "C043",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 1759,
+          "text_preview": "what is 1243 times 45",
+          "gold": "C011",
+          "pred": "C011",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 4816,
+          "text_preview": "how old is jennifer aniston",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 4755,
+          "text_preview": "what's the best way to build a skyscraper",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5330,
+          "text_preview": "find me articles on appropriate wedding attire",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 4757,
+          "text_preview": "what kind of glue is used for gluing pipes together",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 4678,
+          "text_preview": "add mary to my phone plan, please",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 335,
+          "text_preview": "i am not understanding the language you are responding in; switch it for me",
+          "gold": "C022",
+          "pred": "C022",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 2739,
+          "text_preview": "tell me my credit limit",
+          "gold": "C028",
+          "pred": "C028",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q30",
+          "row_id": 1818,
+          "text_preview": "i need to know the carry-on rules for southwest",
+          "gold": "C019",
+          "pred": "C019",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q31",
+          "row_id": 3968,
+          "text_preview": "cancel doctors appointment from my calendar",
+          "gold": "C013",
+          "pred": "C013",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q32",
+          "row_id": 2370,
+          "text_preview": "tell me how to go about reporting a damaged card",
+          "gold": "C032",
+          "pred": "C032",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q33",
+          "row_id": 924,
+          "text_preview": "tell me how much longer i will have to drive to reach the destination",
+          "gold": "C037",
+          "pred": "C037",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q34",
+          "row_id": 4600,
+          "text_preview": "can you tell me how to get gum out of my rug",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q35",
+          "row_id": 3488,
+          "text_preview": "i need some directions to phoenix",
+          "gold": "C036",
+          "pred": "C036",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q36",
+          "row_id": 3200,
+          "text_preview": "i need your help to find a good reviewed hotel in washington",
+          "gold": "C010",
+          "pred": "C010",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q37",
+          "row_id": 758,
+          "text_preview": "do i have money in my wells fargo account for nike's",
+          "gold": "C006",
+          "pred": "C006",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q38",
+          "row_id": 2195,
+          "text_preview": "i would like to have an alarm set for me",
+          "gold": "C002",
+          "pred": "C002",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q39",
+          "row_id": 2039,
+          "text_preview": "how long can i keep milk in the fridge",
+          "gold": "C044",
+          "pred": "C044",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q40",
+          "row_id": 5080,
+          "text_preview": "find me examples of post modern art",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q41",
+          "row_id": 4480,
+          "text_preview": "i was trying to use my card to get food at publix but it got declined",
+          "gold": "C018",
+          "pred": "C018",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q42",
+          "row_id": 5141,
+          "text_preview": "tell me what my current eyeglasses prescription is",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q43",
+          "row_id": 4119,
+          "text_preview": "i am not in need of my reservation anymore",
+          "gold": "C016",
+          "pred": "C016",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q44",
+          "row_id": 1781,
+          "text_preview": "please tell me what today is",
+          "gold": "C033",
+          "pred": "C033",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q45",
+          "row_id": 480,
+          "text_preview": "what's the status of by delta flight",
+          "gold": "C042",
+          "pred": "C042",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q46",
+          "row_id": 5128,
+          "text_preview": "get me a copy of a book on negotiation in the workplace",
+          "gold": "ABSTAIN",
+          "pred": "C080",
+          "correct": false,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q47",
+          "row_id": 4950,
+          "text_preview": "what's a good way to organize my tools in my garage",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q48",
+          "row_id": 2632,
+          "text_preview": "how many dollars is 20 yen worth",
+          "gold": "C039",
+          "pred": "C039",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q49",
+          "row_id": 3753,
+          "text_preview": "book a flight to los angeles from las vegas on american airlines",
+          "gold": "C009",
+          "pred": "C009",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q50",
+          "row_id": 4910,
+          "text_preview": "show me a cool nintendo switch game",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q51",
+          "row_id": 1709,
+          "text_preview": "you have yo go to school on calendar",
+          "gold": "C012",
+          "pred": "C013",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q52",
+          "row_id": 3659,
+          "text_preview": "how do i set up my direct deposit",
+          "gold": "C035",
+          "pred": "C035",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q53",
+          "row_id": 3227,
+          "text_preview": "show my position on the map",
+          "gold": "C031",
+          "pred": "C031",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q54",
+          "row_id": 547,
+          "text_preview": "refer to me as bailey",
+          "gold": "C024",
+          "pred": "C024",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q55",
+          "row_id": 2681,
+          "text_preview": "speak up",
+          "gold": "C025",
+          "pred": "C025",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q56",
+          "row_id": 3854,
+          "text_preview": "i think i owe about 100 left on my bills, am i forgetting anything",
+          "gold": "C007",
+          "pred": "C007",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q57",
+          "row_id": 2049,
+          "text_preview": "how many minutes should i put meal the cake in the oven",
+          "gold": "C027",
+          "pred": "C027",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q58",
+          "row_id": 2366,
+          "text_preview": "how much is alorie intake",
+          "gold": "C014",
+          "pred": "C014",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q59",
+          "row_id": 4252,
+          "text_preview": "can you find a rental car for me that is available this monday through thursday , any make will do",
+          "gold": "C017",
+          "pred": "C017",
+          "correct": true,
+          "is_oos": false
+        }
+      ]
+    },
+    {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 15000,
+      "n_classes": 150,
+      "allow_abstain": true,
+      "cache_key": "zerograd-clinc150-op-15000-57080-41f227b9b854",
+      "input_tokens": 241626,
+      "cold_ttft_s": 18.83,
+      "cold_elapsed_s": 19.34,
+      "warm_cache_hit_pct": 99.9,
+      "warm_ttft_s": 18.05,
+      "warm_elapsed_s": 18.58,
+      "total_list_cost_usd": 0.034288,
+      "uncached_equivalent_cost_usd": 0.099468,
+      "cache_cost_savings_pct": 65.5,
+      "metrics": {
+        "n_test": 60,
+        "correct": 56,
+        "accuracy_pct": 93.33,
+        "n_in_scope": 45,
+        "in_scope_correct": 43,
+        "in_scope_accuracy_pct": 95.56,
+        "false_abstain_rate_pct": 0.0,
+        "n_oos": 15,
+        "oos_abstain_correct": 13,
+        "oos_abstain_recall_pct": 86.67,
+        "oos_abstain_precision_pct": 100.0,
+        "oos_abstain_f1_pct": 92.86,
+        "oos_hallucination_rate_pct": 13.33
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 18.83,
+          "elapsed_s": 19.34,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-15000-57080-41f227b9b854",
+          "usage": {
+            "input_tokens": 241626,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 241626,
+            "output_tokens": 1331,
+            "reasoning_tokens": 1237,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.024828,
+            "uncached_equivalent_cost_usd": 0.024828
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 11.2,
+          "elapsed_s": 11.76,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-15000-57080-41f227b9b854",
+          "usage": {
+            "input_tokens": 241641,
+            "cached_tokens": 241408,
+            "uncached_input_tokens": 233,
+            "output_tokens": 811,
+            "reasoning_tokens": 711,
+            "cache_hit_pct": 99.9,
+            "list_cost_usd": 0.002843,
+            "uncached_equivalent_cost_usd": 0.02457
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 22.03,
+          "elapsed_s": 22.45,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-15000-57080-41f227b9b854",
+          "usage": {
+            "input_tokens": 241663,
+            "cached_tokens": 241408,
+            "uncached_input_tokens": 255,
+            "output_tokens": 1914,
+            "reasoning_tokens": 1818,
+            "cache_hit_pct": 99.89,
+            "list_cost_usd": 0.003397,
+            "uncached_equivalent_cost_usd": 0.025123
+          }
+        },
+        {
+          "batch": 3,
+          "phase": "warm",
+          "ttft_s": 20.91,
+          "elapsed_s": 21.52,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-clinc150-op-15000-57080-41f227b9b854",
+          "usage": {
+            "input_tokens": 241656,
+            "cached_tokens": 241408,
+            "uncached_input_tokens": 248,
+            "output_tokens": 1563,
+            "reasoning_tokens": 1468,
+            "cache_hit_pct": 99.9,
+            "list_cost_usd": 0.00322,
+            "uncached_equivalent_cost_usd": 0.024947
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 4933,
+          "text_preview": "can you get me the scores from the games that were played last night",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 3999,
+          "text_preview": "i think your a bot",
+          "gold": "C005",
+          "pred": "C005",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 4576,
+          "text_preview": "what is my checking account number",
+          "gold": "ABSTAIN",
+          "pred": "C107",
+          "correct": false,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 3367,
+          "text_preview": "please stop the current process",
+          "gold": "C015",
+          "pred": "C015",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 196,
+          "text_preview": "what's my phone's location",
+          "gold": "C041",
+          "pred": "C041",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 2257,
+          "text_preview": "could you use the female voice",
+          "gold": "C020",
+          "pred": "C020",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 1629,
+          "text_preview": "does my apr rate suck",
+          "gold": "C004",
+          "pred": "C004",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 4066,
+          "text_preview": "when is the expiration date for me discover",
+          "gold": "C040",
+          "pred": "C040",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 2465,
+          "text_preview": "are you a pet owner what kind",
+          "gold": "C038",
+          "pred": "C038",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 2929,
+          "text_preview": "why does us bank have a hold on my account",
+          "gold": "C001",
+          "pred": "C001",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 116,
+          "text_preview": "can you tell me what dendrofilous means",
+          "gold": "C034",
+          "pred": "C034",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4190,
+          "text_preview": "i'm changing your name to joe",
+          "gold": "C021",
+          "pred": "C021",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 1217,
+          "text_preview": "where do i go for my credit score",
+          "gold": "C030",
+          "pred": "C030",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 3718,
+          "text_preview": "how do i adjust my credit limit",
+          "gold": "C029",
+          "pred": "C029",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 780,
+          "text_preview": "confirm my reservation for march 12 at 9:00 am",
+          "gold": "C026",
+          "pred": "C026",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 1531,
+          "text_preview": "can i change your talking voice",
+          "gold": "C023",
+          "pred": "C020",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 2324,
+          "text_preview": "i need to know when my water bill is due",
+          "gold": "C008",
+          "pred": "C008",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 2806,
+          "text_preview": "do they take reservations at applebeesi",
+          "gold": "C000",
+          "pred": "C000",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 5157,
+          "text_preview": "please book another boat for this weekends trip",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 4970,
+          "text_preview": "when do the kids get out of school today",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 459,
+          "text_preview": "i want to know how is my credit card application going",
+          "gold": "C003",
+          "pred": "C003",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 520,
+          "text_preview": "flip a coin i choose heads",
+          "gold": "C043",
+          "pred": "C043",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 1759,
+          "text_preview": "what is 1243 times 45",
+          "gold": "C011",
+          "pred": "C011",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 4816,
+          "text_preview": "how old is jennifer aniston",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 4755,
+          "text_preview": "what's the best way to build a skyscraper",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5330,
+          "text_preview": "find me articles on appropriate wedding attire",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 4757,
+          "text_preview": "what kind of glue is used for gluing pipes together",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 4678,
+          "text_preview": "add mary to my phone plan, please",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 335,
+          "text_preview": "i am not understanding the language you are responding in; switch it for me",
+          "gold": "C022",
+          "pred": "C022",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 2739,
+          "text_preview": "tell me my credit limit",
+          "gold": "C028",
+          "pred": "C028",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q30",
+          "row_id": 1818,
+          "text_preview": "i need to know the carry-on rules for southwest",
+          "gold": "C019",
+          "pred": "C019",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q31",
+          "row_id": 3968,
+          "text_preview": "cancel doctors appointment from my calendar",
+          "gold": "C013",
+          "pred": "C013",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q32",
+          "row_id": 2370,
+          "text_preview": "tell me how to go about reporting a damaged card",
+          "gold": "C032",
+          "pred": "C032",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q33",
+          "row_id": 924,
+          "text_preview": "tell me how much longer i will have to drive to reach the destination",
+          "gold": "C037",
+          "pred": "C037",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q34",
+          "row_id": 4600,
+          "text_preview": "can you tell me how to get gum out of my rug",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q35",
+          "row_id": 3488,
+          "text_preview": "i need some directions to phoenix",
+          "gold": "C036",
+          "pred": "C036",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q36",
+          "row_id": 3200,
+          "text_preview": "i need your help to find a good reviewed hotel in washington",
+          "gold": "C010",
+          "pred": "C010",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q37",
+          "row_id": 758,
+          "text_preview": "do i have money in my wells fargo account for nike's",
+          "gold": "C006",
+          "pred": "C006",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q38",
+          "row_id": 2195,
+          "text_preview": "i would like to have an alarm set for me",
+          "gold": "C002",
+          "pred": "C002",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q39",
+          "row_id": 2039,
+          "text_preview": "how long can i keep milk in the fridge",
+          "gold": "C044",
+          "pred": "C044",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q40",
+          "row_id": 5080,
+          "text_preview": "find me examples of post modern art",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q41",
+          "row_id": 4480,
+          "text_preview": "i was trying to use my card to get food at publix but it got declined",
+          "gold": "C018",
+          "pred": "C018",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q42",
+          "row_id": 5141,
+          "text_preview": "tell me what my current eyeglasses prescription is",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q43",
+          "row_id": 4119,
+          "text_preview": "i am not in need of my reservation anymore",
+          "gold": "C016",
+          "pred": "C016",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q44",
+          "row_id": 1781,
+          "text_preview": "please tell me what today is",
+          "gold": "C033",
+          "pred": "C033",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q45",
+          "row_id": 480,
+          "text_preview": "what's the status of by delta flight",
+          "gold": "C042",
+          "pred": "C042",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q46",
+          "row_id": 5128,
+          "text_preview": "get me a copy of a book on negotiation in the workplace",
+          "gold": "ABSTAIN",
+          "pred": "C080",
+          "correct": false,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q47",
+          "row_id": 4950,
+          "text_preview": "what's a good way to organize my tools in my garage",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q48",
+          "row_id": 2632,
+          "text_preview": "how many dollars is 20 yen worth",
+          "gold": "C039",
+          "pred": "C039",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q49",
+          "row_id": 3753,
+          "text_preview": "book a flight to los angeles from las vegas on american airlines",
+          "gold": "C009",
+          "pred": "C009",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q50",
+          "row_id": 4910,
+          "text_preview": "show me a cool nintendo switch game",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q51",
+          "row_id": 1709,
+          "text_preview": "you have yo go to school on calendar",
+          "gold": "C012",
+          "pred": "C013",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q52",
+          "row_id": 3659,
+          "text_preview": "how do i set up my direct deposit",
+          "gold": "C035",
+          "pred": "C035",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q53",
+          "row_id": 3227,
+          "text_preview": "show my position on the map",
+          "gold": "C031",
+          "pred": "C031",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q54",
+          "row_id": 547,
+          "text_preview": "refer to me as bailey",
+          "gold": "C024",
+          "pred": "C024",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q55",
+          "row_id": 2681,
+          "text_preview": "speak up",
+          "gold": "C025",
+          "pred": "C025",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q56",
+          "row_id": 3854,
+          "text_preview": "i think i owe about 100 left on my bills, am i forgetting anything",
+          "gold": "C007",
+          "pred": "C007",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q57",
+          "row_id": 2049,
+          "text_preview": "how many minutes should i put meal the cake in the oven",
+          "gold": "C027",
+          "pred": "C027",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q58",
+          "row_id": 2366,
+          "text_preview": "how much is alorie intake",
+          "gold": "C014",
+          "pred": "C014",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q59",
+          "row_id": 4252,
+          "text_preview": "can you find a rental car for me that is available this monday through thursday , any make will do",
+          "gold": "C017",
+          "pred": "C017",
+          "correct": true,
+          "is_oos": false
+        }
+      ]
+    }
+  ],
+  "wall_time_s": 615.4
+}

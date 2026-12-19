@@ -1,0 +1,1527 @@
+{
+  "benchmark_type": "multimillion_scale",
+  "timestamp_utc": "2026-12-19T05:09:58Z",
+  "dataset": "newsgroups20",
+  "dataset_description": "20 Newsgroups: 10,800+ full raw documents across 20 topic classes (~3.4M tokens full train).",
+  "opaque_labels": true,
+  "allow_abstain": true,
+  "n_train_total": 10834,
+  "n_classes": 20,
+  "n_eval_total": 30,
+  "n_eval_in_scope": 24,
+  "n_eval_oos": 6,
+  "classical_baselines": {
+    "tfidf_knn_k5": {
+      "n_test": 30,
+      "correct": 5,
+      "accuracy_pct": 16.67,
+      "n_in_scope": 24,
+      "in_scope_correct": 0,
+      "in_scope_accuracy_pct": 0.0,
+      "false_abstain_rate_pct": 100.0,
+      "n_oos": 6,
+      "oos_abstain_correct": 5,
+      "oos_abstain_recall_pct": 83.33,
+      "oos_abstain_precision_pct": 17.24,
+      "oos_abstain_f1_pct": 28.57,
+      "oos_hallucination_rate_pct": 16.67
+    },
+    "tfidf_knn_k15": {
+      "n_test": 30,
+      "correct": 5,
+      "accuracy_pct": 16.67,
+      "n_in_scope": 24,
+      "in_scope_correct": 0,
+      "in_scope_accuracy_pct": 0.0,
+      "false_abstain_rate_pct": 100.0,
+      "n_oos": 6,
+      "oos_abstain_correct": 5,
+      "oos_abstain_recall_pct": 83.33,
+      "oos_abstain_precision_pct": 17.24,
+      "oos_abstain_f1_pct": 28.57,
+      "oos_hallucination_rate_pct": 16.67
+    },
+    "tfidf_logreg": {
+      "n_test": 30,
+      "correct": 20,
+      "accuracy_pct": 66.67,
+      "n_in_scope": 24,
+      "in_scope_correct": 14,
+      "in_scope_accuracy_pct": 58.33,
+      "false_abstain_rate_pct": 37.5,
+      "n_oos": 6,
+      "oos_abstain_correct": 6,
+      "oos_abstain_recall_pct": 100.0,
+      "oos_abstain_precision_pct": 40.0,
+      "oos_abstain_f1_pct": 57.14,
+      "oos_hallucination_rate_pct": 0.0
+    }
+  },
+  "rag_baseline": {
+    "method": "RAG-20 + SubQ Savant 1.4",
+    "top_k": 20,
+    "allow_abstain": true,
+    "avg_input_tokens": 4208,
+    "avg_elapsed_s": 4.61,
+    "total_list_cost_usd": 0.01759,
+    "retrieval_recall_at_k_pct": 100.0,
+    "metrics": {
+      "n_test": 30,
+      "correct": 20,
+      "accuracy_pct": 66.67,
+      "n_in_scope": 24,
+      "in_scope_correct": 19,
+      "in_scope_accuracy_pct": 79.17,
+      "false_abstain_rate_pct": 0.0,
+      "n_oos": 6,
+      "oos_abstain_correct": 1,
+      "oos_abstain_recall_pct": 16.67,
+      "oos_abstain_precision_pct": 100.0,
+      "oos_abstain_f1_pct": 28.57,
+      "oos_hallucination_rate_pct": 83.33
+    }
+  },
+  "icl_curve": [
+    {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 55,
+      "n_classes": 20,
+      "allow_abstain": true,
+      "cache_key": "zerograd-20ng-10k-56164-16780734646f",
+      "input_tokens": 10724,
+      "cold_ttft_s": 19.06,
+      "cold_elapsed_s": 19.48,
+      "warm_cache_hit_pct": 87.56,
+      "warm_ttft_s": 79.41,
+      "warm_elapsed_s": 79.7,
+      "total_list_cost_usd": 0.007733,
+      "uncached_equivalent_cost_usd": 0.009392,
+      "cache_cost_savings_pct": 17.7,
+      "metrics": {
+        "n_test": 30,
+        "correct": 25,
+        "accuracy_pct": 83.33,
+        "n_in_scope": 24,
+        "in_scope_correct": 19,
+        "in_scope_accuracy_pct": 79.17,
+        "false_abstain_rate_pct": 8.33,
+        "n_oos": 6,
+        "oos_abstain_correct": 6,
+        "oos_abstain_recall_pct": 100.0,
+        "oos_abstain_precision_pct": 75.0,
+        "oos_abstain_f1_pct": 85.71,
+        "oos_hallucination_rate_pct": 0.0
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 19.06,
+          "elapsed_s": 19.48,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-10k-56164-16780734646f",
+          "usage": {
+            "input_tokens": 10724,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 10724,
+            "output_tokens": 1233,
+            "reasoning_tokens": 1168,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.001689,
+            "uncached_equivalent_cost_usd": 0.001689
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 96.98,
+          "elapsed_s": 97.16,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-10k-56164-16780734646f",
+          "usage": {
+            "input_tokens": 10331,
+            "cached_tokens": 9216,
+            "uncached_input_tokens": 1115,
+            "output_tokens": 6772,
+            "reasoning_tokens": 6705,
+            "cache_hit_pct": 89.21,
+            "list_cost_usd": 0.00359,
+            "uncached_equivalent_cost_usd": 0.004419
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 61.84,
+          "elapsed_s": 62.24,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-10k-56164-16780734646f",
+          "usage": {
+            "input_tokens": 10729,
+            "cached_tokens": 9216,
+            "uncached_input_tokens": 1513,
+            "output_tokens": 4422,
+            "reasoning_tokens": 4357,
+            "cache_hit_pct": 85.9,
+            "list_cost_usd": 0.002454,
+            "uncached_equivalent_cost_usd": 0.003284
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 6820,
+          "text_preview": "[stuff chopped] Um, you gotta understand these \"salesdroids\" as you call them. They look at it this way: burn lotsa tire; make lotsa money. ",
+          "gold": "T08",
+          "pred": "T08",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 3173,
+          "text_preview": "Well, I got WINZIP from cica (don't know which version, but I think it's the latest, as this is not long ago), and I was initially imressed.",
+          "gold": "T02",
+          "pred": "T02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 5256,
+          "text_preview": "how many people have held the role of county attorney bearing the family name \"dixon\"",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 6375,
+          "text_preview": "A few weeks ago I posted about the Phillies team personalities. Did anyone see the ESPN feature on the Phils on Monday Night. John Kruk had ",
+          "gold": "T09",
+          "pred": "T09",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 5776,
+          "text_preview": "[ref to Rev 12:7-12 deleted] Also read Ezek 28:13-19. This is a desctiption of Lucifer (later Satan) and how beautiful He was, etc, etc Gran",
+          "gold": "T15",
+          "pred": "T15",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 5402,
+          "text_preview": "which actors have played more than 1 comic book character",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 6897,
+          "text_preview": "Dear Netters: I am looking for C source code to test if a 3D point lies within a concave polyhadra. I have read a few articles about this an",
+          "gold": "T01",
+          "pred": "T01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 5973,
+          "text_preview": ":>... Also, as implied by other posters, why :>do you need to boost the orbit on this mission anyway? ... :You don't *need* to, but it's des",
+          "gold": "T14",
+          "pred": "T14",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 2350,
+          "text_preview": "HP 9872B 4 pen plotter. $150 Fujistu M2451E 130 meg SCSI tape drive $150 Sony 40 meg SCSI disk drive (sticks once in a while) $50 Dead Maxto",
+          "gold": "T06",
+          "pred": "T06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 2611,
+          "text_preview": "Bill, ever heard of secular humanism? Please check out what this stands for, and then revise your statements above. Cheers, Kent",
+          "gold": "T00",
+          "pred": "T15",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 3311,
+          "text_preview": "Are you for real? People dumb enough to give their money and possessions to a guy who says he's jesus deserve all they get Anyway, he killed",
+          "gold": "T16",
+          "pred": "T00",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4241,
+          "text_preview": "[Deleted for space; basically complaints that xv is an 8 bit program and that making several modifications to the RGB sliders is slow becaus",
+          "gold": "T01",
+          "pred": "T01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 5335,
+          "text_preview": "order me a book of stamps and envelopes",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 4854,
+          "text_preview": "tiger",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 4088,
+          "text_preview": "I had posted that it came from a survey of registered users, I double-checked with a friendly neighborhood marketing type and found there we",
+          "gold": "T02",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 5341,
+          "text_preview": "are there any sales on liquor",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 3711,
+          "text_preview": "Does anyone know of a program or utility that will enable the Mac to read Unix (i.e. NeXT) 3.5 in. disks?",
+          "gold": "T04",
+          "pred": "T04",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 681,
+          "text_preview": "This would be susceptible to fading, multi-path etc. We used to use a system at the shop made by Tellurometer in South Africa. It used a 10 ",
+          "gold": "T12",
+          "pred": "T12",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 141,
+          "text_preview": "When I changed from SVR4 to SVR4.2 on my Intel box I discovered that some of my SVR4 xclients such as xload, etc would no longer work. They ",
+          "gold": "T05",
+          "pred": "T05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 683,
+          "text_preview": "Well, where is he? Another false Messiah shot down in flames. Matthew 24:4 \"Watch out that no one deceives you. For many will come in my nam",
+          "gold": "T19",
+          "pred": "T15",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 1452,
+          "text_preview": "1. Don't hold your finger on it 2. When cooking with it use a very small pan and be sure to not spill liquids on the components 3. If you do",
+          "gold": "T03",
+          "pred": "T03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 6393,
+          "text_preview": "My opinion(for what it's worth) is that 40 x-rays is *way* too many. Guidleines have been set on the number of dental x-rays and chest x-ray",
+          "gold": "T13",
+          "pred": "T13",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 4905,
+          "text_preview": "what activities can i to do outside today",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 6018,
+          "text_preview": "Well, Dave, I would have to disagree with you there. Satan himself could own the team, and I'd be happy as long as the Oilers stayed in Edmo",
+          "gold": "T10",
+          "pred": "T10",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 3550,
+          "text_preview": "I originally posted a complaint about how noisy my PC was. I got several useful suggestions, but 1 was the most seductive: run your PC in si",
+          "gold": "T03",
+          "pred": "T03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5265,
+          "text_preview": "[i agree wholeheartedly!!] not sure about there in CA, but here in US, the manuals are quite often the standard equipment. Of course, FINDIN",
+          "gold": "T07",
+          "pred": "T07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 5378,
+          "text_preview": "Khufu and Khafre are both patented (#5003597). Biham and Shamir showed that differential cryptanalysis can break 16-round Khafre with a chos",
+          "gold": "T11",
+          "pred": "T11",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 6248,
+          "text_preview": "On 21 Apr 93 00:07:20 GMT, Theodore A. Kaldis observed: : > because if she heard : Thankfully, you got the gender right. For I am not a devi",
+          "gold": "T18",
+          "pred": "T18",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 523,
+          "text_preview": "As we see right now, the position of influence enjoyed by parties favoring the negotiation process is tenuous at best. The local \"elections\"",
+          "gold": "T17",
+          "pred": "T17",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 3016,
+          "text_preview": "[some big deletions] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Another in a string of idiotic generalizations. Gad, I'm surprised I",
+          "gold": "T00",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        }
+      ],
+      "target_token_budget": 10000
+    },
+    {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 1177,
+      "n_classes": 20,
+      "allow_abstain": true,
+      "cache_key": "zerograd-20ng-250k-56164-bba6077fcdeb",
+      "input_tokens": 232467,
+      "cold_ttft_s": 84.46,
+      "cold_elapsed_s": 84.72,
+      "warm_cache_hit_pct": 99.41,
+      "warm_ttft_s": 79.29,
+      "warm_elapsed_s": 79.69,
+      "total_list_cost_usd": 0.039078,
+      "uncached_equivalent_cost_usd": 0.080642,
+      "cache_cost_savings_pct": 51.5,
+      "metrics": {
+        "n_test": 30,
+        "correct": 27,
+        "accuracy_pct": 90.0,
+        "n_in_scope": 24,
+        "in_scope_correct": 21,
+        "in_scope_accuracy_pct": 87.5,
+        "false_abstain_rate_pct": 8.33,
+        "n_oos": 6,
+        "oos_abstain_correct": 6,
+        "oos_abstain_recall_pct": 100.0,
+        "oos_abstain_precision_pct": 75.0,
+        "oos_abstain_f1_pct": 85.71,
+        "oos_hallucination_rate_pct": 0.0
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 84.46,
+          "elapsed_s": 84.72,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-250k-56164-bba6077fcdeb",
+          "usage": {
+            "input_tokens": 232467,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 232467,
+            "output_tokens": 7155,
+            "reasoning_tokens": 7090,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.026824,
+            "uncached_equivalent_cost_usd": 0.026824
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 81.26,
+          "elapsed_s": 81.49,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-250k-56164-bba6077fcdeb",
+          "usage": {
+            "input_tokens": 232074,
+            "cached_tokens": 230912,
+            "uncached_input_tokens": 1162,
+            "output_tokens": 7906,
+            "reasoning_tokens": 7839,
+            "cache_hit_pct": 99.5,
+            "list_cost_usd": 0.006378,
+            "uncached_equivalent_cost_usd": 0.02716
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 77.32,
+          "elapsed_s": 77.9,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-250k-56164-bba6077fcdeb",
+          "usage": {
+            "input_tokens": 232472,
+            "cached_tokens": 230912,
+            "uncached_input_tokens": 1560,
+            "output_tokens": 6822,
+            "reasoning_tokens": 6757,
+            "cache_hit_pct": 99.33,
+            "list_cost_usd": 0.005876,
+            "uncached_equivalent_cost_usd": 0.026658
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 6820,
+          "text_preview": "[stuff chopped] Um, you gotta understand these \"salesdroids\" as you call them. They look at it this way: burn lotsa tire; make lotsa money. ",
+          "gold": "T08",
+          "pred": "T08",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 3173,
+          "text_preview": "Well, I got WINZIP from cica (don't know which version, but I think it's the latest, as this is not long ago), and I was initially imressed.",
+          "gold": "T02",
+          "pred": "T02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 5256,
+          "text_preview": "how many people have held the role of county attorney bearing the family name \"dixon\"",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 6375,
+          "text_preview": "A few weeks ago I posted about the Phillies team personalities. Did anyone see the ESPN feature on the Phils on Monday Night. John Kruk had ",
+          "gold": "T09",
+          "pred": "T09",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 5776,
+          "text_preview": "[ref to Rev 12:7-12 deleted] Also read Ezek 28:13-19. This is a desctiption of Lucifer (later Satan) and how beautiful He was, etc, etc Gran",
+          "gold": "T15",
+          "pred": "T15",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 5402,
+          "text_preview": "which actors have played more than 1 comic book character",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 6897,
+          "text_preview": "Dear Netters: I am looking for C source code to test if a 3D point lies within a concave polyhadra. I have read a few articles about this an",
+          "gold": "T01",
+          "pred": "T01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 5973,
+          "text_preview": ":>... Also, as implied by other posters, why :>do you need to boost the orbit on this mission anyway? ... :You don't *need* to, but it's des",
+          "gold": "T14",
+          "pred": "T14",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 2350,
+          "text_preview": "HP 9872B 4 pen plotter. $150 Fujistu M2451E 130 meg SCSI tape drive $150 Sony 40 meg SCSI disk drive (sticks once in a while) $50 Dead Maxto",
+          "gold": "T06",
+          "pred": "T06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 2611,
+          "text_preview": "Bill, ever heard of secular humanism? Please check out what this stands for, and then revise your statements above. Cheers, Kent",
+          "gold": "T00",
+          "pred": "T00",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 3311,
+          "text_preview": "Are you for real? People dumb enough to give their money and possessions to a guy who says he's jesus deserve all they get Anyway, he killed",
+          "gold": "T16",
+          "pred": "T19",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4241,
+          "text_preview": "[Deleted for space; basically complaints that xv is an 8 bit program and that making several modifications to the RGB sliders is slow becaus",
+          "gold": "T01",
+          "pred": "T01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 5335,
+          "text_preview": "order me a book of stamps and envelopes",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 4854,
+          "text_preview": "tiger",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 4088,
+          "text_preview": "I had posted that it came from a survey of registered users, I double-checked with a friendly neighborhood marketing type and found there we",
+          "gold": "T02",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 5341,
+          "text_preview": "are there any sales on liquor",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 3711,
+          "text_preview": "Does anyone know of a program or utility that will enable the Mac to read Unix (i.e. NeXT) 3.5 in. disks?",
+          "gold": "T04",
+          "pred": "T04",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 681,
+          "text_preview": "This would be susceptible to fading, multi-path etc. We used to use a system at the shop made by Tellurometer in South Africa. It used a 10 ",
+          "gold": "T12",
+          "pred": "T12",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 141,
+          "text_preview": "When I changed from SVR4 to SVR4.2 on my Intel box I discovered that some of my SVR4 xclients such as xload, etc would no longer work. They ",
+          "gold": "T05",
+          "pred": "T05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 683,
+          "text_preview": "Well, where is he? Another false Messiah shot down in flames. Matthew 24:4 \"Watch out that no one deceives you. For many will come in my nam",
+          "gold": "T19",
+          "pred": "T19",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 1452,
+          "text_preview": "1. Don't hold your finger on it 2. When cooking with it use a very small pan and be sure to not spill liquids on the components 3. If you do",
+          "gold": "T03",
+          "pred": "T03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 6393,
+          "text_preview": "My opinion(for what it's worth) is that 40 x-rays is *way* too many. Guidleines have been set on the number of dental x-rays and chest x-ray",
+          "gold": "T13",
+          "pred": "T13",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 4905,
+          "text_preview": "what activities can i to do outside today",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 6018,
+          "text_preview": "Well, Dave, I would have to disagree with you there. Satan himself could own the team, and I'd be happy as long as the Oilers stayed in Edmo",
+          "gold": "T10",
+          "pred": "T10",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 3550,
+          "text_preview": "I originally posted a complaint about how noisy my PC was. I got several useful suggestions, but 1 was the most seductive: run your PC in si",
+          "gold": "T03",
+          "pred": "T03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5265,
+          "text_preview": "[i agree wholeheartedly!!] not sure about there in CA, but here in US, the manuals are quite often the standard equipment. Of course, FINDIN",
+          "gold": "T07",
+          "pred": "T07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 5378,
+          "text_preview": "Khufu and Khafre are both patented (#5003597). Biham and Shamir showed that differential cryptanalysis can break 16-round Khafre with a chos",
+          "gold": "T11",
+          "pred": "T11",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 6248,
+          "text_preview": "On 21 Apr 93 00:07:20 GMT, Theodore A. Kaldis observed: : > because if she heard : Thankfully, you got the gender right. For I am not a devi",
+          "gold": "T18",
+          "pred": "T18",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 523,
+          "text_preview": "As we see right now, the position of influence enjoyed by parties favoring the negotiation process is tenuous at best. The local \"elections\"",
+          "gold": "T17",
+          "pred": "T17",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 3016,
+          "text_preview": "[some big deletions] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Another in a string of idiotic generalizations. Gad, I'm surprised I",
+          "gold": "T00",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        }
+      ],
+      "target_token_budget": 250000
+    },
+    {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 4798,
+      "n_classes": 20,
+      "allow_abstain": true,
+      "cache_key": "zerograd-20ng-1000k-56164-46f43e8747d5",
+      "input_tokens": 918801,
+      "cold_ttft_s": 83.38,
+      "cold_elapsed_s": 83.68,
+      "warm_cache_hit_pct": 99.85,
+      "warm_ttft_s": 77.34,
+      "warm_elapsed_s": 77.64,
+      "total_list_cost_usd": 0.119121,
+      "uncached_equivalent_cost_usd": 0.284227,
+      "cache_cost_savings_pct": 58.1,
+      "metrics": {
+        "n_test": 30,
+        "correct": 27,
+        "accuracy_pct": 90.0,
+        "n_in_scope": 24,
+        "in_scope_correct": 21,
+        "in_scope_accuracy_pct": 87.5,
+        "false_abstain_rate_pct": 4.17,
+        "n_oos": 6,
+        "oos_abstain_correct": 6,
+        "oos_abstain_recall_pct": 100.0,
+        "oos_abstain_precision_pct": 85.71,
+        "oos_abstain_f1_pct": 92.31,
+        "oos_hallucination_rate_pct": 0.0
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 83.38,
+          "elapsed_s": 83.68,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-1000k-56164-46f43e8747d5",
+          "usage": {
+            "input_tokens": 918801,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 918801,
+            "output_tokens": 4858,
+            "reasoning_tokens": 4793,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.094309,
+            "uncached_equivalent_cost_usd": 0.094309
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 106.39,
+          "elapsed_s": 106.63,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-1000k-56164-46f43e8747d5",
+          "usage": {
+            "input_tokens": 918408,
+            "cached_tokens": 917248,
+            "uncached_input_tokens": 1160,
+            "output_tokens": 8838,
+            "reasoning_tokens": 8772,
+            "cache_hit_pct": 99.87,
+            "list_cost_usd": 0.013707,
+            "uncached_equivalent_cost_usd": 0.09626
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 48.29,
+          "elapsed_s": 48.65,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-1000k-56164-46f43e8747d5",
+          "usage": {
+            "input_tokens": 918806,
+            "cached_tokens": 917248,
+            "uncached_input_tokens": 1558,
+            "output_tokens": 3554,
+            "reasoning_tokens": 3489,
+            "cache_hit_pct": 99.83,
+            "list_cost_usd": 0.011105,
+            "uncached_equivalent_cost_usd": 0.093658
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 6820,
+          "text_preview": "[stuff chopped] Um, you gotta understand these \"salesdroids\" as you call them. They look at it this way: burn lotsa tire; make lotsa money. ",
+          "gold": "T08",
+          "pred": "T08",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 3173,
+          "text_preview": "Well, I got WINZIP from cica (don't know which version, but I think it's the latest, as this is not long ago), and I was initially imressed.",
+          "gold": "T02",
+          "pred": "T02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 5256,
+          "text_preview": "how many people have held the role of county attorney bearing the family name \"dixon\"",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 6375,
+          "text_preview": "A few weeks ago I posted about the Phillies team personalities. Did anyone see the ESPN feature on the Phils on Monday Night. John Kruk had ",
+          "gold": "T09",
+          "pred": "T09",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 5776,
+          "text_preview": "[ref to Rev 12:7-12 deleted] Also read Ezek 28:13-19. This is a desctiption of Lucifer (later Satan) and how beautiful He was, etc, etc Gran",
+          "gold": "T15",
+          "pred": "T19",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 5402,
+          "text_preview": "which actors have played more than 1 comic book character",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 6897,
+          "text_preview": "Dear Netters: I am looking for C source code to test if a 3D point lies within a concave polyhadra. I have read a few articles about this an",
+          "gold": "T01",
+          "pred": "T01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 5973,
+          "text_preview": ":>... Also, as implied by other posters, why :>do you need to boost the orbit on this mission anyway? ... :You don't *need* to, but it's des",
+          "gold": "T14",
+          "pred": "T14",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 2350,
+          "text_preview": "HP 9872B 4 pen plotter. $150 Fujistu M2451E 130 meg SCSI tape drive $150 Sony 40 meg SCSI disk drive (sticks once in a while) $50 Dead Maxto",
+          "gold": "T06",
+          "pred": "T06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 2611,
+          "text_preview": "Bill, ever heard of secular humanism? Please check out what this stands for, and then revise your statements above. Cheers, Kent",
+          "gold": "T00",
+          "pred": "T00",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 3311,
+          "text_preview": "Are you for real? People dumb enough to give their money and possessions to a guy who says he's jesus deserve all they get Anyway, he killed",
+          "gold": "T16",
+          "pred": "T16",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4241,
+          "text_preview": "[Deleted for space; basically complaints that xv is an 8 bit program and that making several modifications to the RGB sliders is slow becaus",
+          "gold": "T01",
+          "pred": "T01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 5335,
+          "text_preview": "order me a book of stamps and envelopes",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 4854,
+          "text_preview": "tiger",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 4088,
+          "text_preview": "I had posted that it came from a survey of registered users, I double-checked with a friendly neighborhood marketing type and found there we",
+          "gold": "T02",
+          "pred": "T02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 5341,
+          "text_preview": "are there any sales on liquor",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 3711,
+          "text_preview": "Does anyone know of a program or utility that will enable the Mac to read Unix (i.e. NeXT) 3.5 in. disks?",
+          "gold": "T04",
+          "pred": "T04",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 681,
+          "text_preview": "This would be susceptible to fading, multi-path etc. We used to use a system at the shop made by Tellurometer in South Africa. It used a 10 ",
+          "gold": "T12",
+          "pred": "T12",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 141,
+          "text_preview": "When I changed from SVR4 to SVR4.2 on my Intel box I discovered that some of my SVR4 xclients such as xload, etc would no longer work. They ",
+          "gold": "T05",
+          "pred": "T05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 683,
+          "text_preview": "Well, where is he? Another false Messiah shot down in flames. Matthew 24:4 \"Watch out that no one deceives you. For many will come in my nam",
+          "gold": "T19",
+          "pred": "T15",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 1452,
+          "text_preview": "1. Don't hold your finger on it 2. When cooking with it use a very small pan and be sure to not spill liquids on the components 3. If you do",
+          "gold": "T03",
+          "pred": "T03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 6393,
+          "text_preview": "My opinion(for what it's worth) is that 40 x-rays is *way* too many. Guidleines have been set on the number of dental x-rays and chest x-ray",
+          "gold": "T13",
+          "pred": "T13",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 4905,
+          "text_preview": "what activities can i to do outside today",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 6018,
+          "text_preview": "Well, Dave, I would have to disagree with you there. Satan himself could own the team, and I'd be happy as long as the Oilers stayed in Edmo",
+          "gold": "T10",
+          "pred": "T10",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 3550,
+          "text_preview": "I originally posted a complaint about how noisy my PC was. I got several useful suggestions, but 1 was the most seductive: run your PC in si",
+          "gold": "T03",
+          "pred": "T03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5265,
+          "text_preview": "[i agree wholeheartedly!!] not sure about there in CA, but here in US, the manuals are quite often the standard equipment. Of course, FINDIN",
+          "gold": "T07",
+          "pred": "T07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 5378,
+          "text_preview": "Khufu and Khafre are both patented (#5003597). Biham and Shamir showed that differential cryptanalysis can break 16-round Khafre with a chos",
+          "gold": "T11",
+          "pred": "T11",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 6248,
+          "text_preview": "On 21 Apr 93 00:07:20 GMT, Theodore A. Kaldis observed: : > because if she heard : Thankfully, you got the gender right. For I am not a devi",
+          "gold": "T18",
+          "pred": "T18",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 523,
+          "text_preview": "As we see right now, the position of influence enjoyed by parties favoring the negotiation process is tenuous at best. The local \"elections\"",
+          "gold": "T17",
+          "pred": "T17",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 3016,
+          "text_preview": "[some big deletions] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Another in a string of idiotic generalizations. Gad, I'm surprised I",
+          "gold": "T00",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        }
+      ],
+      "target_token_budget": 1000000
+    },
+    {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 10834,
+      "n_classes": 20,
+      "allow_abstain": true,
+      "cache_key": "zerograd-20ng-2400k-56164-11c9790c91b5",
+      "input_tokens": 2086695,
+      "cold_ttft_s": 91.92,
+      "cold_elapsed_s": 92.58,
+      "warm_cache_hit_pct": 99.94,
+      "warm_ttft_s": 92.97,
+      "warm_elapsed_s": 93.46,
+      "total_list_cost_usd": 0.257472,
+      "uncached_equivalent_cost_usd": 0.632817,
+      "cache_cost_savings_pct": 59.3,
+      "metrics": {
+        "n_test": 30,
+        "correct": 28,
+        "accuracy_pct": 93.33,
+        "n_in_scope": 24,
+        "in_scope_correct": 22,
+        "in_scope_accuracy_pct": 91.67,
+        "false_abstain_rate_pct": 4.17,
+        "n_oos": 6,
+        "oos_abstain_correct": 6,
+        "oos_abstain_recall_pct": 100.0,
+        "oos_abstain_precision_pct": 85.71,
+        "oos_abstain_f1_pct": 92.31,
+        "oos_hallucination_rate_pct": 0.0
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 91.92,
+          "elapsed_s": 92.58,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-2400k-56164-11c9790c91b5",
+          "usage": {
+            "input_tokens": 2086695,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 2086695,
+            "output_tokens": 2703,
+            "reasoning_tokens": 2638,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.210021,
+            "uncached_equivalent_cost_usd": 0.210021
+          }
+        },
+        {
+          "batch": 1,
+          "phase": "warm",
+          "ttft_s": 117.2,
+          "elapsed_s": 117.73,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-2400k-56164-11c9790c91b5",
+          "usage": {
+            "input_tokens": 2086302,
+            "cached_tokens": 2085248,
+            "uncached_input_tokens": 1054,
+            "output_tokens": 7503,
+            "reasoning_tokens": 7437,
+            "cache_hit_pct": 99.95,
+            "list_cost_usd": 0.024709,
+            "uncached_equivalent_cost_usd": 0.212382
+          }
+        },
+        {
+          "batch": 2,
+          "phase": "warm",
+          "ttft_s": 68.73,
+          "elapsed_s": 69.19,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-20ng-2400k-56164-11c9790c91b5",
+          "usage": {
+            "input_tokens": 2086700,
+            "cached_tokens": 2085248,
+            "uncached_input_tokens": 1452,
+            "output_tokens": 3488,
+            "reasoning_tokens": 3423,
+            "cache_hit_pct": 99.93,
+            "list_cost_usd": 0.022742,
+            "uncached_equivalent_cost_usd": 0.210414
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 6820,
+          "text_preview": "[stuff chopped] Um, you gotta understand these \"salesdroids\" as you call them. They look at it this way: burn lotsa tire; make lotsa money. ",
+          "gold": "T08",
+          "pred": "T08",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 3173,
+          "text_preview": "Well, I got WINZIP from cica (don't know which version, but I think it's the latest, as this is not long ago), and I was initially imressed.",
+          "gold": "T02",
+          "pred": "T02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 5256,
+          "text_preview": "how many people have held the role of county attorney bearing the family name \"dixon\"",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 6375,
+          "text_preview": "A few weeks ago I posted about the Phillies team personalities. Did anyone see the ESPN feature on the Phils on Monday Night. John Kruk had ",
+          "gold": "T09",
+          "pred": "T09",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 5776,
+          "text_preview": "[ref to Rev 12:7-12 deleted] Also read Ezek 28:13-19. This is a desctiption of Lucifer (later Satan) and how beautiful He was, etc, etc Gran",
+          "gold": "T15",
+          "pred": "T19",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 5402,
+          "text_preview": "which actors have played more than 1 comic book character",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 6897,
+          "text_preview": "Dear Netters: I am looking for C source code to test if a 3D point lies within a concave polyhadra. I have read a few articles about this an",
+          "gold": "T01",
+          "pred": "T01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 5973,
+          "text_preview": ":>... Also, as implied by other posters, why :>do you need to boost the orbit on this mission anyway? ... :You don't *need* to, but it's des",
+          "gold": "T14",
+          "pred": "T14",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 2350,
+          "text_preview": "HP 9872B 4 pen plotter. $150 Fujistu M2451E 130 meg SCSI tape drive $150 Sony 40 meg SCSI disk drive (sticks once in a while) $50 Dead Maxto",
+          "gold": "T06",
+          "pred": "T06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 2611,
+          "text_preview": "Bill, ever heard of secular humanism? Please check out what this stands for, and then revise your statements above. Cheers, Kent",
+          "gold": "T00",
+          "pred": "T00",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 3311,
+          "text_preview": "Are you for real? People dumb enough to give their money and possessions to a guy who says he's jesus deserve all they get Anyway, he killed",
+          "gold": "T16",
+          "pred": "T16",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4241,
+          "text_preview": "[Deleted for space; basically complaints that xv is an 8 bit program and that making several modifications to the RGB sliders is slow becaus",
+          "gold": "T01",
+          "pred": "T01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 5335,
+          "text_preview": "order me a book of stamps and envelopes",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 4854,
+          "text_preview": "tiger",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 4088,
+          "text_preview": "I had posted that it came from a survey of registered users, I double-checked with a friendly neighborhood marketing type and found there we",
+          "gold": "T02",
+          "pred": "T02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 5341,
+          "text_preview": "are there any sales on liquor",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 3711,
+          "text_preview": "Does anyone know of a program or utility that will enable the Mac to read Unix (i.e. NeXT) 3.5 in. disks?",
+          "gold": "T04",
+          "pred": "T04",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 681,
+          "text_preview": "This would be susceptible to fading, multi-path etc. We used to use a system at the shop made by Tellurometer in South Africa. It used a 10 ",
+          "gold": "T12",
+          "pred": "T12",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 141,
+          "text_preview": "When I changed from SVR4 to SVR4.2 on my Intel box I discovered that some of my SVR4 xclients such as xload, etc would no longer work. They ",
+          "gold": "T05",
+          "pred": "T05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 683,
+          "text_preview": "Well, where is he? Another false Messiah shot down in flames. Matthew 24:4 \"Watch out that no one deceives you. For many will come in my nam",
+          "gold": "T19",
+          "pred": "T19",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 1452,
+          "text_preview": "1. Don't hold your finger on it 2. When cooking with it use a very small pan and be sure to not spill liquids on the components 3. If you do",
+          "gold": "T03",
+          "pred": "T03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 6393,
+          "text_preview": "My opinion(for what it's worth) is that 40 x-rays is *way* too many. Guidleines have been set on the number of dental x-rays and chest x-ray",
+          "gold": "T13",
+          "pred": "T13",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 4905,
+          "text_preview": "what activities can i to do outside today",
+          "gold": "ABSTAIN",
+          "pred": "ABSTAIN",
+          "correct": true,
+          "is_oos": true
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 6018,
+          "text_preview": "Well, Dave, I would have to disagree with you there. Satan himself could own the team, and I'd be happy as long as the Oilers stayed in Edmo",
+          "gold": "T10",
+          "pred": "T10",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 3550,
+          "text_preview": "I originally posted a complaint about how noisy my PC was. I got several useful suggestions, but 1 was the most seductive: run your PC in si",
+          "gold": "T03",
+          "pred": "T03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5265,
+          "text_preview": "[i agree wholeheartedly!!] not sure about there in CA, but here in US, the manuals are quite often the standard equipment. Of course, FINDIN",
+          "gold": "T07",
+          "pred": "T07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 5378,
+          "text_preview": "Khufu and Khafre are both patented (#5003597). Biham and Shamir showed that differential cryptanalysis can break 16-round Khafre with a chos",
+          "gold": "T11",
+          "pred": "T11",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 6248,
+          "text_preview": "On 21 Apr 93 00:07:20 GMT, Theodore A. Kaldis observed: : > because if she heard : Thankfully, you got the gender right. For I am not a devi",
+          "gold": "T18",
+          "pred": "T18",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 523,
+          "text_preview": "As we see right now, the position of influence enjoyed by parties favoring the negotiation process is tenuous at best. The local \"elections\"",
+          "gold": "T17",
+          "pred": "T17",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 3016,
+          "text_preview": "[some big deletions] ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Another in a string of idiotic generalizations. Gad, I'm surprised I",
+          "gold": "T00",
+          "pred": "ABSTAIN",
+          "correct": false,
+          "is_oos": false
+        }
+      ],
+      "target_token_budget": 2400000
+    }
+  ],
+  "wall_time_s": 929.5
+}

@@ -1,0 +1,80 @@
+{
+  "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+  "shots": 10,
+  "n_classes": 7,
+  "allow_abstain": true,
+  "cache_key": "zerograd-cli-predict-56bf20abaea0",
+  "input_tokens": 540,
+  "cold_ttft_s": 1.67,
+  "cold_elapsed_s": 1.68,
+  "warm_cache_hit_pct": 0.0,
+  "warm_ttft_s": 0.0,
+  "warm_elapsed_s": 0.0,
+  "total_list_cost_usd": 9.2e-05,
+  "uncached_equivalent_cost_usd": 9.2e-05,
+  "cache_cost_savings_pct": 0.0,
+  "metrics": {
+    "n_test": 3,
+    "correct": 3,
+    "accuracy_pct": 100.0,
+    "n_in_scope": 2,
+    "in_scope_correct": 2,
+    "in_scope_accuracy_pct": 100.0,
+    "false_abstain_rate_pct": 0.0,
+    "n_oos": 1,
+    "oos_abstain_correct": 1,
+    "oos_abstain_recall_pct": 100.0,
+    "oos_abstain_precision_pct": 100.0,
+    "oos_abstain_f1_pct": 100.0,
+    "oos_hallucination_rate_pct": 0.0
+  },
+  "calls": [
+    {
+      "batch": 0,
+      "phase": "cold",
+      "ttft_s": 1.67,
+      "elapsed_s": 1.68,
+      "model": "subq-savant-1.4",
+      "cache_key": "zerograd-cli-predict-56bf20abaea0",
+      "usage": {
+        "input_tokens": 540,
+        "cached_tokens": 0,
+        "uncached_input_tokens": 540,
+        "output_tokens": 75,
+        "reasoning_tokens": 49,
+        "cache_hit_pct": 0.0,
+        "list_cost_usd": 9.2e-05,
+        "uncached_equivalent_cost_usd": 9.2e-05
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "query_id": "Q0",
+      "row_id": 0,
+      "text_preview": "Still waiting for my replacement card to show up in my mailbox",
+      "gold": "card_arrival",
+      "pred": "card_arrival",
+      "correct": true,
+      "is_oos": false
+    },
+    {
+      "query_id": "Q1",
+      "row_id": 1,
+      "text_preview": "My card was pickpocketed at the airport please cancel it",
+      "gold": "lost_or_stolen_card",
+      "pred": "lost_or_stolen_card",
+      "correct": true,
+      "is_oos": false
+    },
+    {
+      "query_id": "Q2",
+      "row_id": 2,
+      "text_preview": "What is the best recipe for sourdough banana bread?",
+      "gold": "ABSTAIN",
+      "pred": "ABSTAIN",
+      "correct": true,
+      "is_oos": true
+    }
+  ]
+}

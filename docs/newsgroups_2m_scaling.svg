@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" class="chart-svg" role="img" aria-label="20 Newsgroups Multi-Million-Token Scaling (up to 2.09M Tokens in ONE Request)">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }.chart-title { fill: #ffffff; font-size: 14.5px; font-weight: 700; }.grid-line { stroke: #1f2b3e; stroke-width: 1; }.axis-label, .axis-sub { fill: #8fa3bf; font-size: 11px; }.axis-x { fill: #e6edf7; font-size: 11.5px; font-weight: 600; }.line-main { stroke: #58a6ff; stroke-width: 3; }.line-inscope { stroke: #3fb950; stroke-width: 2; stroke-dasharray: 5 4; }.dot-main { fill: #58a6ff; stroke: #0e1420; stroke-width: 2; }.point-val { fill: #ffffff; font-size: 12px; font-weight: 700; }.baseline-rag { stroke: #d29922; stroke-width: 2; stroke-dasharray: 6 4; }.baseline-rag-lbl { fill: #d29922; font-size: 11px; font-weight: 600; }.baseline-lr { stroke: #bc8cff; stroke-width: 1.5; stroke-dasharray: 3 4; }.baseline-lr-lbl { fill: #bc8cff; font-size: 11px; font-weight: 600; }.legend-lbl { fill: #b8c7dc; font-size: 10.5px; }</style><rect width="720" height="320" rx="12" fill="#0e1420" stroke="#243045" stroke-width="1"/>
+<text x="60" y="25" class="chart-title">20 Newsgroups Multi-Million-Token Scaling (up to 2.09M Tokens in ONE Request)</text>
+<line x1="500" y1="21" x2="518" y2="21" class="line-main"/><text x="523" y="25" class="legend-lbl">Overall Acc</text><line x1="598" y1="21" x2="616" y2="21" class="line-inscope"/><text x="621" y="25" class="legend-lbl">In-Scope Acc</text>
+<line x1="60" y1="268.0" x2="664" y2="268.0" class="grid-line"/>
+<text x="52" y="272.0" text-anchor="end" class="axis-label">0%</text>
+<line x1="60" y1="212.0" x2="664" y2="212.0" class="grid-line"/>
+<text x="52" y="216.0" text-anchor="end" class="axis-label">25%</text>
+<line x1="60" y1="156.0" x2="664" y2="156.0" class="grid-line"/>
+<text x="52" y="160.0" text-anchor="end" class="axis-label">50%</text>
+<line x1="60" y1="100.0" x2="664" y2="100.0" class="grid-line"/>
+<text x="52" y="104.0" text-anchor="end" class="axis-label">75%</text>
+<line x1="60" y1="44.0" x2="664" y2="44.0" class="grid-line"/>
+<text x="52" y="48.0" text-anchor="end" class="axis-label">100%</text>
+<line x1="60" y1="118.7" x2="664" y2="118.7" class="baseline-rag"/>
+<text x="660" y="112.7" text-anchor="end" class="baseline-rag-lbl">RAG-20 + Savant 1.4: 66.7%</text>
+<line x1="60" y1="118.7" x2="664" y2="118.7" class="baseline-lr"/>
+<text x="660" y="132.7" text-anchor="end" class="baseline-lr-lbl">TF-IDF LogReg (full train): 66.7%</text>
+<polyline points="60.0,90.7 261.3,72.0 462.7,72.0 664.0,62.7" fill="none" class="line-inscope"/>
+<polyline points="60.0,81.3 261.3,66.4 462.7,66.4 664.0,58.9" fill="none" class="line-main"/>
+<circle cx="60.0" cy="81.3" r="5.5" class="dot-main"/>
+<text x="60.0" y="70.3" text-anchor="middle" class="point-val">83.3%</text>
+<text x="60.0" y="294" text-anchor="middle" class="axis-x">11K tok</text>
+<text x="60.0" y="310" text-anchor="middle" class="axis-sub">55 docs</text>
+<circle cx="261.3" cy="66.4" r="5.5" class="dot-main"/>
+<text x="261.3" y="55.4" text-anchor="middle" class="point-val">90.0%</text>
+<text x="261.3" y="294" text-anchor="middle" class="axis-x">232K tok</text>
+<text x="261.3" y="310" text-anchor="middle" class="axis-sub">1,177 docs</text>
+<circle cx="462.7" cy="66.4" r="5.5" class="dot-main"/>
+<text x="462.7" y="55.4" text-anchor="middle" class="point-val">90.0%</text>
+<text x="462.7" y="294" text-anchor="middle" class="axis-x">919K tok</text>
+<text x="462.7" y="310" text-anchor="middle" class="axis-sub">4,798 docs</text>
+<circle cx="664.0" cy="58.9" r="5.5" class="dot-main"/>
+<text x="664.0" y="47.9" text-anchor="middle" class="point-val">93.3%</text>
+<text x="664.0" y="294" text-anchor="middle" class="axis-x">2.09M tok</text>
+<text x="664.0" y="310" text-anchor="middle" class="axis-sub">10,834 docs</text>
+</svg>

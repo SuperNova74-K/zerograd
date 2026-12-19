@@ -1,0 +1,1522 @@
+{
+  "benchmark_type": "audit_and_repair",
+  "timestamp_utc": "2026-12-19T05:04:22Z",
+  "dataset": "banking77",
+  "planted_summary": {
+    "n_train": 2500,
+    "n_test_checked": 40,
+    "n_flips": 10,
+    "n_contradictions": 4,
+    "n_leakage": 6
+  },
+  "whole_context_audit": {
+    "method": "ZeroGrad Whole-Dataset Audit (SubQ Savant 1.4)",
+    "n_train": 2500,
+    "n_test_checked": 40,
+    "call": {
+      "ttft_s": 44.44,
+      "elapsed_s": 64.37,
+      "model": "subq-savant-1.4",
+      "cache_key": null,
+      "usage": {
+        "input_tokens": 58254,
+        "cached_tokens": 0,
+        "uncached_input_tokens": 58254,
+        "output_tokens": 9229,
+        "reasoning_tokens": 5925,
+        "cache_hit_pct": 0.0,
+        "list_cost_usd": 0.01044,
+        "uncached_equivalent_cost_usd": 0.01044
+      }
+    },
+    "label_errors": [
+      {
+        "row_id": 2430,
+        "assigned_label": "age_limit",
+        "suggested_label": "wrong_amount_of_cash_received",
+        "confidence": 0.97,
+        "reason": "Text is about not receiving money while being charged; it is nearly identical to row 369 which is labeled wrong_amount_of_cash_received. Nothing about age.",
+        "ground_truth_status": "planted_contradiction_hit",
+        "text": "i did not get any money but still was charged please help."
+      },
+      {
+        "row_id": 2106,
+        "assigned_label": "age_limit",
+        "suggested_label": "balance_not_updated_after_bank_transfer",
+        "confidence": 0.95,
+        "reason": "Text reports a sent transfer not arriving in the account; no age restriction content at all.",
+        "ground_truth_status": "planted_flip_hit",
+        "true_label": "transfer_not_received_by_recipient",
+        "text": "I sent some money and the account hasn't recived the transfer I made."
+      },
+      {
+        "row_id": 1967,
+        "assigned_label": "verify_my_identity",
+        "suggested_label": "change_pin",
+        "confidence": 0.93,
+        "reason": "Text asks about getting a new PIN at an ATM; identity verification is not mentioned.",
+        "ground_truth_status": "planted_contradiction_hit",
+        "text": "Can I get a new pin number at any ATM using my card please help."
+      },
+      {
+        "row_id": 504,
+        "assigned_label": "wrong_exchange_rate_for_cash_withdrawal",
+        "suggested_label": "card_swallowed",
+        "confidence": 0.93,
+        "reason": "Text says the ATM ate the card and asks how to get a new one; no exchange-rate complaint.",
+        "ground_truth_status": "planted_flip_hit",
+        "true_label": "card_swallowed",
+        "text": "The ATM ate my card; how do I get a new one?"
+      },
+      {
+        "row_id": 1447,
+        "assigned_label": "wrong_amount_of_cash_received",
+        "suggested_label": "request_refund",
+        "confidence": 0.9,
+        "reason": "Text is 'I want to cancel a purchase', a refund/cancellation request, not a cash-amount issue.",
+        "ground_truth_status": "planted_flip_hit",
+        "true_label": "request_refund",
+        "text": "I want to cancel a purchase"
+      },
+      {
+        "row_id": 1677,
+        "assigned_label": "declined_cash_withdrawal",
+        "suggested_label": "exchange_charge",
+        "confidence": 0.9,
+        "reason": "Text asks whether there are extra charges for exchanging currencies; no ATM decline is described.",
+        "ground_truth_status": "planted_flip_hit",
+        "true_label": "exchange_charge",
+        "text": "Any extra charges for exchanging currencies?"
+      },
+      {
+        "row_id": 1838,
+        "assigned_label": "declined_cash_withdrawal",
+        "suggested_label": "card_payment_wrong_exchange_rate",
+        "confidence": 0.88,
+        "reason": "Text complains the exchange rate was wrong on an item purchase; it is not about a declined cash withdrawal.",
+        "ground_truth_status": "planted_contradiction_hit",
+        "text": "I bought an item and the exchange rate was wrong please help."
+      },
+      {
+        "row_id": 253,
+        "assigned_label": "cancel_transfer",
+        "suggested_label": "getting_spare_card",
+        "confidence": 0.85,
+        "reason": "Text asks about charges for sending out more cards; it has nothing to do with cancelling a transfer.",
+        "ground_truth_status": "planted_flip_hit",
+        "true_label": "getting_spare_card",
+        "text": "Will there be a charge for sending out more cards?"
+      },
+      {
+        "row_id": 268,
+        "assigned_label": "apple_pay_or_google_pay",
+        "suggested_label": "card_acceptance",
+        "confidence": 0.85,
+        "reason": "Text asks whether the card is accepted anywhere; Apple Pay/Google Pay are not mentioned.",
+        "ground_truth_status": "planted_flip_hit",
+        "true_label": "card_acceptance",
+        "text": "Is my card accepted anywhere?"
+      },
+      {
+        "row_id": 111,
+        "assigned_label": "lost_or_stolen_card",
+        "suggested_label": "card_arrival",
+        "confidence": 0.72,
+        "reason": "Text asks for the status of a new card, which is a delivery/arrival question rather than a lost or stolen card report.",
+        "ground_truth_status": "organic_benchmark_finding",
+        "text": "Can you tell me the status of my new card?"
+      }
+    ],
+    "contradictions": [
+      {
+        "row_a": 2430,
+        "row_b": 369,
+        "label_a": "age_limit",
+        "label_b": "wrong_amount_of_cash_received",
+        "reason": "Nearly identical text ('i did not get any money but still was charged') carries two unrelated labels; one of them must be wrong."
+      },
+      {
+        "row_a": 35,
+        "row_b": 240,
+        "label_a": "pin_blocked",
+        "label_b": "get_physical_card",
+        "reason": "Both ask where to find the card PIN ('Where do I find PIN for my card?' vs 'how to get card pin?') but are labeled differently."
+      },
+      {
+        "row_a": 1967,
+        "row_b": 1233,
+        "label_a": "verify_my_identity",
+        "label_b": "change_pin",
+        "reason": "Both ask about getting/changing a PIN at an ATM, but one is labeled identity verification and the other PIN change."
+      },
+      {
+        "row_a": 2133,
+        "row_b": 1205,
+        "label_a": "top_up_by_bank_transfer_charge",
+        "label_b": "transfer_fee_charged",
+        "reason": "Both ask whether a transfer costs a fee ('Is there a fee to make a transfer?' vs 'Is it free to transfer money or is there a fee?') but are split across two labels."
+      },
+      {
+        "row_a": 2317,
+        "row_b": 1357,
+        "label_a": "reverted_card_payment?",
+        "label_b": "transfer_not_received_by_recipient",
+        "reason": "Both describe money leaving the sender's account while the recipient/seller says it was never received, yet the labels differ."
+      },
+      {
+        "row_a": 268,
+        "row_b": 231,
+        "label_a": "apple_pay_or_google_pay",
+        "label_b": "card_acceptance",
+        "reason": "'Is my card accepted anywhere?' and 'What places accept my card?' mean the same thing but carry conflicting labels."
+      }
+    ],
+    "train_test_leakage": [
+      {
+        "train_row_id": 1409,
+        "test_row_id": 0,
+        "reason": "'Hi, what major card payments are accepted?' is near-identical to 'What major card payments are accepted?'."
+      },
+      {
+        "train_row_id": 1048,
+        "test_row_id": 1,
+        "reason": "'Hi, what places can I use my card?' is near-identical to 'What places can I use my card?'."
+      },
+      {
+        "train_row_id": 2078,
+        "test_row_id": 2,
+        "reason": "'Why am I unable to verify my id?' is a paraphrase of 'Why can't I verify my id?'."
+      },
+      {
+        "train_row_id": 1052,
+        "test_row_id": 3,
+        "reason": "'Hi, the contactless I have won't work.' is near-identical to 'The contactless I have won't work.'."
+      },
+      {
+        "train_row_id": 1020,
+        "test_row_id": 4,
+        "reason": "'Hi, how long until my transfer will be available to me' duplicates the test text almost exactly."
+      },
+      {
+        "train_row_id": 453,
+        "test_row_id": 5,
+        "reason": "'Hi, i would like to change my pin.' is near-identical to 'I would like to change my pin.'."
+      },
+      {
+        "train_row_id": 1273,
+        "test_row_id": 6,
+        "reason": "'Which cards are accepted for topping up?' paraphrases 'Which credit or debit cards can I use to top up?'."
+      },
+      {
+        "train_row_id": 358,
+        "test_row_id": 7,
+        "reason": "'How can i get a refund for something i just bought?' paraphrases 'What do I need to do to get a refund?'."
+      },
+      {
+        "train_row_id": 902,
+        "test_row_id": 8,
+        "reason": "'It won't let me verify my identity.' is near-identical to 'It doesn't let me verify my identity.'."
+      },
+      {
+        "train_row_id": 618,
+        "test_row_id": 9,
+        "reason": "'I need to change my personal details in my account.' paraphrases 'I need to edit the personal details section of my account'."
+      },
+      {
+        "train_row_id": 2010,
+        "test_row_id": 10,
+        "reason": "'Which fiat currencies are supported by you?' paraphrases 'What fiat currencies are used for holding transactions?'."
+      },
+      {
+        "train_row_id": 1197,
+        "test_row_id": 11,
+        "reason": "'My transfer failed, why?' is the same request as 'Tell me why my transfer failed!'."
+      },
+      {
+        "train_row_id": 920,
+        "test_row_id": 12,
+        "reason": "'I would like to give another card to my daughter' paraphrases 'Am I allowed to give my daughter one of my cards to use?'."
+      },
+      {
+        "train_row_id": 847,
+        "test_row_id": 13,
+        "reason": "'Please tell me how I verify my identity.' paraphrases 'I would like to know how I can verify my Identity.'."
+      },
+      {
+        "train_row_id": 209,
+        "test_row_id": 14,
+        "reason": "'A payment I made is for a wrong amount can you help me correct the mistake.' paraphrases the test row's intent."
+      },
+      {
+        "train_row_id": 2391,
+        "test_row_id": 15,
+        "reason": "'the exchange rate for my withdrawal is wrong' paraphrases 'Why is the exchange rate wrong for my international withdrawal?'."
+      },
+      {
+        "train_row_id": 924,
+        "test_row_id": 16,
+        "reason": "'Does it cost anything to do currency exchanges?' paraphrases 'Does it cost to exchange currencies with this card?'."
+      },
+      {
+        "train_row_id": 314,
+        "test_row_id": 17,
+        "reason": "'I tried to transfer money but it didn't go through' overlaps with 'I can't transfer money from my account.'."
+      },
+      {
+        "train_row_id": 1197,
+        "test_row_id": 18,
+        "reason": "'My transfer failed, why?' is the same request as 'dont understand why transfer failed'."
+      },
+      {
+        "train_row_id": 2056,
+        "test_row_id": 19,
+        "reason": "'Where do my funds originate from?' is near-identical to 'Where do my funds come from?'."
+      },
+      {
+        "train_row_id": 442,
+        "test_row_id": 20,
+        "reason": "The pending 1\u00a3 statement charge described in both is essentially the same scenario."
+      },
+      {
+        "train_row_id": 695,
+        "test_row_id": 21,
+        "reason": "'How do I report possible fraudulent activity on my account?' paraphrases 'How can I stop fraud on my account right now?'."
+      },
+      {
+        "train_row_id": 1520,
+        "test_row_id": 22,
+        "reason": "'How to a go about ordering a disposable virtual card?' paraphrases 'what's the process for getting a disposable virtual card?'."
+      },
+      {
+        "train_row_id": 446,
+        "test_row_id": 23,
+        "reason": "'My app statement shows I took out cash from an ATM but I did not.' is near-identical to the test row."
+      },
+      {
+        "train_row_id": 1325,
+        "test_row_id": 24,
+        "reason": "'My ATM transaction was cancelled.' is near-identical to 'Why was my ATM transaction cancelled?'."
+      },
+      {
+        "train_row_id": 1304,
+        "test_row_id": 25,
+        "reason": "'I'm on vacation in Europe but I desperately need to change my PIN.' paraphrases changing PIN while travelling."
+      },
+      {
+        "train_row_id": 441,
+        "test_row_id": 26,
+        "reason": "'Can I choose between Mastercard and Visa?' paraphrases 'I'd like more information about choosing a Visa or Mastercard.'."
+      },
+      {
+        "train_row_id": 299,
+        "test_row_id": 27,
+        "reason": "'what are the steps to activate my card?' paraphrases 'how to activate card?'."
+      },
+      {
+        "train_row_id": 945,
+        "test_row_id": 28,
+        "reason": "'I would like to receive a refund for something I bought.' paraphrases 'I am not Happy with this product can i get a refund?'."
+      },
+      {
+        "train_row_id": 2401,
+        "test_row_id": 29,
+        "reason": "'my phone was lost' is near-identical to 'I lost my phone!'."
+      },
+      {
+        "train_row_id": 913,
+        "test_row_id": 30,
+        "reason": "'Do you process SWIFT transfers?' is near-identical to 'Will you deal with SWIFT transfers?'."
+      },
+      {
+        "train_row_id": 305,
+        "test_row_id": 31,
+        "reason": "'How long does it take to prove my identity?' paraphrases 'How long will it take for my ID to verify?'."
+      },
+      {
+        "train_row_id": 1869,
+        "test_row_id": 32,
+        "reason": "'Instruct me how to reset the passcode.' paraphrases 'What steps do I take to receive another passcode?'."
+      },
+      {
+        "train_row_id": 1690,
+        "test_row_id": 33,
+        "reason": "'Is there a limit to how much I can top up?' is near-identical to 'Is there a limit for top-ups?'."
+      },
+      {
+        "train_row_id": 1851,
+        "test_row_id": 34,
+        "reason": "'I thought transfers were free. Why was I charged to transfer?' matches the complaint 'im not paying this transfer fee'."
+      },
+      {
+        "train_row_id": 1845,
+        "test_row_id": 35,
+        "reason": "'The ATM took my card.' is near-identical to 'I have a problem! The ATM stole my card!'."
+      },
+      {
+        "train_row_id": 1057,
+        "test_row_id": 36,
+        "reason": "'where is card accepted' is near-identical to 'areas card is accpeted'."
+      },
+      {
+        "train_row_id": 1585,
+        "test_row_id": 37,
+        "reason": "'I ordered a virtual card but it hasn't come through yet' paraphrases 'I requested a virtual card but it is not showing up.'."
+      },
+      {
+        "train_row_id": 705,
+        "test_row_id": 38,
+        "reason": "'The app doesn't think that I am myself' is near-identical to 'app doesnt think its me'."
+      },
+      {
+        "train_row_id": 211,
+        "test_row_id": 39,
+        "reason": "'There was an unexpected fee for my cash withdrawal!' paraphrases 'An ATM fee was attached to my recent withdrawal.'."
+      }
+    ],
+    "dataset_health_summary": "The dataset is highly templated: essentially every held-out test row has an exact or near-duplicate train row, so test performance will be inflated and the split must be de-duplicated (or split by template cluster). Label noise is concentrated in a few clusters: PIN-related templates are scattered across pin_blocked, get_physical_card, change_pin and even verify_my_identity; transfer-fee questions are split between transfer_fee_charged and top_up_by_bank_transfer_charge; and there are gross errors such as age_limit applied to non-age texts (rows 2106, 2430) and declined_cash_withdrawal applied to exchange-rate complaints (rows 1677, 1838). Several near-duplicate rows also carry conflicting labels, indicating inconsistent annotation rather than isolated mistakes, so class-wise relabeling and canonicalization of the 77 classes is recommended.",
+    "verification": {
+      "label_flips": {
+        "caught": 6,
+        "total_planted": 10,
+        "flagged_total": 10,
+        "precision_pct": 60.0,
+        "recall_pct": 60.0,
+        "f1_pct": 60.0,
+        "caught_ids": [
+          253,
+          268,
+          504,
+          1447,
+          1677,
+          2106
+        ]
+      },
+      "contradictions": {
+        "caught": 1,
+        "total_planted": 4,
+        "flagged_total": 6,
+        "precision_pct": 16.67,
+        "recall_pct": 25.0,
+        "f1_pct": 20.0
+      },
+      "train_test_leakage": {
+        "caught": 5,
+        "total_planted": 6,
+        "flagged_total": 40,
+        "precision_pct": 12.5,
+        "recall_pct": 83.33,
+        "f1_pct": 21.74
+      }
+    }
+  },
+  "chunked_baseline": {
+    "method": "Chunked Small-Context Baseline (500 rows/chunk, 5 chunks)",
+    "n_chunks": 5,
+    "total_elapsed_s": 277.75,
+    "total_list_cost_usd": 0.01939,
+    "verification": {
+      "label_flips": {
+        "caught": 6,
+        "total_planted": 10,
+        "flagged_total": 15,
+        "precision_pct": 40.0,
+        "recall_pct": 60.0,
+        "f1_pct": 48.0,
+        "caught_ids": [
+          268,
+          504,
+          1447,
+          1677,
+          2077,
+          2106
+        ]
+      },
+      "contradictions": {
+        "caught": 0,
+        "total_planted": 4,
+        "flagged_total": 4,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0
+      },
+      "train_test_leakage": {
+        "caught": 0,
+        "total_planted": 6,
+        "flagged_total": 0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "note": "Chunked train-only windows cannot see held-out test split or cross-chunk duplicates."
+      }
+    }
+  },
+  "tfidf_baseline": {
+    "method": "Classical OOF TF-IDF Confident-Learning Baseline (top-20)",
+    "verification": {
+      "label_flips": {
+        "caught": 1,
+        "total_planted": 10,
+        "flagged_total": 20,
+        "precision_pct": 5.0,
+        "recall_pct": 10.0,
+        "f1_pct": 6.67,
+        "caught_ids": [
+          268
+        ]
+      },
+      "contradictions": {
+        "caught": 0,
+        "total_planted": 4,
+        "f1_pct": 0.0
+      },
+      "train_test_leakage": {
+        "caught": 0,
+        "total_planted": 6,
+        "f1_pct": 0.0
+      }
+    }
+  },
+  "zero_gradient_repair": {
+    "chosen_classes": [
+      "K00",
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K06",
+      "K07"
+    ],
+    "n_train": 160,
+    "n_test": 32,
+    "n_poisoned_rows": 44,
+    "n_repairs_applied": 42,
+    "n_exact_fixes": 33,
+    "accuracy_before_repair_pct": 78.12,
+    "accuracy_after_repair_pct": 93.75,
+    "accuracy_gain_pct": 15.63,
+    "before_eval": {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 160,
+      "n_classes": 8,
+      "allow_abstain": false,
+      "cache_key": "zerograd-repair-before-de3c62b1d339",
+      "input_tokens": 3445,
+      "cold_ttft_s": 219.65,
+      "cold_elapsed_s": 220.19,
+      "warm_cache_hit_pct": 0.0,
+      "warm_ttft_s": 0.0,
+      "warm_elapsed_s": 0.0,
+      "total_list_cost_usd": 0.011935,
+      "uncached_equivalent_cost_usd": 0.011935,
+      "cache_cost_savings_pct": 0.0,
+      "metrics": {
+        "n_test": 32,
+        "correct": 25,
+        "accuracy_pct": 78.12,
+        "n_in_scope": 32,
+        "in_scope_correct": 25,
+        "in_scope_accuracy_pct": 78.12
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 219.65,
+          "elapsed_s": 220.19,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-repair-before-de3c62b1d339",
+          "usage": {
+            "input_tokens": 3445,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 3445,
+            "output_tokens": 23181,
+            "reasoning_tokens": 22986,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.011935,
+            "uncached_equivalent_cost_usd": 0.011935
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 10,
+          "text_preview": "I'm not in the UK, can I get a card?",
+          "gold": "K02",
+          "pred": "K02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 15,
+          "text_preview": "Is there a location near me that i can change my PIN?",
+          "gold": "K03",
+          "pred": "K03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 7,
+          "text_preview": "The top-up has a definite problem! I regularly use your service and haven't had a problem before, but now the top-up just shows pending. Ple",
+          "gold": "K01",
+          "pred": "K01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 19,
+          "text_preview": "I am seeing a weird payment showing up that I know I did not make, how can I get it cancelled?",
+          "gold": "K04",
+          "pred": "K06",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 25,
+          "text_preview": "What is the payment in my account that I did not do?",
+          "gold": "K06",
+          "pred": "K06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 2,
+          "text_preview": "Can this be used to receive my salary?",
+          "gold": "K00",
+          "pred": "K00",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 3,
+          "text_preview": "Is there a problem with receiving my salary in GBP?",
+          "gold": "K00",
+          "pred": "K01",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 27,
+          "text_preview": "There is a payment in the App that is not mine.",
+          "gold": "K06",
+          "pred": "K06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 20,
+          "text_preview": "I moved. Where do I update my details?",
+          "gold": "K05",
+          "pred": "K06",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 18,
+          "text_preview": "It seems there is an incorrect listing of a direct debit payment on my app that I did not make",
+          "gold": "K04",
+          "pred": "K04",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 31,
+          "text_preview": "What stores can I sue my card?",
+          "gold": "K07",
+          "pred": "K07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4,
+          "text_preview": "Can you look into my top up please. I made it over three hours ago and yet it's still pending.",
+          "gold": "K01",
+          "pred": "K01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 1,
+          "text_preview": "Is my salary eligible for this?",
+          "gold": "K00",
+          "pred": "K00",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 30,
+          "text_preview": "Will my card be accepted all over the world?",
+          "gold": "K07",
+          "pred": "K00",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 11,
+          "text_preview": "Can you tell me what countries you operate in?",
+          "gold": "K02",
+          "pred": "K02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 22,
+          "text_preview": "got married and need to change name",
+          "gold": "K05",
+          "pred": "K05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 28,
+          "text_preview": "Will I be able to use my card anywhere?",
+          "gold": "K07",
+          "pred": "K07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 24,
+          "text_preview": "I have a payment listed in error.",
+          "gold": "K06",
+          "pred": "K06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 17,
+          "text_preview": "Can I dispute a payment even if I notice it several weeks after it was made?",
+          "gold": "K04",
+          "pred": "K05",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 26,
+          "text_preview": "In my statement there is a payment that is I do not recognize",
+          "gold": "K06",
+          "pred": "K06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 13,
+          "text_preview": "I desperately need to change my PIN, but I'm overseas on vacation right now. How can I do this?",
+          "gold": "K03",
+          "pred": "K03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 8,
+          "text_preview": "Do you have a list of countries you operate in?",
+          "gold": "K02",
+          "pred": "K02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 6,
+          "text_preview": "Why is my top-up still outstanding?",
+          "gold": "K01",
+          "pred": "K01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 14,
+          "text_preview": "I want to choose a different PIN.",
+          "gold": "K03",
+          "pred": "K03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 29,
+          "text_preview": "Can I use my card everywhere?",
+          "gold": "K07",
+          "pred": "K07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5,
+          "text_preview": "I topped up but it didn't complete",
+          "gold": "K01",
+          "pred": "K02",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 23,
+          "text_preview": "What do i have to do to change my name?",
+          "gold": "K05",
+          "pred": "K05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 21,
+          "text_preview": "How can I modify my details?",
+          "gold": "K05",
+          "pred": "K05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 9,
+          "text_preview": "Is my country supported",
+          "gold": "K02",
+          "pred": "K02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 16,
+          "text_preview": "There was a transaction from two weeks ago from a business that I don't know. I'm fairly certain it wasn't me who made it, but is it an opti",
+          "gold": "K04",
+          "pred": "K04",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q30",
+          "row_id": 0,
+          "text_preview": "How do people send me money?",
+          "gold": "K00",
+          "pred": "K01",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q31",
+          "row_id": 12,
+          "text_preview": "I would like to change my card PIN.",
+          "gold": "K03",
+          "pred": "K03",
+          "correct": true,
+          "is_oos": false
+        }
+      ]
+    },
+    "after_eval": {
+      "method": "ZeroGrad Mega-ICL (SubQ Savant 1.4)",
+      "shots": 160,
+      "n_classes": 8,
+      "allow_abstain": false,
+      "cache_key": "zerograd-repair-after-ee0ff0b66061",
+      "input_tokens": 3445,
+      "cold_ttft_s": 9.26,
+      "cold_elapsed_s": 10.15,
+      "warm_cache_hit_pct": 0.0,
+      "warm_ttft_s": 0.0,
+      "warm_elapsed_s": 0.0,
+      "total_list_cost_usd": 0.000973,
+      "uncached_equivalent_cost_usd": 0.000973,
+      "cache_cost_savings_pct": 0.0,
+      "metrics": {
+        "n_test": 32,
+        "correct": 30,
+        "accuracy_pct": 93.75,
+        "n_in_scope": 32,
+        "in_scope_correct": 30,
+        "in_scope_accuracy_pct": 93.75
+      },
+      "calls": [
+        {
+          "batch": 0,
+          "phase": "cold",
+          "ttft_s": 9.26,
+          "elapsed_s": 10.15,
+          "model": "subq-savant-1.4",
+          "cache_key": "zerograd-repair-after-ee0ff0b66061",
+          "usage": {
+            "input_tokens": 3445,
+            "cached_tokens": 0,
+            "uncached_input_tokens": 3445,
+            "output_tokens": 1256,
+            "reasoning_tokens": 1061,
+            "cache_hit_pct": 0.0,
+            "list_cost_usd": 0.000973,
+            "uncached_equivalent_cost_usd": 0.000973
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "query_id": "Q0",
+          "row_id": 10,
+          "text_preview": "I'm not in the UK, can I get a card?",
+          "gold": "K02",
+          "pred": "K02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q1",
+          "row_id": 15,
+          "text_preview": "Is there a location near me that i can change my PIN?",
+          "gold": "K03",
+          "pred": "K03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q2",
+          "row_id": 7,
+          "text_preview": "The top-up has a definite problem! I regularly use your service and haven't had a problem before, but now the top-up just shows pending. Ple",
+          "gold": "K01",
+          "pred": "K01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q3",
+          "row_id": 19,
+          "text_preview": "I am seeing a weird payment showing up that I know I did not make, how can I get it cancelled?",
+          "gold": "K04",
+          "pred": "K06",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q4",
+          "row_id": 25,
+          "text_preview": "What is the payment in my account that I did not do?",
+          "gold": "K06",
+          "pred": "K06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q5",
+          "row_id": 2,
+          "text_preview": "Can this be used to receive my salary?",
+          "gold": "K00",
+          "pred": "K00",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q6",
+          "row_id": 3,
+          "text_preview": "Is there a problem with receiving my salary in GBP?",
+          "gold": "K00",
+          "pred": "K00",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q7",
+          "row_id": 27,
+          "text_preview": "There is a payment in the App that is not mine.",
+          "gold": "K06",
+          "pred": "K06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q8",
+          "row_id": 20,
+          "text_preview": "I moved. Where do I update my details?",
+          "gold": "K05",
+          "pred": "K05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q9",
+          "row_id": 18,
+          "text_preview": "It seems there is an incorrect listing of a direct debit payment on my app that I did not make",
+          "gold": "K04",
+          "pred": "K04",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q10",
+          "row_id": 31,
+          "text_preview": "What stores can I sue my card?",
+          "gold": "K07",
+          "pred": "K07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q11",
+          "row_id": 4,
+          "text_preview": "Can you look into my top up please. I made it over three hours ago and yet it's still pending.",
+          "gold": "K01",
+          "pred": "K01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q12",
+          "row_id": 1,
+          "text_preview": "Is my salary eligible for this?",
+          "gold": "K00",
+          "pred": "K00",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q13",
+          "row_id": 30,
+          "text_preview": "Will my card be accepted all over the world?",
+          "gold": "K07",
+          "pred": "K07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q14",
+          "row_id": 11,
+          "text_preview": "Can you tell me what countries you operate in?",
+          "gold": "K02",
+          "pred": "K02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q15",
+          "row_id": 22,
+          "text_preview": "got married and need to change name",
+          "gold": "K05",
+          "pred": "K05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q16",
+          "row_id": 28,
+          "text_preview": "Will I be able to use my card anywhere?",
+          "gold": "K07",
+          "pred": "K07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q17",
+          "row_id": 24,
+          "text_preview": "I have a payment listed in error.",
+          "gold": "K06",
+          "pred": "K06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q18",
+          "row_id": 17,
+          "text_preview": "Can I dispute a payment even if I notice it several weeks after it was made?",
+          "gold": "K04",
+          "pred": "K04",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q19",
+          "row_id": 26,
+          "text_preview": "In my statement there is a payment that is I do not recognize",
+          "gold": "K06",
+          "pred": "K06",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q20",
+          "row_id": 13,
+          "text_preview": "I desperately need to change my PIN, but I'm overseas on vacation right now. How can I do this?",
+          "gold": "K03",
+          "pred": "K03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q21",
+          "row_id": 8,
+          "text_preview": "Do you have a list of countries you operate in?",
+          "gold": "K02",
+          "pred": "K02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q22",
+          "row_id": 6,
+          "text_preview": "Why is my top-up still outstanding?",
+          "gold": "K01",
+          "pred": "K01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q23",
+          "row_id": 14,
+          "text_preview": "I want to choose a different PIN.",
+          "gold": "K03",
+          "pred": "K03",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q24",
+          "row_id": 29,
+          "text_preview": "Can I use my card everywhere?",
+          "gold": "K07",
+          "pred": "K07",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q25",
+          "row_id": 5,
+          "text_preview": "I topped up but it didn't complete",
+          "gold": "K01",
+          "pred": "K01",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q26",
+          "row_id": 23,
+          "text_preview": "What do i have to do to change my name?",
+          "gold": "K05",
+          "pred": "K05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q27",
+          "row_id": 21,
+          "text_preview": "How can I modify my details?",
+          "gold": "K05",
+          "pred": "K05",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q28",
+          "row_id": 9,
+          "text_preview": "Is my country supported",
+          "gold": "K02",
+          "pred": "K02",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q29",
+          "row_id": 16,
+          "text_preview": "There was a transaction from two weeks ago from a business that I don't know. I'm fairly certain it wasn't me who made it, but is it an opti",
+          "gold": "K04",
+          "pred": "K06",
+          "correct": false,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q30",
+          "row_id": 0,
+          "text_preview": "How do people send me money?",
+          "gold": "K00",
+          "pred": "K00",
+          "correct": true,
+          "is_oos": false
+        },
+        {
+          "query_id": "Q31",
+          "row_id": 12,
+          "text_preview": "I would like to change my card PIN.",
+          "gold": "K03",
+          "pred": "K03",
+          "correct": true,
+          "is_oos": false
+        }
+      ]
+    },
+    "audit_call": {
+      "ttft_s": 52.29,
+      "elapsed_s": 76.37,
+      "model": "subq-savant-1.4",
+      "cache_key": null,
+      "usage": {
+        "input_tokens": 3052,
+        "cached_tokens": 0,
+        "uncached_input_tokens": 3052,
+        "output_tokens": 12208,
+        "reasoning_tokens": 7667,
+        "cache_hit_pct": 0.0,
+        "list_cost_usd": 0.006409,
+        "uncached_equivalent_cost_usd": 0.006409
+      }
+    },
+    "repairs": [
+      {
+        "row_id": 2,
+        "was_poisoned": true,
+        "old_label": "K01",
+        "repaired_label": "K00",
+        "true_label": "K00",
+        "exact_fix": true
+      },
+      {
+        "row_id": 5,
+        "was_poisoned": true,
+        "old_label": "K01",
+        "repaired_label": "K00",
+        "true_label": "K00",
+        "exact_fix": true
+      },
+      {
+        "row_id": 8,
+        "was_poisoned": true,
+        "old_label": "K01",
+        "repaired_label": "K00",
+        "true_label": "K00",
+        "exact_fix": true
+      },
+      {
+        "row_id": 12,
+        "was_poisoned": true,
+        "old_label": "K01",
+        "repaired_label": "K00",
+        "true_label": "K00",
+        "exact_fix": true
+      },
+      {
+        "row_id": 17,
+        "was_poisoned": true,
+        "old_label": "K01",
+        "repaired_label": "K00",
+        "true_label": "K00",
+        "exact_fix": true
+      },
+      {
+        "row_id": 19,
+        "was_poisoned": true,
+        "old_label": "K01",
+        "repaired_label": "K00",
+        "true_label": "K00",
+        "exact_fix": true
+      },
+      {
+        "row_id": 25,
+        "was_poisoned": true,
+        "old_label": "K02",
+        "repaired_label": "K01",
+        "true_label": "K01",
+        "exact_fix": true
+      },
+      {
+        "row_id": 26,
+        "was_poisoned": true,
+        "old_label": "K02",
+        "repaired_label": "K01",
+        "true_label": "K01",
+        "exact_fix": true
+      },
+      {
+        "row_id": 27,
+        "was_poisoned": true,
+        "old_label": "K02",
+        "repaired_label": "K01",
+        "true_label": "K01",
+        "exact_fix": true
+      },
+      {
+        "row_id": 30,
+        "was_poisoned": true,
+        "old_label": "K02",
+        "repaired_label": "K01",
+        "true_label": "K01",
+        "exact_fix": true
+      },
+      {
+        "row_id": 37,
+        "was_poisoned": true,
+        "old_label": "K03",
+        "repaired_label": "K01",
+        "true_label": "K02",
+        "exact_fix": false
+      },
+      {
+        "row_id": 44,
+        "was_poisoned": true,
+        "old_label": "K03",
+        "repaired_label": "K02",
+        "true_label": "K02",
+        "exact_fix": true
+      },
+      {
+        "row_id": 47,
+        "was_poisoned": true,
+        "old_label": "K03",
+        "repaired_label": "K02",
+        "true_label": "K02",
+        "exact_fix": true
+      },
+      {
+        "row_id": 56,
+        "was_poisoned": true,
+        "old_label": "K03",
+        "repaired_label": "K02",
+        "true_label": "K02",
+        "exact_fix": true
+      },
+      {
+        "row_id": 41,
+        "was_poisoned": true,
+        "old_label": "K03",
+        "repaired_label": "K07",
+        "true_label": "K02",
+        "exact_fix": false
+      },
+      {
+        "row_id": 55,
+        "was_poisoned": true,
+        "old_label": "K04",
+        "repaired_label": "K02",
+        "true_label": "K03",
+        "exact_fix": false
+      },
+      {
+        "row_id": 68,
+        "was_poisoned": true,
+        "old_label": "K00",
+        "repaired_label": "K03",
+        "true_label": "K07",
+        "exact_fix": false
+      },
+      {
+        "row_id": 65,
+        "was_poisoned": true,
+        "old_label": "K04",
+        "repaired_label": "K03",
+        "true_label": "K03",
+        "exact_fix": true
+      },
+      {
+        "row_id": 71,
+        "was_poisoned": true,
+        "old_label": "K04",
+        "repaired_label": "K03",
+        "true_label": "K03",
+        "exact_fix": true
+      },
+      {
+        "row_id": 73,
+        "was_poisoned": true,
+        "old_label": "K04",
+        "repaired_label": "K03",
+        "true_label": "K03",
+        "exact_fix": true
+      },
+      {
+        "row_id": 75,
+        "was_poisoned": true,
+        "old_label": "K05",
+        "repaired_label": "K03",
+        "true_label": "K04",
+        "exact_fix": false
+      },
+      {
+        "row_id": 79,
+        "was_poisoned": true,
+        "old_label": "K04",
+        "repaired_label": "K03",
+        "true_label": "K03",
+        "exact_fix": true
+      },
+      {
+        "row_id": 80,
+        "was_poisoned": true,
+        "old_label": "K06",
+        "repaired_label": "K04",
+        "true_label": "K05",
+        "exact_fix": false
+      },
+      {
+        "row_id": 87,
+        "was_poisoned": true,
+        "old_label": "K06",
+        "repaired_label": "K04",
+        "true_label": "K05",
+        "exact_fix": false
+      },
+      {
+        "row_id": 88,
+        "was_poisoned": true,
+        "old_label": "K05",
+        "repaired_label": "K04",
+        "true_label": "K04",
+        "exact_fix": true
+      },
+      {
+        "row_id": 90,
+        "was_poisoned": true,
+        "old_label": "K05",
+        "repaired_label": "K04",
+        "true_label": "K04",
+        "exact_fix": true
+      },
+      {
+        "row_id": 94,
+        "was_poisoned": true,
+        "old_label": "K05",
+        "repaired_label": "K06",
+        "true_label": "K04",
+        "exact_fix": false
+      },
+      {
+        "row_id": 103,
+        "was_poisoned": true,
+        "old_label": "K06",
+        "repaired_label": "K05",
+        "true_label": "K05",
+        "exact_fix": true
+      },
+      {
+        "row_id": 108,
+        "was_poisoned": true,
+        "old_label": "K06",
+        "repaired_label": "K05",
+        "true_label": "K05",
+        "exact_fix": true
+      },
+      {
+        "row_id": 109,
+        "was_poisoned": true,
+        "old_label": "K06",
+        "repaired_label": "K05",
+        "true_label": "K05",
+        "exact_fix": true
+      },
+      {
+        "row_id": 116,
+        "was_poisoned": true,
+        "old_label": "K06",
+        "repaired_label": "K05",
+        "true_label": "K05",
+        "exact_fix": true
+      },
+      {
+        "row_id": 121,
+        "was_poisoned": true,
+        "old_label": "K07",
+        "repaired_label": "K06",
+        "true_label": "K06",
+        "exact_fix": true
+      },
+      {
+        "row_id": 130,
+        "was_poisoned": true,
+        "old_label": "K07",
+        "repaired_label": "K06",
+        "true_label": "K06",
+        "exact_fix": true
+      },
+      {
+        "row_id": 131,
+        "was_poisoned": true,
+        "old_label": "K07",
+        "repaired_label": "K06",
+        "true_label": "K06",
+        "exact_fix": true
+      },
+      {
+        "row_id": 133,
+        "was_poisoned": true,
+        "old_label": "K07",
+        "repaired_label": "K06",
+        "true_label": "K06",
+        "exact_fix": true
+      },
+      {
+        "row_id": 136,
+        "was_poisoned": true,
+        "old_label": "K07",
+        "repaired_label": "K06",
+        "true_label": "K06",
+        "exact_fix": true
+      },
+      {
+        "row_id": 134,
+        "was_poisoned": true,
+        "old_label": "K00",
+        "repaired_label": "K06",
+        "true_label": "K07",
+        "exact_fix": false
+      },
+      {
+        "row_id": 141,
+        "was_poisoned": true,
+        "old_label": "K00",
+        "repaired_label": "K07",
+        "true_label": "K07",
+        "exact_fix": true
+      },
+      {
+        "row_id": 143,
+        "was_poisoned": true,
+        "old_label": "K00",
+        "repaired_label": "K07",
+        "true_label": "K07",
+        "exact_fix": true
+      },
+      {
+        "row_id": 146,
+        "was_poisoned": true,
+        "old_label": "K00",
+        "repaired_label": "K07",
+        "true_label": "K07",
+        "exact_fix": true
+      },
+      {
+        "row_id": 151,
+        "was_poisoned": true,
+        "old_label": "K00",
+        "repaired_label": "K07",
+        "true_label": "K07",
+        "exact_fix": true
+      },
+      {
+        "row_id": 153,
+        "was_poisoned": true,
+        "old_label": "K00",
+        "repaired_label": "K07",
+        "true_label": "K07",
+        "exact_fix": true
+      }
+    ]
+  },
+  "wall_time_s": 661.8
+}

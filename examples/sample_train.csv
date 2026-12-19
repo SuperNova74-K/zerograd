@@ -1,0 +1,11 @@
+text,label
+My debit card never arrived in the mail after two weeks,card_arrival
+How long does shipping take for a new physical card,card_arrival
+I was charged twice for the same restaurant bill yesterday,card_payment_wrong_exchange_rate
+Why is there an extra fee on my foreign currency card purchase,card_payment_fee_charged
+I lost my wallet and need to freeze my card immediately,lost_or_stolen_card
+Someone stole my credit card on the train please block it,lost_or_stolen_card
+How do I reset my forgotten ATM PIN number,change_pin
+I want to change the four digit PIN for my card,change_pin
+Why was my bank transfer declined this morning,declined_transfer
+My outgoing wire transfer failed with an error code,failed_transfer

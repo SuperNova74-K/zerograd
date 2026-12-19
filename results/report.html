@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ZeroGrad — SubQ Savant 1.4 Live Benchmark &amp; Audit Dashboard</title>
+<style>
+  :root {
+    --bg: #0b0f17; --card: #131a26; --border: #243045; --text: #e6edf7; --muted: #8fa3bf;
+    --blue: #58a6ff; --green: #3fb950; --amber: #d29922; --purple: #bc8cff; --red: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { margin-bottom: 28px; }
+  h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 10px; font-size: 21px; color: #fff; }
+  h3 { margin: 22px 0 10px; font-size: 16px; color: var(--blue); }
+  .subtitle { color: var(--muted); font-size: 15px; max-width: 820px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 22px 0 28px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .kpi-lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi-val { font-size: 24px; font-weight: 700; margin-top: 6px; color: #fff; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin-bottom: 24px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .chart-wrap { margin: 16px 0 20px; background: #0e1420; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .chart-title { fill: #fff; font-size: 14px; font-weight: 600; }
+  .grid-line { stroke: #1f2b3e; stroke-width: 1; }
+  .axis-label, .axis-sub { fill: var(--muted); font-size: 11px; }
+  .axis-x { fill: var(--text); font-size: 11.5px; font-weight: 600; }
+  .line-main { stroke: var(--blue); stroke-width: 3; }
+  .line-inscope { stroke: var(--green); stroke-width: 2; stroke-dasharray: 5 4; }
+  .dot-main { fill: var(--blue); stroke: #0b0f17; stroke-width: 2; }
+  .point-val { fill: #fff; font-size: 12px; font-weight: 700; }
+  .baseline-rag { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 6 4; }
+  .baseline-rag-lbl { fill: var(--amber); font-size: 11px; font-weight: 600; }
+  .baseline-lr { stroke: var(--purple); stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .baseline-lr-lbl { fill: var(--purple); font-size: 11px; font-weight: 600; }
+  .legend-lbl { fill: #b8c7dc; font-size: 10.5px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; table-layout: auto; }
+  .data-table th, .data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .data-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .row-baseline td { background: rgba(255,255,255,0.02); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge-blue { background: rgba(88,166,255,0.16); color: var(--blue); }
+  .badge-green { background: rgba(63,185,80,0.16); color: var(--green); }
+  .badge-amber { background: rgba(210,153,34,0.16); color: var(--amber); }
+  .badge-purple { background: rgba(188,140,255,0.16); color: var(--purple); }
+  code { background: #0e1420; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; color: #c9d8ef; }
+  .repair-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.35); border-radius: 10px; padding: 16px 20px; margin: 20px 0; }
+  .repair-title { font-weight: 700; font-size: 15px; color: #fff; }
+  .repair-scores { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; }
+  .score-before { color: var(--amber); }
+  .score-after { color: var(--green); }
+  .arrow { color: var(--muted); }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .filter-btn { background: #0e1420; border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+  .filter-btn.active { border-color: var(--blue); background: rgba(88,166,255,0.15); color: #fff; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-top: 16px; }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 32px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ZeroGrad — Live SubQ Savant 1.4 Verification Report</h1>
+      <div class="subtitle">Zero-gradient Mega-In-Context Learning, prefix-cached multi-million-token inference, calibrated out-of-scope ABSTAIN, and single-pass whole-dataset data-quality auditing powered by <strong>SubQ Savant 1.4</strong> (4M-token context window).</div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-lbl">Peak Single-Request Context</div><div class="kpi-val">2.09M tokens</div></div>
+        <div class="kpi"><div class="kpi-lbl">Peak Prefix Cache Hit Rate</div><div class="kpi-val">99.9%</div></div>
+        <div class="kpi"><div class="kpi-lbl">150-Class Opaque Mega-ICL vs RAG</div><div class="kpi-val">95.0% vs 85.0% RAG</div></div>
+        <div class="kpi"><div class="kpi-lbl">Zero-Gradient Repair Recovery</div><div class="kpi-val">78.1% → 93.8% (+15.6 pts)</div></div>
+      </div>
+    </header>
+    
+        <section class="card">
+          <h2>1. Many-Shot ICL Scaling &amp; Calibrated ABSTAIN (CLINC150)</h2>
+          <p class="muted">CLINC150 (plus): 150 intent classes + 1,000 out-of-scope ABSTAIN test queries (15,000 in-scope train). Evaluated on 60 held-out queries (45 in-scope across 150 classes + 15 out-of-scope ABSTAIN).</p>
+          <div class="chart-wrap"><svg viewBox="0 0 720 320" class="chart-svg" role="img" aria-label="CLINC150 (Opaque Codes) + Calibrated ABSTAIN">
+<text x="60" y="25" class="chart-title">CLINC150 (Opaque Codes) + Calibrated ABSTAIN</text>
+<line x1="500" y1="21" x2="518" y2="21" class="line-main"/><text x="523" y="25" class="legend-lbl">Overall Acc</text><line x1="598" y1="21" x2="616" y2="21" class="line-inscope"/><text x="621" y="25" class="legend-lbl">In-Scope Acc</text>
+<line x1="60" y1="268.0" x2="664" y2="268.0" class="grid-line"/>
+<text x="52" y="272.0" text-anchor="end" class="axis-label">0%</text>
+<line x1="60" y1="212.0" x2="664" y2="212.0" class="grid-line"/>
+<text x="52" y="216.0" text-anchor="end" class="axis-label">25%</text>
+<line x1="60" y1="156.0" x2="664" y2="156.0" class="grid-line"/>
+<text x="52" y="160.0" text-anchor="end" class="axis-label">50%</text>
+<line x1="60" y1="100.0" x2="664" y2="100.0" class="grid-line"/>
+<text x="52" y="104.0" text-anchor="end" class="axis-label">75%</text>
+<line x1="60" y1="44.0" x2="664" y2="44.0" class="grid-line"/>
+<text x="52" y="48.0" text-anchor="end" class="axis-label">100%</text>
+<line x1="60" y1="77.6" x2="664" y2="77.6" class="baseline-rag"/>
+<text x="660" y="71.6" text-anchor="end" class="baseline-rag-lbl">RAG-20 + Savant 1.4: 85.0%</text>
+<line x1="60" y1="96.3" x2="664" y2="96.3" class="baseline-lr"/>
+<text x="660" y="110.3" text-anchor="end" class="baseline-lr-lbl">TF-IDF LogReg (full train): 76.7%</text>
+<polyline points="60.0,178.4 261.3,73.9 462.7,53.9 664.0,53.9" fill="none" class="line-inscope"/>
+<polyline points="60.0,148.5 261.3,70.1 462.7,55.2 664.0,58.9" fill="none" class="line-main"/>
+<circle cx="60.0" cy="148.5" r="5.5" class="dot-main"/>
+<text x="60.0" y="137.5" text-anchor="middle" class="point-val">53.3%</text>
+<text x="60.0" y="294" text-anchor="middle" class="axis-x">20 shots</text>
+<text x="60.0" y="310" text-anchor="middle" class="axis-sub">1K tok</text>
+<circle cx="261.3" cy="70.1" r="5.5" class="dot-main"/>
+<text x="261.3" y="59.1" text-anchor="middle" class="point-val">88.3%</text>
+<text x="261.3" y="294" text-anchor="middle" class="axis-x">150 shots</text>
+<text x="261.3" y="310" text-anchor="middle" class="axis-sub">3K tok</text>
+<circle cx="462.7" cy="55.2" r="5.5" class="dot-main"/>
+<text x="462.7" y="44.2" text-anchor="middle" class="point-val">95.0%</text>
+<text x="462.7" y="294" text-anchor="middle" class="axis-x">1,500 shots</text>
+<text x="462.7" y="310" text-anchor="middle" class="axis-sub">25K tok</text>
+<circle cx="664.0" cy="58.9" r="5.5" class="dot-main"/>
+<text x="664.0" y="47.9" text-anchor="middle" class="point-val">93.3%</text>
+<text x="664.0" y="294" text-anchor="middle" class="axis-x">15,000 shots</text>
+<text x="664.0" y="310" text-anchor="middle" class="axis-sub">242K tok</text>
+</svg></div>
+          <table class='data-table'><thead><tr><th>Shots / Method</th><th>Input Tokens</th><th>Overall Acc</th><th>In-Scope Acc</th><th>OOS ABSTAIN F1</th><th>Prefix Cache Hit</th><th>Cold / Warm Latency</th><th>List Cost (Cache Savings)</th></tr></thead><tbody><tr><td><strong>20</strong></td><td>1,262</td><td><span class='badge badge-blue'>53.3%</span></td><td>40.0%</td><td>53.9% (rec 93%)</td><td><span class='badge badge-green'>79.4%</span></td><td>44.1s / 78.7s</td><td>$0.0099 <span class='muted'>(-3%)</span></td></tr>
+<tr><td><strong>150</strong></td><td>3,284</td><td><span class='badge badge-blue'>88.3%</span></td><td>86.7%</td><td>96.5% (rec 93%)</td><td><span class='badge badge-green'>61.7%</span></td><td>62.2s / 89.9s</td><td>$0.0122 <span class='muted'>(-4%)</span></td></tr>
+<tr><td><strong>1,500</strong></td><td>24,963</td><td><span class='badge badge-blue'>95.0%</span></td><td>95.6%</td><td>96.5% (rec 93%)</td><td><span class='badge badge-green'>99.9%</span></td><td>99.5s / 35.1s</td><td>$0.0086 <span class='muted'>(-51%)</span></td></tr>
+<tr><td><strong>15,000</strong></td><td>241,626</td><td><span class='badge badge-blue'>93.3%</span></td><td>95.6%</td><td>92.9% (rec 87%)</td><td><span class='badge badge-green'>99.9%</span></td><td>19.3s / 18.6s</td><td>$0.0343 <span class='muted'>(-66%)</span></td></tr>
+<tr class='row-baseline'><td><em>RAG-20 + SubQ Savant 1.4</em></td><td>~1,031 / query</td><td><span class='badge badge-amber'>85.0%</span></td><td>93.3%</td><td>72.0% (rec 60%)</td><td>0% (per-query)</td><td>3.3s / query</td><td>$0.0123</td></tr>
+<tr class='row-baseline'><td><em>TF-IDF Cosine kNN (k=5, full train)</em></td><td>Local CPU</td><td>56.7%</td><td>75.6%</td><td>0.0%</td><td>—</td><td>&lt;0.5s</td><td>$0.00</td></tr>
+<tr class='row-baseline'><td><em>TF-IDF LogisticRegression (full train)</em></td><td>Local CPU</td><td>76.7%</td><td>77.8%</td><td>68.8%</td><td>—</td><td>&lt;0.5s</td><td>$0.00</td></tr></tbody></table>
+        </section>
+        
+    
+        <section class="card">
+          <h2>2. Multi-Million-Token Document Mega-ICL (NEWSGROUPS20)</h2>
+          <p class="muted">20 Newsgroups: 10,800+ full raw documents across 20 topic classes (~3.4M tokens full train). Raw full-length documents packed into a single immutable SubQ Savant 1.4 prefix with <code>prompt_cache_key</code>.</p>
+          <div class="chart-wrap"><svg viewBox="0 0 720 320" class="chart-svg" role="img" aria-label="20 Newsgroups Multi-Million-Token Context Scaling (up to 2M+ Tokens in ONE Request)">
+<text x="60" y="25" class="chart-title">20 Newsgroups Multi-Million-Token Context Scaling (up to 2M+ Tokens in ONE Request)</text>
+<line x1="500" y1="21" x2="518" y2="21" class="line-main"/><text x="523" y="25" class="legend-lbl">Overall Acc</text><line x1="598" y1="21" x2="616" y2="21" class="line-inscope"/><text x="621" y="25" class="legend-lbl">In-Scope Acc</text>
+<line x1="60" y1="268.0" x2="664" y2="268.0" class="grid-line"/>
+<text x="52" y="272.0" text-anchor="end" class="axis-label">0%</text>
+<line x1="60" y1="212.0" x2="664" y2="212.0" class="grid-line"/>
+<text x="52" y="216.0" text-anchor="end" class="axis-label">25%</text>
+<line x1="60" y1="156.0" x2="664" y2="156.0" class="grid-line"/>
+<text x="52" y="160.0" text-anchor="end" class="axis-label">50%</text>
+<line x1="60" y1="100.0" x2="664" y2="100.0" class="grid-line"/>
+<text x="52" y="104.0" text-anchor="end" class="axis-label">75%</text>
+<line x1="60" y1="44.0" x2="664" y2="44.0" class="grid-line"/>
+<text x="52" y="48.0" text-anchor="end" class="axis-label">100%</text>
+<line x1="60" y1="118.7" x2="664" y2="118.7" class="baseline-rag"/>
+<text x="660" y="112.7" text-anchor="end" class="baseline-rag-lbl">RAG-20 + Savant 1.4: 66.7%</text>
+<line x1="60" y1="118.7" x2="664" y2="118.7" class="baseline-lr"/>
+<text x="660" y="132.7" text-anchor="end" class="baseline-lr-lbl">TF-IDF LogReg (full train): 66.7%</text>
+<polyline points="60.0,90.7 261.3,72.0 462.7,72.0 664.0,62.7" fill="none" class="line-inscope"/>
+<polyline points="60.0,81.3 261.3,66.4 462.7,66.4 664.0,58.9" fill="none" class="line-main"/>
+<circle cx="60.0" cy="81.3" r="5.5" class="dot-main"/>
+<text x="60.0" y="70.3" text-anchor="middle" class="point-val">83.3%</text>
+<text x="60.0" y="294" text-anchor="middle" class="axis-x">11K tok</text>
+<text x="60.0" y="310" text-anchor="middle" class="axis-sub">55 docs</text>
+<circle cx="261.3" cy="66.4" r="5.5" class="dot-main"/>
+<text x="261.3" y="55.4" text-anchor="middle" class="point-val">90.0%</text>
+<text x="261.3" y="294" text-anchor="middle" class="axis-x">232K tok</text>
+<text x="261.3" y="310" text-anchor="middle" class="axis-sub">1,177 docs</text>
+<circle cx="462.7" cy="66.4" r="5.5" class="dot-main"/>
+<text x="462.7" y="55.4" text-anchor="middle" class="point-val">90.0%</text>
+<text x="462.7" y="294" text-anchor="middle" class="axis-x">919K tok</text>
+<text x="462.7" y="310" text-anchor="middle" class="axis-sub">4,798 docs</text>
+<circle cx="664.0" cy="58.9" r="5.5" class="dot-main"/>
+<text x="664.0" y="47.9" text-anchor="middle" class="point-val">93.3%</text>
+<text x="664.0" y="294" text-anchor="middle" class="axis-x">2.09M tok</text>
+<text x="664.0" y="310" text-anchor="middle" class="axis-sub">10,834 docs</text>
+</svg></div>
+          <table class='data-table'><thead><tr><th>Shots / Method</th><th>Input Tokens</th><th>Overall Acc</th><th>In-Scope Acc</th><th>OOS ABSTAIN F1</th><th>Prefix Cache Hit</th><th>Cold / Warm Latency</th><th>List Cost (Cache Savings)</th></tr></thead><tbody><tr><td><strong>55</strong></td><td>10,724</td><td><span class='badge badge-blue'>83.3%</span></td><td>79.2%</td><td>85.7% (rec 100%)</td><td><span class='badge badge-green'>87.6%</span></td><td>19.5s / 79.7s</td><td>$0.0077 <span class='muted'>(-18%)</span></td></tr>
+<tr><td><strong>1,177</strong></td><td>232,467</td><td><span class='badge badge-blue'>90.0%</span></td><td>87.5%</td><td>85.7% (rec 100%)</td><td><span class='badge badge-green'>99.4%</span></td><td>84.7s / 79.7s</td><td>$0.0391 <span class='muted'>(-52%)</span></td></tr>
+<tr><td><strong>4,798</strong></td><td>918,801</td><td><span class='badge badge-blue'>90.0%</span></td><td>87.5%</td><td>92.3% (rec 100%)</td><td><span class='badge badge-green'>99.8%</span></td><td>83.7s / 77.6s</td><td>$0.1191 <span class='muted'>(-58%)</span></td></tr>
+<tr><td><strong>10,834</strong></td><td>2,086,695</td><td><span class='badge badge-blue'>93.3%</span></td><td>91.7%</td><td>92.3% (rec 100%)</td><td><span class='badge badge-green'>99.9%</span></td><td>92.6s / 93.5s</td><td>$0.2575 <span class='muted'>(-59%)</span></td></tr>
+<tr class='row-baseline'><td><em>RAG-20 + SubQ Savant 1.4</em></td><td>~4,208 / query</td><td><span class='badge badge-amber'>66.7%</span></td><td>79.2%</td><td>28.6% (rec 17%)</td><td>0% (per-query)</td><td>4.6s / query</td><td>$0.0176</td></tr>
+<tr class='row-baseline'><td><em>TF-IDF Cosine kNN (k=5, full train)</em></td><td>Local CPU</td><td>16.7%</td><td>0.0%</td><td>28.6%</td><td>—</td><td>&lt;0.5s</td><td>$0.00</td></tr>
+<tr class='row-baseline'><td><em>TF-IDF LogisticRegression (full train)</em></td><td>Local CPU</td><td>66.7%</td><td>58.3%</td><td>57.1%</td><td>—</td><td>&lt;0.5s</td><td>$0.00</td></tr></tbody></table>
+        </section>
+        
+    
+        <section class="card">
+          <h2>3. Whole-Dataset Global Audit &amp; Zero-Gradient Repair Loop</h2>
+          <p class="muted">Single-pass global inspection of 2,500 training rows + 40 held-out test rows (58,254 tokens). Detects planted label flips, cross-corpus contradictions (placed far apart across chunks), train/test paraphrase leakage, AND organic benchmark errors.</p>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Auditor Method</th>
+                <th>Planted Label Flips</th>
+                <th>Cross-Corpus Contradictions</th>
+                <th>Train/Test Leakage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ZeroGrad Whole-Dataset Audit (SubQ Savant 1.4, 1 pass)</strong></td>
+                <td><span class="badge badge-green">6/10 (Rec 60.0%)</span></td>
+                <td><span class="badge badge-green">1/4 (F1 20.0%)</span></td>
+                <td><span class="badge badge-green">5/6 (F1 21.7%)</span></td>
+              </tr>
+              <tr class="row-baseline">
+                <td><em>Chunked Small-Context Baseline (500 rows/chunk, 5 chunks)</em></td>
+                <td>6/10 (Rec 60.0%)</td>
+                <td>0/4 (F1 0.0%)</td>
+                <td>0/6 (0.0% — blind to test split)</td>
+              </tr>
+              <tr class="row-baseline">
+                <td><em>Classical OOF TF-IDF Confident-Learning Baseline (top-20)</em></td>
+                <td>1/10 (Rec 10.0%)</td>
+                <td>0/4 (0.0%)</td>
+                <td>0/6 (0.0%)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="repair-banner">
+            <div>
+              <div class="repair-title">Closed-Loop Zero-Gradient Dataset Repair (0 Gradient Steps, 0 Retraining)</div>
+              <div class="muted">160 opaque-code rows (44 poisoned) → audited &amp; patched directly in-context (33/44 poisoned labels exactly restored)</div>
+            </div>
+            <div class="repair-scores">
+              <span class="score-before">78.1%</span>
+              <span class="arrow">→</span>
+              <span class="score-after">93.8%</span>
+              <span class="badge badge-green">+15.6 pts</span>
+            </div>
+          </div>
+
+          <h3>Interactive Label-Noise Findings Explorer</h3>
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterFindings('all', this)">All (10)</button>
+            <button class="filter-btn" onclick="filterFindings('planted_flip_hit', this)">Planted Flips Caught</button>
+            <button class="filter-btn" onclick="filterFindings('organic_benchmark_finding', this)">Organic Banking77 Errors Discovered</button>
+          </div>
+          <table class="data-table" id="findings-table">
+            <thead><tr><th>Row</th><th>Status</th><th>Assigned → Suggested</th><th>Query &amp; Auditor Reasoning</th></tr></thead>
+            <tbody id="findings-body"></tbody>
+          </table>
+
+          <div class="two-col">
+            <div>
+              <h3>Cross-Corpus Contradictions Caught</h3>
+              <table class="data-table"><thead><tr><th>Row A</th><th>Row B</th><th>Reason</th></tr></thead><tbody><tr><td>Row #2430 (age_limit)</td><td>Row #369 (wrong_amount_of_cash_received)</td><td>Nearly identical text (&#x27;i did not get any money but still was charged&#x27;) carries two unrelated labels; one of them must be wrong.</td></tr><tr><td>Row #35 (pin_blocked)</td><td>Row #240 (get_physical_card)</td><td>Both ask where to find the card PIN (&#x27;Where do I find PIN for my card?&#x27; vs &#x27;how to get card pin?&#x27;) but are labeled differently.</td></tr><tr><td>Row #1967 (verify_my_identity)</td><td>Row #1233 (change_pin)</td><td>Both ask about getting/changing a PIN at an ATM, but one is labeled identity verification and the other PIN change.</td></tr><tr><td>Row #2133 (top_up_by_bank_transfer_charge)</td><td>Row #1205 (transfer_fee_charged)</td><td>Both ask whether a transfer costs a fee (&#x27;Is there a fee to make a transfer?&#x27; vs &#x27;Is it free to transfer money or is there a fee?&#x27;) but are split across two labels.</td></tr><tr><td>Row #2317 (reverted_card_payment?)</td><td>Row #1357 (transfer_not_received_by_recipient)</td><td>Both describe money leaving the sender&#x27;s account while the recipient/seller says it was never received, yet the labels differ.</td></tr><tr><td>Row #268 (apple_pay_or_google_pay)</td><td>Row #231 (card_acceptance)</td><td>&#x27;Is my card accepted anywhere?&#x27; and &#x27;What places accept my card?&#x27; mean the same thing but carry conflicting labels.</td></tr></tbody></table>
+            </div>
+            <div>
+              <h3>Train/Test Paraphrase Leakage Caught</h3>
+              <table class="data-table"><thead><tr><th>Train Row</th><th>Test Row</th><th>Reason</th></tr></thead><tbody><tr><td>Row #1409</td><td>Test T0</td><td>&#x27;Hi, what major card payments are accepted?&#x27; is near-identical to &#x27;What major card payments are accepted?&#x27;.</td></tr><tr><td>Row #1048</td><td>Test T1</td><td>&#x27;Hi, what places can I use my card?&#x27; is near-identical to &#x27;What places can I use my card?&#x27;.</td></tr><tr><td>Row #2078</td><td>Test T2</td><td>&#x27;Why am I unable to verify my id?&#x27; is a paraphrase of &#x27;Why can&#x27;t I verify my id?&#x27;.</td></tr><tr><td>Row #1052</td><td>Test T3</td><td>&#x27;Hi, the contactless I have won&#x27;t work.&#x27; is near-identical to &#x27;The contactless I have won&#x27;t work.&#x27;.</td></tr><tr><td>Row #1020</td><td>Test T4</td><td>&#x27;Hi, how long until my transfer will be available to me&#x27; duplicates the test text almost exactly.</td></tr><tr><td>Row #453</td><td>Test T5</td><td>&#x27;Hi, i would like to change my pin.&#x27; is near-identical to &#x27;I would like to change my pin.&#x27;.</td></tr><tr><td>Row #1273</td><td>Test T6</td><td>&#x27;Which cards are accepted for topping up?&#x27; paraphrases &#x27;Which credit or debit cards can I use to top up?&#x27;.</td></tr><tr><td>Row #358</td><td>Test T7</td><td>&#x27;How can i get a refund for something i just bought?&#x27; paraphrases &#x27;What do I need to do to get a refund?&#x27;.</td></tr><tr><td>Row #902</td><td>Test T8</td><td>&#x27;It won&#x27;t let me verify my identity.&#x27; is near-identical to &#x27;It doesn&#x27;t let me verify my identity.&#x27;.</td></tr><tr><td>Row #618</td><td>Test T9</td><td>&#x27;I need to change my personal details in my account.&#x27; paraphrases &#x27;I need to edit the personal details section of my account&#x27;.</td></tr><tr><td>Row #2010</td><td>Test T10</td><td>&#x27;Which fiat currencies are supported by you?&#x27; paraphrases &#x27;What fiat currencies are used for holding transactions?&#x27;.</td></tr><tr><td>Row #1197</td><td>Test T11</td><td>&#x27;My transfer failed, why?&#x27; is the same request as &#x27;Tell me why my transfer failed!&#x27;.</td></tr><tr><td>Row #920</td><td>Test T12</td><td>&#x27;I would like to give another card to my daughter&#x27; paraphrases &#x27;Am I allowed to give my daughter one of my cards to use?&#x27;.</td></tr><tr><td>Row #847</td><td>Test T13</td><td>&#x27;Please tell me how I verify my identity.&#x27; paraphrases &#x27;I would like to know how I can verify my Identity.&#x27;.</td></tr><tr><td>Row #209</td><td>Test T14</td><td>&#x27;A payment I made is for a wrong amount can you help me correct the mistake.&#x27; paraphrases the test row&#x27;s intent.</td></tr><tr><td>Row #2391</td><td>Test T15</td><td>&#x27;the exchange rate for my withdrawal is wrong&#x27; paraphrases &#x27;Why is the exchange rate wrong for my international withdrawal?&#x27;.</td></tr><tr><td>Row #924</td><td>Test T16</td><td>&#x27;Does it cost anything to do currency exchanges?&#x27; paraphrases &#x27;Does it cost to exchange currencies with this card?&#x27;.</td></tr><tr><td>Row #314</td><td>Test T17</td><td>&#x27;I tried to transfer money but it didn&#x27;t go through&#x27; overlaps with &#x27;I can&#x27;t transfer money from my account.&#x27;.</td></tr><tr><td>Row #1197</td><td>Test T18</td><td>&#x27;My transfer failed, why?&#x27; is the same request as &#x27;dont understand why transfer failed&#x27;.</td></tr><tr><td>Row #2056</td><td>Test T19</td><td>&#x27;Where do my funds originate from?&#x27; is near-identical to &#x27;Where do my funds come from?&#x27;.</td></tr><tr><td>Row #442</td><td>Test T20</td><td>The pending 1£ statement charge described in both is essentially the same scenario.</td></tr><tr><td>Row #695</td><td>Test T21</td><td>&#x27;How do I report possible fraudulent activity on my account?&#x27; paraphrases &#x27;How can I stop fraud on my account right now?&#x27;.</td></tr><tr><td>Row #1520</td><td>Test T22</td><td>&#x27;How to a go about ordering a disposable virtual card?&#x27; paraphrases &#x27;what&#x27;s the process for getting a disposable virtual card?&#x27;.</td></tr><tr><td>Row #446</td><td>Test T23</td><td>&#x27;My app statement shows I took out cash from an ATM but I did not.&#x27; is near-identical to the test row.</td></tr><tr><td>Row #1325</td><td>Test T24</td><td>&#x27;My ATM transaction was cancelled.&#x27; is near-identical to &#x27;Why was my ATM transaction cancelled?&#x27;.</td></tr><tr><td>Row #1304</td><td>Test T25</td><td>&#x27;I&#x27;m on vacation in Europe but I desperately need to change my PIN.&#x27; paraphrases changing PIN while travelling.</td></tr><tr><td>Row #441</td><td>Test T26</td><td>&#x27;Can I choose between Mastercard and Visa?&#x27; paraphrases &#x27;I&#x27;d like more information about choosing a Visa or Mastercard.&#x27;.</td></tr><tr><td>Row #299</td><td>Test T27</td><td>&#x27;what are the steps to activate my card?&#x27; paraphrases &#x27;how to activate card?&#x27;.</td></tr><tr><td>Row #945</td><td>Test T28</td><td>&#x27;I would like to receive a refund for something I bought.&#x27; paraphrases &#x27;I am not Happy with this product can i get a refund?&#x27;.</td></tr><tr><td>Row #2401</td><td>Test T29</td><td>&#x27;my phone was lost&#x27; is near-identical to &#x27;I lost my phone!&#x27;.</td></tr><tr><td>Row #913</td><td>Test T30</td><td>&#x27;Do you process SWIFT transfers?&#x27; is near-identical to &#x27;Will you deal with SWIFT transfers?&#x27;.</td></tr><tr><td>Row #305</td><td>Test T31</td><td>&#x27;How long does it take to prove my identity?&#x27; paraphrases &#x27;How long will it take for my ID to verify?&#x27;.</td></tr><tr><td>Row #1869</td><td>Test T32</td><td>&#x27;Instruct me how to reset the passcode.&#x27; paraphrases &#x27;What steps do I take to receive another passcode?&#x27;.</td></tr><tr><td>Row #1690</td><td>Test T33</td><td>&#x27;Is there a limit to how much I can top up?&#x27; is near-identical to &#x27;Is there a limit for top-ups?&#x27;.</td></tr><tr><td>Row #1851</td><td>Test T34</td><td>&#x27;I thought transfers were free. Why was I charged to transfer?&#x27; matches the complaint &#x27;im not paying this transfer fee&#x27;.</td></tr><tr><td>Row #1845</td><td>Test T35</td><td>&#x27;The ATM took my card.&#x27; is near-identical to &#x27;I have a problem! The ATM stole my card!&#x27;.</td></tr><tr><td>Row #1057</td><td>Test T36</td><td>&#x27;where is card accepted&#x27; is near-identical to &#x27;areas card is accpeted&#x27;.</td></tr><tr><td>Row #1585</td><td>Test T37</td><td>&#x27;I ordered a virtual card but it hasn&#x27;t come through yet&#x27; paraphrases &#x27;I requested a virtual card but it is not showing up.&#x27;.</td></tr><tr><td>Row #705</td><td>Test T38</td><td>&#x27;The app doesn&#x27;t think that I am myself&#x27; is near-identical to &#x27;app doesnt think its me&#x27;.</td></tr><tr><td>Row #211</td><td>Test T39</td><td>&#x27;There was an unexpected fee for my cash withdrawal!&#x27; paraphrases &#x27;An ATM fee was attached to my recent withdrawal.&#x27;.</td></tr></tbody></table>
+            </div>
+          </div>
+          <script>
+            const FINDINGS = [{"row_id": 2430, "assigned_label": "age_limit", "suggested_label": "wrong_amount_of_cash_received", "confidence": 0.97, "reason": "Text is about not receiving money while being charged; it is nearly identical to row 369 which is labeled wrong_amount_of_cash_received. Nothing about age.", "ground_truth_status": "planted_contradiction_hit", "text": "i did not get any money but still was charged please help."}, {"row_id": 2106, "assigned_label": "age_limit", "suggested_label": "balance_not_updated_after_bank_transfer", "confidence": 0.95, "reason": "Text reports a sent transfer not arriving in the account; no age restriction content at all.", "ground_truth_status": "planted_flip_hit", "true_label": "transfer_not_received_by_recipient", "text": "I sent some money and the account hasn't recived the transfer I made."}, {"row_id": 1967, "assigned_label": "verify_my_identity", "suggested_label": "change_pin", "confidence": 0.93, "reason": "Text asks about getting a new PIN at an ATM; identity verification is not mentioned.", "ground_truth_status": "planted_contradiction_hit", "text": "Can I get a new pin number at any ATM using my card please help."}, {"row_id": 504, "assigned_label": "wrong_exchange_rate_for_cash_withdrawal", "suggested_label": "card_swallowed", "confidence": 0.93, "reason": "Text says the ATM ate the card and asks how to get a new one; no exchange-rate complaint.", "ground_truth_status": "planted_flip_hit", "true_label": "card_swallowed", "text": "The ATM ate my card; how do I get a new one?"}, {"row_id": 1447, "assigned_label": "wrong_amount_of_cash_received", "suggested_label": "request_refund", "confidence": 0.9, "reason": "Text is 'I want to cancel a purchase', a refund/cancellation request, not a cash-amount issue.", "ground_truth_status": "planted_flip_hit", "true_label": "request_refund", "text": "I want to cancel a purchase"}, {"row_id": 1677, "assigned_label": "declined_cash_withdrawal", "suggested_label": "exchange_charge", "confidence": 0.9, "reason": "Text asks whether there are extra charges for exchanging currencies; no ATM decline is described.", "ground_truth_status": "planted_flip_hit", "true_label": "exchange_charge", "text": "Any extra charges for exchanging currencies?"}, {"row_id": 1838, "assigned_label": "declined_cash_withdrawal", "suggested_label": "card_payment_wrong_exchange_rate", "confidence": 0.88, "reason": "Text complains the exchange rate was wrong on an item purchase; it is not about a declined cash withdrawal.", "ground_truth_status": "planted_contradiction_hit", "text": "I bought an item and the exchange rate was wrong please help."}, {"row_id": 253, "assigned_label": "cancel_transfer", "suggested_label": "getting_spare_card", "confidence": 0.85, "reason": "Text asks about charges for sending out more cards; it has nothing to do with cancelling a transfer.", "ground_truth_status": "planted_flip_hit", "true_label": "getting_spare_card", "text": "Will there be a charge for sending out more cards?"}, {"row_id": 268, "assigned_label": "apple_pay_or_google_pay", "suggested_label": "card_acceptance", "confidence": 0.85, "reason": "Text asks whether the card is accepted anywhere; Apple Pay/Google Pay are not mentioned.", "ground_truth_status": "planted_flip_hit", "true_label": "card_acceptance", "text": "Is my card accepted anywhere?"}, {"row_id": 111, "assigned_label": "lost_or_stolen_card", "suggested_label": "card_arrival", "confidence": 0.72, "reason": "Text asks for the status of a new card, which is a delivery/arrival question rather than a lost or stolen card report.", "ground_truth_status": "organic_benchmark_finding", "text": "Can you tell me the status of my new card?"}];
+            function escHtml(s) {
+              return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            }
+            function filterFindings(mode, btn) {
+              document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+              if (btn) btn.classList.add('active');
+              const body = document.getElementById('findings-body');
+              const rows = FINDINGS.filter(f => mode === 'all' || f.ground_truth_status === mode);
+              body.innerHTML = rows.map(f => {
+                const badgeCls = f.ground_truth_status === 'planted_flip_hit' ? 'badge-green' :
+                                 f.ground_truth_status === 'planted_contradiction_hit' ? 'badge-blue' : 'badge-purple';
+                const label = f.ground_truth_status === 'planted_flip_hit' ? 'PLANTED HIT' :
+                              f.ground_truth_status === 'planted_contradiction_hit' ? 'CONTRADICTION' : 'ORGANIC ERROR';
+                return `<tr>
+                  <td><strong>#${escHtml(f.row_id)}</strong></td>
+                  <td><span class="badge ${badgeCls}">${label}</span></td>
+                  <td><code>${escHtml(f.assigned_label)}</code> → <code>${escHtml(f.suggested_label)}</code></td>
+                  <td><div><strong>${escHtml(f.text || '')}</strong></div><div class="muted">${escHtml(f.reason || '')}</div></td>
+                </tr>`;
+              }).join('');
+            }
+            filterFindings('all', document.querySelector('.filter-btn'));
+          </script>
+        </section>
+        
+    <footer>Generated directly from verified live SubQ Savant 1.4 JSON run artifacts by <code>zerograd report</code>.</footer>
+  </div>
+</body>
+</html>
