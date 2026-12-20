@@ -7,7 +7,8 @@ name = "zerograd"
 version = "0.1.0"
 description = "Zero-Gradient Mega-In-Context Learning & Whole-Dataset Auditing Engine powered by SubQ Savant 1.4 (4M context)"
 readme = "README.md"
-license = {text = "MIT"}
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "openai>=2.0.0",

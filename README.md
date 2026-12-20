@@ -130,4 +130,4 @@ pytest -v
 
 ZeroGrad talks to `subq-savant-1.4` over the OpenAI-compatible Responses API (`stream=True`) using byte-identical dataset prefixes with deterministic `prompt_cache_key` hashing (`99.4%–99.9%` cache hits at `$0.01/1M`), automatic concurrency budgeting, and `429` retry handling. See [`docs/BENCHMARKS.md`](./docs/BENCHMARKS.md) for architecture details.
 
-**Credits & License:** Uses open datasets [`mteb/banking77`](https://huggingface.co/datasets/mteb/banking77), [`clinc/clinc_oos`](https://huggingface.co/datasets/clinc/clinc_oos), and [`SetFit/20_newsgroups`](https://huggingface.co/datasets/SetFit/20_newsgroups). Released under the [MIT License](./LICENSE).
+**Credits & License:** Uses open datasets [`mteb/banking77`](https://huggingface.co/datasets/mteb/banking77), [`clinc/clinc_oos`](https://huggingface.co/datasets/clinc/clinc_oos), and [`SetFit/20_newsgroups`](https://huggingface.co/datasets/SetFit/20_newsgroups). Released under the [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE) ([the-shop/mitnc](https://github.com/the-shop/mitnc)).
